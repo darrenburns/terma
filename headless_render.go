@@ -23,7 +23,7 @@ func (r *Renderer) renderHeadlessFrames(root Widget, incremental bool) (focusabl
 	defer release()
 
 	for frame := 0; frame < maxHeadlessRenderFrames; frame++ {
-		if incremental && frame == 0 {
+		if incremental {
 			focusables, layoutWidth, layoutHeight = r.updateInternal(root)
 		} else {
 			if frame > 0 {
@@ -31,8 +31,8 @@ func (r *Renderer) renderHeadlessFrames(root Widget, incremental bool) (focusabl
 				// frame; otherwise shortened or removed content leaves stale cells.
 				r.clearRect(Rect{Width: r.width, Height: r.height})
 			}
-			// Dispatch also supports plain Go fields, so a callback may have
-			// changed Build inputs without recording reactive invalidation.
+			// Forced Render/RenderWithSize also settles plain Go field mutations
+			// from Dispatch callbacks that did not record reactive invalidation.
 			focusables, layoutWidth, layoutHeight = r.renderFull(root)
 		}
 		// The first-image switch performs another full paint. Keep its layout
@@ -43,6 +43,26 @@ func (r *Renderer) renderHeadlessFrames(root Widget, incremental bool) (focusabl
 		pending := queue.takePending()
 		if len(pending) == 0 {
 			return focusables, layoutWidth, layoutHeight
+		}
+		if incremental {
+			// Drain dispatched callbacks without forcing a frame unless one
+			// dirties reactive state, while bounding recursive self-dispatching.
+			for round := frame; ; round++ {
+				if round >= maxHeadlessRenderFrames-1 {
+					panic("terma: headless Dispatch did not settle within 16 frames")
+				}
+				for _, fn := range pending {
+					fn()
+				}
+				if r.needsFrame() {
+					break
+				}
+				pending = queue.takePending()
+				if len(pending) == 0 {
+					return focusables, layoutWidth, layoutHeight
+				}
+			}
+			continue
 		}
 		if frame == maxHeadlessRenderFrames-1 {
 			panic("terma: headless Dispatch did not settle within 16 frames")

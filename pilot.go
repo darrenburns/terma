@@ -34,11 +34,12 @@ type Pilot struct {
 	width   int
 	height  int
 
-	now       time.Time
-	animation *AnimationController
-	trigger   chan struct{}
-	cancel    context.CancelFunc
-	exited    bool
+	now             time.Time
+	animation       *AnimationController
+	trigger         chan struct{}
+	dispatchTrigger chan struct{}
+	cancel          context.CancelFunc
+	exited          bool
 
 	// heldButton is the mouse button down between MouseDown and MouseUp, so
 	// MouseMove reports a drag.
@@ -66,14 +67,15 @@ func NewPilot(t testing.TB, root Widget, width, height int) *Pilot {
 	}
 
 	p := &Pilot{
-		t:         t,
-		buf:       uv.NewBuffer(width, height),
-		width:     width,
-		height:    height,
-		now:       pilotEpoch,
-		trigger:   make(chan struct{}, 1),
-		clipboard: map[ClipboardSelection]string{},
-		pointer:   PointerDefault,
+		t:               t,
+		buf:             uv.NewBuffer(width, height),
+		width:           width,
+		height:          height,
+		now:             pilotEpoch,
+		trigger:         make(chan struct{}, 1),
+		dispatchTrigger: make(chan struct{}, 1),
+		clipboard:       map[ClipboardSelection]string{},
+		pointer:         PointerDefault,
 	}
 	p.session = newAppSession(root, p.buf, width, height, p.Now)
 
@@ -83,6 +85,7 @@ func NewPilot(t testing.TB, root Widget, width, height int) *Pilot {
 	p.animation.now = p.Now
 
 	previousTrigger := swapRenderTrigger(p.trigger)
+	previousDispatchTrigger := swapDispatchTrigger(p.dispatchTrigger)
 	previousController := currentController
 	previousFocusID := pendingFocusID
 	pendingFocusID = ""
@@ -101,6 +104,7 @@ func NewPilot(t testing.TB, root Widget, width, height int) *Pilot {
 		currentController = previousController
 		clearAppRuntimeState()
 		swapRenderTrigger(previousTrigger)
+		swapDispatchTrigger(previousDispatchTrigger)
 		takeTerminalWrites()
 		resetClipboardReads()
 		pendingFocusID = previousFocusID
@@ -245,6 +249,10 @@ func (p *Pilot) Advance(d time.Duration) {
 		select {
 		case <-p.trigger:
 			p.settle()
+		case <-p.dispatchTrigger:
+			if p.session.drainDispatchesNeedsFrame() {
+				p.settle()
+			}
 		default:
 		}
 		p.session.advanceCursorPulse()
@@ -261,8 +269,8 @@ func (p *Pilot) WaitUntil(cond func() bool, timeout time.Duration) {
 	}
 	deadline := time.NewTimer(timeout)
 	defer deadline.Stop()
+	p.settle()
 	for {
-		p.settle()
 		if cond() {
 			return
 		}
@@ -271,6 +279,11 @@ func (p *Pilot) WaitUntil(cond func() bool, timeout time.Duration) {
 			// settle redraws for it on the next pass; put it back so it
 			// counts as pending work.
 			scheduleRender()
+			p.settle()
+		case <-p.dispatchTrigger:
+			if p.session.drainDispatchesNeedsFrame() {
+				p.settle()
+			}
 		case <-deadline.C:
 			p.t.Fatalf("terma: Pilot.WaitUntil: condition not met within %v", timeout)
 		}
@@ -392,18 +405,30 @@ func (p *Pilot) settle() {
 		case <-p.trigger:
 		default:
 		}
+		select {
+		case <-p.dispatchTrigger:
+		default:
+		}
 		p.session.frame()
 		replies := p.terminalWrites()
 		for _, reply := range replies {
 			p.session.handle(uv.ClipboardEvent{Content: reply}, 0, 0)
 		}
+		needsMore := len(replies) > 0
+		select {
+		case <-p.dispatchTrigger:
+			if p.session.drainDispatchesNeedsFrame() {
+				needsMore = true
+			}
+		default:
+		}
 		select {
 		case <-p.trigger:
 			scheduleRender()
-			continue
+			needsMore = true
 		default:
 		}
-		if len(replies) == 0 {
+		if !needsMore {
 			return
 		}
 	}

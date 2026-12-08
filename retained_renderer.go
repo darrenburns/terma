@@ -1670,6 +1670,12 @@ func (r *Renderer) hasPaintDirty() bool {
 	return r.maxDirtyLevel() == DirtyPaint
 }
 
+// needsFrame reports whether the renderer has pending build, layout, paint,
+// or drag work that requires drawing a frame.
+func (r *Renderer) needsFrame() bool {
+	return r.rootNode == nil || r.fullRenderRequired || r.dragDirty || r.maxDirtyLevel() != DirtyNone
+}
+
 // scrollContentToView translates a content-local region through retained
 // ancestor layouts without requiring paint. A nil state reveals through every
 // enclosing Scrollable; a specific state stops at that matching container.

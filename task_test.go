@@ -15,10 +15,12 @@ func installTestAppRuntime(t *testing.T) context.CancelFunc {
 
 	ctx, cancel := context.WithCancel(context.Background())
 	oldRenderTrigger := swapRenderTrigger(make(chan struct{}, 1))
+	oldDispatchTrigger := swapDispatchTrigger(make(chan struct{}, 1))
 	setAppRuntimeState(ctx, newDispatchQueue())
 
 	t.Cleanup(func() {
 		clearAppRuntimeState()
+		swapDispatchTrigger(oldDispatchTrigger)
 		swapRenderTrigger(oldRenderTrigger)
 		cancel()
 	})
@@ -44,9 +46,14 @@ func TestDispatchQueuesUntilDrained(t *testing.T) {
 	require.Empty(t, order)
 
 	select {
-	case <-currentRenderTrigger():
+	case <-currentDispatchTrigger():
 	default:
-		t.Fatal("expected Dispatch to schedule a render")
+		t.Fatal("expected Dispatch to wake dispatchTrigger")
+	}
+	select {
+	case <-currentRenderTrigger():
+		t.Fatal("expected Dispatch not to schedule a render before draining")
+	default:
 	}
 
 	drainPendingDispatches()

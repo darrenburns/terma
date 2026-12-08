@@ -329,8 +329,9 @@ func run(root Widget, mode screenMode) (runErr error) {
 	animController := NewAnimationController(defaultFPS)
 	currentController = animController
 
-	// Create render trigger channel for signal-driven re-renders
+	// Create render and dispatch trigger channels
 	swapRenderTrigger(make(chan struct{}, 1))
+	swapDispatchTrigger(make(chan struct{}, 1))
 
 	// Track event loop goroutine so we can wait for it during shutdown.
 	eventLoopDone := make(chan struct{})
@@ -361,6 +362,7 @@ func run(root Widget, mode screenMode) (runErr error) {
 		finishClipboardWork(clipboardShutdownTimeout, t.WriteString)
 		resetClipboardReads()
 		swapRenderTrigger(nil)
+		swapDispatchTrigger(nil)
 		currentController = nil
 		clearAppRuntimeState()
 		animController.Stop()
@@ -606,6 +608,16 @@ func run(root Widget, mode screenMode) (runErr error) {
 				return
 			case <-currentRenderTrigger():
 				requestRender()
+			case <-currentDispatchTrigger():
+				if session.drainDispatchesNeedsFrame() {
+					if trigger := currentRenderTrigger(); trigger != nil {
+						select {
+						case <-trigger:
+						default:
+						}
+					}
+					requestRender()
+				}
 			case <-animController.Tick():
 				animController.Update()
 				requestRender()

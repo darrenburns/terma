@@ -50,7 +50,34 @@ var (
 	appDispatchQueue      *dispatchQueue
 	appLifecycleCtx       context.Context
 	headlessDispatchQueue *dispatchQueue
+	dispatchTriggerMu     sync.RWMutex
+	dispatchTrigger       chan struct{}
 )
+
+func currentDispatchTrigger() chan struct{} {
+	dispatchTriggerMu.RLock()
+	defer dispatchTriggerMu.RUnlock()
+	return dispatchTrigger
+}
+
+func swapDispatchTrigger(next chan struct{}) chan struct{} {
+	dispatchTriggerMu.Lock()
+	defer dispatchTriggerMu.Unlock()
+	previous := dispatchTrigger
+	dispatchTrigger = next
+	return previous
+}
+
+// scheduleDispatch wakes the event loop to drain queued Dispatch callbacks
+// without scheduling a render unless a callback dirties state.
+func scheduleDispatch() {
+	if trigger := currentDispatchTrigger(); trigger != nil {
+		select {
+		case trigger <- struct{}{}:
+		default:
+		}
+	}
+}
 
 func setAppRuntimeState(ctx context.Context, queue *dispatchQueue) {
 	appRuntimeMu.Lock()
@@ -93,7 +120,7 @@ func dispatchIfRunning(fn func()) bool {
 	}
 
 	queue.enqueue(fn)
-	scheduleRender()
+	scheduleDispatch()
 	return true
 }
 
@@ -106,12 +133,14 @@ func drainPendingDispatches() {
 	}
 }
 
-// Dispatch schedules fn to run on the app/event-loop goroutine before the next
-// rendered frame. During a headless Renderer render, fn runs after the frame
-// finishes, and the renderer draws again before returning. Outside an app or a
-// headless render, fn runs immediately. Between Quit and Run returning, fn is
-// dropped: no frame will show its effects, and running it on the caller's
-// goroutine would race the app's last frame.
+// Dispatch schedules fn to run on the app/event-loop goroutine without forcing
+// a frame unless fn dirties reactive state, focus, keybinds, or terminal output.
+// During a headless Renderer render, fn runs after the frame finishes; Update
+// re-renders only when fn dirties reactive state, while forced Render also
+// settles plain Go field changes. Outside an app or a headless render, fn runs
+// immediately. Between Quit and Run returning, fn is dropped: no frame will
+// show its effects, and running it on the caller's goroutine would race the
+// app's last frame.
 func Dispatch(fn func()) {
 	if fn == nil {
 		return

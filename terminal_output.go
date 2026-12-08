@@ -31,3 +31,9 @@ func takeTerminalWrites() []string {
 	terminalOutput.pending = nil
 	return pending
 }
+
+func hasPendingTerminalWrites() bool {
+	terminalOutput.mu.Lock()
+	defer terminalOutput.mu.Unlock()
+	return len(terminalOutput.pending) > 0
+}

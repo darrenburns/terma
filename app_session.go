@@ -65,6 +65,13 @@ func (s *appSession) syncFocus() bool {
 	return true
 }
 
+// drainDispatchesNeedsFrame drains queued Dispatch callbacks on the UI
+// goroutine and reports whether they dirtied anything that requires a frame.
+func (s *appSession) drainDispatchesNeedsFrame() bool {
+	drainPendingDispatches()
+	return s.renderer.needsFrame() || pendingFocusID != "" || hasPendingTerminalWrites() || s.syncFocus()
+}
+
 // frame runs dispatched work and draws the root, then settles focus and hover
 // against what was drawn.
 func (s *appSession) frame() {

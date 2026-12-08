@@ -215,3 +215,91 @@ func TestHeadlessDispatchReturnsSettledLayoutDimensions(t *testing.T) {
 	require.Equal(t, 1, height)
 	require.Equal(t, "d", buf.CellAt(7, 0).Content)
 }
+
+func TestHeadlessUpdateNoOpDispatchSkipsRerender(t *testing.T) {
+	trigger := NewSignal(0)
+	dispatched := 0
+	fire := false
+	leaf := &headlessDispatchLeaf{
+		Text: Text{Content: "ok"},
+		onPaint: func() {
+			_ = trigger.Get()
+			if fire {
+				fire = false
+				Dispatch(func() { dispatched++ })
+			}
+		},
+	}
+	renderer := NewRenderer(uv.NewBuffer(20, 2), 20, 2, NewFocusManager(), NewAnySignal[Focusable](nil), NewAnySignal[Widget](nil))
+	renderer.Update(leaf)
+	fullBefore := renderer.fullRenderCount
+	partialBefore := renderer.partialRenderCount
+
+	fire = true
+	trigger.Set(1)
+	renderer.Update(leaf)
+
+	require.Equal(t, 1, dispatched)
+	require.Equal(t, fullBefore, renderer.fullRenderCount, "no-op Dispatch during Update must not trigger a full render")
+	require.Equal(t, partialBefore+1, renderer.partialRenderCount, "no-op Dispatch during Update must not trigger an extra frame")
+}
+
+func TestHeadlessUpdateSignalDispatchSettlesIncrementally(t *testing.T) {
+	trigger := NewSignal(0)
+	status := NewSignal("before")
+	fire := false
+	leaf := &headlessDispatchLeaf{
+		Text: Text{Content: "ok"},
+		onPaint: func() {
+			_ = trigger.Get()
+			if fire {
+				fire = false
+				Dispatch(func() { status.Set("after") })
+			}
+		},
+	}
+	root := Column{
+		Children: []Widget{
+			leaf,
+			SignalText(status, func(s string) string { return s }),
+		},
+	}
+	renderer := NewRenderer(uv.NewBuffer(20, 3), 20, 3, NewFocusManager(), NewAnySignal[Focusable](nil), NewAnySignal[Widget](nil))
+	renderer.Update(root)
+	fullBefore := renderer.fullRenderCount
+
+	fire = true
+	trigger.Set(1)
+	renderer.Update(root)
+
+	require.Equal(t, fullBefore, renderer.fullRenderCount, "paint-only Dispatch during Update should settle via incremental updateInternal")
+	require.Contains(t, renderer.ScreenText(), "after")
+}
+
+func TestHeadlessUpdateBoundsRecursiveNoOpDispatch(t *testing.T) {
+	callbacks := 0
+	var repeat func()
+	repeat = func() {
+		callbacks++
+		Dispatch(repeat)
+	}
+	scheduled := false
+	leaf := headlessDispatchLeaf{
+		Text: Text{Content: "test"},
+		onPaint: func() {
+			if scheduled {
+				return
+			}
+			scheduled = true
+			Dispatch(repeat)
+		},
+	}
+	renderer := NewRenderer(uv.NewBuffer(20, 2), 20, 2, NewFocusManager(), NewAnySignal[Focusable](nil), NewAnySignal[Widget](nil))
+	require.PanicsWithValue(t, "terma: headless Dispatch did not settle within 16 frames", func() {
+		renderer.Update(leaf)
+	})
+	require.Equal(t, 15, callbacks)
+	immediate := false
+	Dispatch(func() { immediate = true })
+	require.True(t, immediate)
+}
