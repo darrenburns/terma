@@ -910,24 +910,7 @@ func (r *Renderer) paintRetainedNode(ctx *RenderContext, node *widgetNode, scree
 				backdropCtx := ctx.SubContext(absBorderX, absBorderY, box.Width, box.Height)
 				backdropCtx.DrawBackdrop(0, 0, box.Width, box.Height, style.BackgroundColor)
 			} else {
-				for row := 0; row < box.Height; row++ {
-					absY := trueAbsBorderY + row
-					if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height {
-						continue
-					}
-					for col := 0; col < box.Width; col++ {
-						absX := trueAbsBorderX + col
-						if absX < ctx.clip.X || absX >= ctx.clip.X+ctx.clip.Width {
-							continue
-						}
-						cellColor := style.BackgroundColor.ColorAt(box.Width, box.Height, col, row)
-						ctx.terminal.SetCell(absX, absY, &uv.Cell{
-							Content: " ",
-							Width:   1,
-							Style:   uv.Style{Bg: cellColor.toANSI()},
-						})
-					}
-				}
+				ctx.fillOpaqueProvider(trueAbsBorderX, trueAbsBorderY, box.Width, box.Height, style.BackgroundColor)
 			}
 		}
 

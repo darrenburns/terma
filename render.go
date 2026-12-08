@@ -2,6 +2,7 @@ package terma
 
 import (
 	"fmt"
+	"image/color"
 	"strings"
 
 	"github.com/darrenburns/terma/layout"
@@ -9,6 +10,93 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	uv "github.com/darrenburns/ultraviolet"
 )
+
+const printableASCIITable = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
+
+var printableASCIIChars [95]string
+
+func init() {
+	for i := range printableASCIIChars {
+		printableASCIIChars[i] = printableASCIITable[i : i+1]
+	}
+}
+
+// nextGrapheme returns the next grapheme cluster, its display width, and the
+// remaining string. Printable ASCII bytes followed by any ASCII byte are always
+// standalone width-1 graphemes and bypass full UAX #29 segmentation.
+func nextGrapheme(s string) (grapheme string, width int, rest string) {
+	if b := s[0]; b >= 0x20 && b < 0x7f && (len(s) == 1 || s[1] < 0x80) {
+		return printableASCIIChars[b-0x20], 1, s[1:]
+	}
+	g, w := ansi.FirstGraphemeCluster(s, ansi.GraphemeWidth)
+	return g, w, s[len(g):]
+}
+
+// stringDisplayWidth returns the terminal cell width of s, taking an O(n)
+// byte scan fast path when every byte is printable ASCII.
+func stringDisplayWidth(s string) int {
+	for i := 0; i < len(s); i++ {
+		if s[i] < 0x20 || s[i] >= 0x7f {
+			return ansi.StringWidth(s)
+		}
+	}
+	return len(s)
+}
+
+func buildUVAttrs(bold, faint, italic, blink, reverse, conceal, strikethrough bool) uint8 {
+	var attrs uint8
+	if bold {
+		attrs |= uv.AttrBold
+	}
+	if faint {
+		attrs |= uv.AttrFaint
+	}
+	if italic {
+		attrs |= uv.AttrItalic
+	}
+	if blink {
+		attrs |= uv.AttrBlink
+	}
+	if reverse {
+		attrs |= uv.AttrReverse
+	}
+	if conceal {
+		attrs |= uv.AttrConceal
+	}
+	if strikethrough {
+		attrs |= uv.AttrStrikethrough
+	}
+	return attrs
+}
+
+type ansiColorCacheEntry struct {
+	key  uint32
+	ansi color.Color
+}
+
+// renderScratch holds per-renderer scratch storage reused across draw calls
+// so hot cell loops avoid heap-allocating uv.Cell and boxed ansi.RGBColor values.
+type renderScratch struct {
+	cell   uv.Cell
+	colors [64]ansiColorCacheEntry
+}
+
+func (s *renderScratch) toANSI(c Color) color.Color {
+	if !c.set {
+		return nil
+	}
+	if s == nil {
+		return c.toANSI()
+	}
+	key := uint32(1)<<24 | uint32(c.r)<<16 | uint32(c.g)<<8 | uint32(c.b)
+	idx := ((key * 2654435761) >> 26) & uint32(len(s.colors)-1)
+	if e := &s.colors[idx]; e.key == key {
+		return e.ansi
+	}
+	val := c.toANSI()
+	s.colors[idx] = ansiColorCacheEntry{key: key, ansi: val}
+	return val
+}
 
 // CellBuffer is the interface for cell-based rendering.
 // Both *uv.Terminal and *uv.Buffer satisfy this interface. Buffer dimensions
@@ -63,6 +151,7 @@ func toUVUnderline(u UnderlineStyle) uv.Underline {
 // It tracks the current region where the widget should render.
 type RenderContext struct {
 	terminal   CellBuffer
+	scratch    *renderScratch
 	imageOwner *widgetNode
 	imageSlot  *int
 	// Absolute position in terminal (may be outside clip for virtual/scrolled positioning)
@@ -98,12 +187,17 @@ type RenderContext struct {
 // NewRenderContext creates a root render context for the terminal.
 func NewRenderContext(terminal CellBuffer, width, height int, fc *FocusCollector, fm *FocusManager, bc BuildContext, wr *WidgetRegistry) *RenderContext {
 	var imageSlot *int
+	var scratch *renderScratch
 	if bc.renderer != nil {
 		bc.renderer.imageSlot = 0
 		imageSlot = &bc.renderer.imageSlot
+		scratch = &bc.renderer.scratch
+	} else {
+		scratch = &renderScratch{}
 	}
 	return &RenderContext{
 		terminal:       terminal,
+		scratch:        scratch,
 		imageSlot:      imageSlot,
 		X:              0,
 		Y:              0,
@@ -116,6 +210,31 @@ func NewRenderContext(terminal CellBuffer, width, height int, fc *FocusCollector
 		buildContext:   bc,
 		widgetRegistry: wr,
 	}
+}
+
+func (ctx *RenderContext) toANSI(c Color) color.Color {
+	return ctx.scratch.toANSI(c)
+}
+
+func (ctx *RenderContext) scratchCell() *uv.Cell {
+	if ctx.scratch != nil {
+		return &ctx.scratch.cell
+	}
+	return new(uv.Cell)
+}
+
+// existingBgANSI returns the ANSI background color already present in the
+// terminal cell at (absX, absY), reusing the existing color.Color interface
+// directly when it is already an ansi.RGBColor to avoid unboxing and re-boxing.
+func (ctx *RenderContext) existingBgANSI(absX, absY int) (color.Color, bool) {
+	existing := ctx.terminal.CellAt(absX, absY)
+	if existing == nil || existing.Style.Bg == nil {
+		return nil, false
+	}
+	if _, ok := existing.Style.Bg.(ansi.RGBColor); ok {
+		return existing.Style.Bg, true
+	}
+	return ctx.toANSI(FromANSI(existing.Style.Bg)), true
 }
 
 // IsVisible returns whether a point is within the clip rect.
@@ -181,6 +300,7 @@ func (ctx *RenderContext) SubContext(xOffset, yOffset, width, height int) *Rende
 
 	return &RenderContext{
 		terminal:       ctx.terminal,
+		scratch:        ctx.scratch,
 		imageOwner:     ctx.imageOwner,
 		imageSlot:      ctx.imageSlots(),
 		X:              childX,
@@ -218,6 +338,7 @@ func (ctx *RenderContext) OverflowSubContext(xOffset, yOffset, width, height int
 	// Keep parent's clip rect to allow overflow
 	return &RenderContext{
 		terminal:       ctx.terminal,
+		scratch:        ctx.scratch,
 		imageOwner:     ctx.imageOwner,
 		imageSlot:      ctx.imageSlots(),
 		X:              childX,
@@ -264,6 +385,7 @@ func (ctx *RenderContext) ScrolledSubContext(xOffset, yOffset, width, height, sc
 
 	return &RenderContext{
 		terminal:       ctx.terminal,
+		scratch:        ctx.scratch,
 		imageOwner:     ctx.imageOwner,
 		imageSlot:      ctx.imageSlots(),
 		X:              contentX,
@@ -334,42 +456,111 @@ func (ctx *RenderContext) IsFocusedID(id string) bool {
 // FillRect fills a rectangular region with a background color.
 // If the color is semi-transparent, it blends with the inherited background.
 func (ctx *RenderContext) FillRect(x, y, width, height int, bgColor Color) {
-	if !bgColor.IsSet() {
+	if !bgColor.IsSet() || width <= 0 || height <= 0 {
 		return
 	}
 
-	for row := 0; row < height; row++ {
-		absY := ctx.Y + y + row
-		// Skip rows outside vertical clip bounds
-		if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height {
-			continue
+	startY := max(ctx.Y+y, ctx.clip.Y)
+	endY := min(ctx.Y+y+height, ctx.clip.Y+ctx.clip.Height)
+	startX := max(ctx.X+x, ctx.clip.X)
+	endX := min(ctx.X+x+width, ctx.clip.X+ctx.clip.Width)
+	if startX >= endX || startY >= endY {
+		return
+	}
+
+	cell := ctx.scratchCell()
+	if bgColor.IsOpaque() {
+		*cell = uv.Cell{
+			Content: " ",
+			Width:   1,
+			Style:   uv.Style{Bg: ctx.toANSI(bgColor)},
 		}
-
-		for col := 0; col < width; col++ {
-			absX := ctx.X + x + col
-			// Skip columns outside horizontal clip bounds
-			if absX < ctx.clip.X || absX >= ctx.clip.X+ctx.clip.Width {
-				continue
+		for absY := startY; absY < endY; absY++ {
+			for absX := startX; absX < endX; absX++ {
+				ctx.terminal.SetCell(absX, absY, cell)
 			}
+		}
+		return
+	}
 
-			// Determine effective background color for this cell
-			effectiveBg := bgColor
-			if !bgColor.IsOpaque() {
-				// Semi-transparent: blend over inherited background
-				inherited := Color{}
-				if ctx.inheritedBgAt != nil {
-					inherited = ctx.inheritedBgAt(absX, absY)
-				}
-				if !inherited.IsSet() {
-					inherited = Black
-				}
-				effectiveBg = bgColor.BlendOver(inherited)
+	if ctx.inheritedBgAt == nil {
+		*cell = uv.Cell{
+			Content: " ",
+			Width:   1,
+			Style:   uv.Style{Bg: ctx.toANSI(bgColor.BlendOver(Black))},
+		}
+		for absY := startY; absY < endY; absY++ {
+			for absX := startX; absX < endX; absX++ {
+				ctx.terminal.SetCell(absX, absY, cell)
 			}
+		}
+		return
+	}
 
-			cellStyle := uv.Style{
-				Bg: effectiveBg.toANSI(),
+	*cell = uv.Cell{Content: " ", Width: 1}
+	var hasLast bool
+	var lastInherited Color
+	var lastBgANSI color.Color
+	for absY := startY; absY < endY; absY++ {
+		for absX := startX; absX < endX; absX++ {
+			inherited := ctx.inheritedBgAt(absX, absY)
+			if !inherited.IsSet() {
+				inherited = Black
 			}
-			cell := &uv.Cell{Content: " ", Width: 1, Style: cellStyle}
+			if !hasLast || inherited != lastInherited {
+				lastInherited = inherited
+				lastBgANSI = ctx.toANSI(bgColor.BlendOver(inherited))
+				hasLast = true
+			}
+			cell.Style.Bg = lastBgANSI
+			ctx.terminal.SetCell(absX, absY, cell)
+		}
+	}
+}
+
+// fillOpaqueProvider fills an opaque widget background in absolute screen
+// coordinates, clamping to ctx.clip upfront and reusing a single uv.Cell.
+func (ctx *RenderContext) fillOpaqueProvider(originX, originY, width, height int, bg ColorProvider) {
+	if width <= 0 || height <= 0 {
+		return
+	}
+	startY := max(originY, ctx.clip.Y)
+	endY := min(originY+height, ctx.clip.Y+ctx.clip.Height)
+	startX := max(originX, ctx.clip.X)
+	endX := min(originX+width, ctx.clip.X+ctx.clip.Width)
+	if startX >= endX || startY >= endY {
+		return
+	}
+
+	cell := ctx.scratchCell()
+	if solid, ok := bg.(Color); ok {
+		*cell = uv.Cell{
+			Content: " ",
+			Width:   1,
+			Style:   uv.Style{Bg: ctx.toANSI(solid)},
+		}
+		for absY := startY; absY < endY; absY++ {
+			for absX := startX; absX < endX; absX++ {
+				ctx.terminal.SetCell(absX, absY, cell)
+			}
+		}
+		return
+	}
+
+	*cell = uv.Cell{Content: " ", Width: 1}
+	var hasLast bool
+	var lastColor Color
+	var lastBgANSI color.Color
+	for absY := startY; absY < endY; absY++ {
+		row := absY - originY
+		for absX := startX; absX < endX; absX++ {
+			cellColor := bg.ColorAt(width, height, absX-originX, row)
+			if !hasLast || cellColor != lastColor {
+				lastColor = cellColor
+				lastBgANSI = ctx.toANSI(cellColor)
+				hasLast = true
+			}
+			cell.Style.Bg = lastBgANSI
 			ctx.terminal.SetCell(absX, absY, cell)
 		}
 	}
@@ -380,37 +571,47 @@ func (ctx *RenderContext) FillRect(x, y, width, height int, bgColor Color) {
 // the backdrop color over both foreground and background colors.
 // This creates a true transparency effect where text behind is still visible.
 func (ctx *RenderContext) DrawBackdrop(x, y, width, height int, backdrop ColorProvider) {
-	if backdrop == nil || !backdrop.IsSet() {
+	if backdrop == nil || !backdrop.IsSet() || width <= 0 || height <= 0 {
 		return
 	}
 
-	for row := 0; row < height; row++ {
-		absY := ctx.Y + y + row
-		// Skip rows outside vertical clip bounds
-		if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height {
-			continue
-		}
+	originX := ctx.X + x
+	originY := ctx.Y + y
+	startY := max(originY, ctx.clip.Y)
+	endY := min(originY+height, ctx.clip.Y+ctx.clip.Height)
+	startX := max(originX, ctx.clip.X)
+	endX := min(originX+width, ctx.clip.X+ctx.clip.Width)
+	if startX >= endX || startY >= endY {
+		return
+	}
 
-		for col := 0; col < width; col++ {
-			absX := ctx.X + x + col
-			// Skip columns outside horizontal clip bounds
-			if absX < ctx.clip.X || absX >= ctx.clip.X+ctx.clip.Width {
-				continue
-			}
+	solidBackdrop, isSolidBackdrop := backdrop.(Color)
+	if isSolidBackdrop && (!solidBackdrop.IsSet() || solidBackdrop.Alpha() <= 0) {
+		return
+	}
 
-			backdropColor := backdrop.ColorAt(width, height, col, row)
-			if !backdropColor.IsSet() || backdropColor.Alpha() <= 0 {
-				continue
+	cell := ctx.scratchCell()
+	for absY := startY; absY < endY; absY++ {
+		row := absY - originY
+		for absX := startX; absX < endX; absX++ {
+			var backdropColor Color
+			if isSolidBackdrop {
+				backdropColor = solidBackdrop
+			} else {
+				backdropColor = backdrop.ColorAt(width, height, absX-originX, row)
+				if !backdropColor.IsSet() || backdropColor.Alpha() <= 0 {
+					continue
+				}
 			}
 
 			// Read existing cell from terminal buffer
 			existingCell := ctx.terminal.CellAt(absX, absY)
 			if existingCell == nil {
 				// No existing cell, just fill with backdrop color
-				cell := &uv.Cell{
+				*cell = uv.Cell{
 					Content: " ",
 					Width:   1,
-					Style:   uv.Style{Bg: backdropColor.toANSI()},
+					Style:   uv.Style{Bg: ctx.toANSI(backdropColor)},
 				}
 				ctx.terminal.SetCell(absX, absY, cell)
 				continue
@@ -425,17 +626,17 @@ func (ctx *RenderContext) DrawBackdrop(x, y, width, height int, backdrop ColorPr
 			blendedBg := backdropColor.BlendOver(existingBg)
 
 			// Re-write cell with same content but blended colors
-			newCell := &uv.Cell{
+			*cell = uv.Cell{
 				Content: existingCell.Content,
 				Width:   existingCell.Width,
 				Style: uv.Style{
-					Fg:        blendedFg.toANSI(),
-					Bg:        blendedBg.toANSI(),
+					Fg:        ctx.toANSI(blendedFg),
+					Bg:        ctx.toANSI(blendedBg),
 					Attrs:     existingCell.Style.Attrs,
 					Underline: existingCell.Style.Underline,
 				},
 			}
-			ctx.terminal.SetCell(absX, absY, newCell)
+			ctx.terminal.SetCell(absX, absY, cell)
 		}
 	}
 }
@@ -753,107 +954,224 @@ func (ctx *RenderContext) DrawText(x, y int, text string) {
 	ctx.DrawStyledText(x, y, text, Style{})
 }
 
+func (ctx *RenderContext) drawConstantStyleText(absX, absY int, text string, cell *uv.Cell) {
+	clipLeft := ctx.clip.X
+	clipRight := ctx.clip.X + ctx.clip.Width
+	col := 0
+	for remaining := text; len(remaining) > 0; {
+		grapheme, width, rest := nextGrapheme(remaining)
+		cellX := absX + col
+		if cellX >= clipRight {
+			return
+		}
+		if cellX >= clipLeft {
+			cell.Content = grapheme
+			cell.Width = width
+			ctx.terminal.SetCell(cellX, absY, cell)
+		}
+		col += width
+		remaining = rest
+	}
+}
+
+func (ctx *RenderContext) drawInheritedBgText(absX, absY int, text string, cell *uv.Cell) {
+	clipLeft := ctx.clip.X
+	clipRight := ctx.clip.X + ctx.clip.Width
+	var hasLastInherited bool
+	var lastInherited Color
+	var lastInheritedANSI color.Color
+	col := 0
+	for remaining := text; len(remaining) > 0; {
+		grapheme, width, rest := nextGrapheme(remaining)
+		cellX := absX + col
+		if cellX >= clipRight {
+			return
+		}
+		if cellX >= clipLeft {
+			var bgANSI color.Color
+			if existing, ok := ctx.existingBgANSI(cellX, absY); ok {
+				bgANSI = existing
+			} else if ctx.inheritedBgAt != nil {
+				inherited := ctx.inheritedBgAt(cellX, absY)
+				if inherited.IsSet() {
+					if !hasLastInherited || inherited != lastInherited {
+						lastInherited = inherited
+						lastInheritedANSI = ctx.toANSI(inherited)
+						hasLastInherited = true
+					}
+					bgANSI = lastInheritedANSI
+				}
+			}
+			cell.Content = grapheme
+			cell.Width = width
+			cell.Style.Bg = bgANSI
+			ctx.terminal.SetCell(cellX, absY, cell)
+		}
+		col += width
+		remaining = rest
+	}
+}
+
 // DrawStyledText draws styled text at the given position relative to this context.
 func (ctx *RenderContext) DrawStyledText(x, y int, text string, style Style) {
+	if len(text) == 0 {
+		return
+	}
+
 	absX := ctx.X + x
 	absY := ctx.Y + y
 
-	// Skip if outside vertical clip bounds
-	if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height {
+	// Skip if outside vertical clip bounds or past right edge
+	if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height || absX >= ctx.clip.X+ctx.clip.Width {
 		return
 	}
 
 	// Check if we have explicit foreground/background colors
 	hasExplicitFg := style.ForegroundColor != nil && style.ForegroundColor.IsSet()
+	var solidFg Color
+	var solidFgOK bool
+	if hasExplicitFg {
+		solidFg, solidFgOK = style.ForegroundColor.(Color)
+	}
+
 	hasExplicitBg := style.BackgroundColor != nil && style.BackgroundColor.IsSet()
+	var solidBg Color
+	var solidBgOK bool
+	if hasExplicitBg {
+		solidBg, solidBgOK = style.BackgroundColor.(Color)
+	}
 
-	// Calculate text width for foreground gradient sampling
-	// Use trimmed text (no trailing spaces) so gradients span actual content, not padding
-	textWidth := ansi.StringWidth(strings.TrimRight(text, " "))
+	attrs := buildUVAttrs(style.Bold, style.Faint, style.Italic, style.Blink, style.Reverse, style.Conceal, style.Strikethrough)
+	underline := toUVUnderline(style.Underline)
+	var underlineColor color.Color
+	if style.UnderlineColor.IsSet() {
+		underlineColor = ctx.toANSI(style.UnderlineColor)
+	}
 
-	// Build text attributes bitmask
-	var attrs uint8
-	if style.Bold {
-		attrs |= uv.AttrBold
+	cell := ctx.scratchCell()
+
+	// Fast path 1: opaque solid background + unset or solid foreground.
+	// Style is constant across the whole string and needs no terminal CellAt reads.
+	if hasExplicitBg && solidBgOK && solidBg.IsOpaque() && (!hasExplicitFg || solidFgOK) {
+		var fgANSI color.Color
+		if hasExplicitFg {
+			fgANSI = ctx.toANSI(blendForeground(solidFg, solidBg))
+		}
+		*cell = uv.Cell{
+			Style: uv.Style{
+				Fg:             fgANSI,
+				Bg:             ctx.toANSI(solidBg),
+				Attrs:          attrs,
+				Underline:      underline,
+				UnderlineColor: underlineColor,
+			},
+		}
+		ctx.drawConstantStyleText(absX, absY, text, cell)
+		return
 	}
-	if style.Faint {
-		attrs |= uv.AttrFaint
+
+	// Fast path 2: inherited background + unset or opaque solid foreground.
+	// Reuses existing ansi.RGBColor cells directly without FromANSI/toANSI round-trips.
+	if !hasExplicitBg && (!hasExplicitFg || (solidFgOK && solidFg.IsOpaque())) {
+		var fgANSI color.Color
+		if hasExplicitFg {
+			fgANSI = ctx.toANSI(solidFg)
+		}
+		*cell = uv.Cell{
+			Style: uv.Style{
+				Fg:             fgANSI,
+				Attrs:          attrs,
+				Underline:      underline,
+				UnderlineColor: underlineColor,
+			},
+		}
+		ctx.drawInheritedBgText(absX, absY, text, cell)
+		return
 	}
-	if style.Italic {
-		attrs |= uv.AttrItalic
+
+	// Calculate text width only for non-solid foreground providers (gradients/shimmers).
+	// Use trimmed text (no trailing spaces) so gradients span actual content, not padding.
+	var textWidth int
+	if hasExplicitFg && !solidFgOK {
+		textWidth = ansi.StringWidth(strings.TrimRight(text, " "))
 	}
-	if style.Blink {
-		attrs |= uv.AttrBlink
+
+	var explicitBg Color
+	explicitBgResolved := solidBgOK
+	if solidBgOK {
+		explicitBg = solidBg
 	}
-	if style.Reverse {
-		attrs |= uv.AttrReverse
+
+	*cell = uv.Cell{
+		Style: uv.Style{
+			Attrs:          attrs,
+			Underline:      underline,
+			UnderlineColor: underlineColor,
+		},
 	}
-	if style.Conceal {
-		attrs |= uv.AttrConceal
-	}
-	if style.Strikethrough {
-		attrs |= uv.AttrStrikethrough
-	}
+
+	clipLeft := ctx.clip.X
+	clipRight := ctx.clip.X + ctx.clip.Width
 
 	// Draw each grapheme cluster as a cell, advancing by its display width
 	col := 0
-	remaining := text
-	for len(remaining) > 0 {
-		grapheme, width := ansi.FirstGraphemeCluster(remaining, ansi.GraphemeWidth)
+	for remaining := text; len(remaining) > 0; {
+		grapheme, width, rest := nextGrapheme(remaining)
 		cellX := absX + col
 		// Stop if we've passed the right edge of clip rect
-		if cellX >= ctx.clip.X+ctx.clip.Width {
+		if cellX >= clipRight {
 			break
 		}
 		// Only draw if within horizontal clip bounds
-		if cellX >= ctx.clip.X {
-			// Get actual background from terminal buffer (for transparency over siblings)
-			var screenBg Color
-			if existing := ctx.terminal.CellAt(cellX, absY); existing != nil {
-				screenBg = FromANSI(existing.Style.Bg)
-			}
-			if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
-				screenBg = ctx.inheritedBgAt(cellX, absY)
+		if cellX >= clipLeft {
+			if hasExplicitBg && !explicitBgResolved {
+				explicitBg = style.BackgroundColor.ColorAt(1, 1, 0, 0)
+				explicitBgResolved = true
 			}
 
-			// Sample background at this cell's position
 			var bg Color
-			if hasExplicitBg {
-				bg = style.BackgroundColor.ColorAt(1, 1, 0, 0)
-				if !bg.IsOpaque() {
+			if hasExplicitBg && explicitBg.IsOpaque() {
+				bg = explicitBg
+			} else {
+				// Get actual background from terminal buffer (for transparency over siblings)
+				var screenBg Color
+				if existing := ctx.terminal.CellAt(cellX, absY); existing != nil {
+					screenBg = FromANSI(existing.Style.Bg)
+				}
+				if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
+					screenBg = ctx.inheritedBgAt(cellX, absY)
+				}
+				if hasExplicitBg {
 					if !screenBg.IsSet() {
 						screenBg = Black
 					}
-					bg = bg.BlendOver(screenBg)
+					bg = explicitBg.BlendOver(screenBg)
+				} else {
+					bg = screenBg
 				}
-			} else {
-				bg = screenBg
 			}
 
 			// Sample foreground at this cell's position (supports gradients)
 			var fg Color
 			if hasExplicitFg {
-				// Sample from ColorProvider using text width and context height
-				// This allows horizontal gradients per-line and vertical gradients across lines
-				fg = style.ForegroundColor.ColorAt(textWidth, ctx.Height, col, y)
-				fg = blendForeground(fg, bg)
+				if solidFgOK {
+					fg = blendForeground(solidFg, bg)
+				} else {
+					// Sample from ColorProvider using text width and context height
+					// This allows horizontal gradients per-line and vertical gradients across lines
+					fg = style.ForegroundColor.ColorAt(textWidth, ctx.Height, col, y)
+					fg = blendForeground(fg, bg)
+				}
 			}
 
-			cellStyle := uv.Style{
-				Fg:        fg.toANSI(),
-				Bg:        bg.toANSI(),
-				Attrs:     attrs,
-				Underline: toUVUnderline(style.Underline),
-			}
-			if style.UnderlineColor.IsSet() {
-				cellStyle.UnderlineColor = style.UnderlineColor.toANSI()
-			}
-
-			cell := &uv.Cell{Content: grapheme, Width: width, Style: cellStyle}
+			cell.Content = grapheme
+			cell.Width = width
+			cell.Style.Fg = ctx.toANSI(fg)
+			cell.Style.Bg = ctx.toANSI(bg)
 			ctx.terminal.SetCell(cellX, absY, cell)
 		}
 		col += width
-		remaining = remaining[len(grapheme):]
+		remaining = rest
 	}
 }
 
@@ -861,17 +1179,21 @@ func (ctx *RenderContext) DrawStyledText(x, y int, text string, style Style) {
 // The baseStyle provides default colors when span style doesn't specify them.
 // Returns the number of characters drawn (for positioning subsequent spans).
 func (ctx *RenderContext) DrawSpan(x, y int, span Span, baseStyle Style) int {
-	return ctx.drawSpan(x, y, span, baseStyle, ansi.StringWidth(span.Text))
+	return ctx.drawSpan(x, y, span, baseStyle, stringDisplayWidth(span.Text))
 }
 
 // drawSpan accepts a width already measured during rich text wrapping. Keeping
 // that width also preserves the coordinate system used for gradient sampling.
 func (ctx *RenderContext) drawSpan(x, y int, span Span, baseStyle Style, spanWidth int) int {
+	if len(span.Text) == 0 {
+		return spanWidth
+	}
+
 	absX := ctx.X + x
 	absY := ctx.Y + y
 
-	// Skip if outside vertical clip bounds
-	if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height {
+	// Skip if outside vertical clip bounds or past right edge
+	if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height || absX >= ctx.clip.X+ctx.clip.Width {
 		return spanWidth
 	}
 
@@ -879,107 +1201,156 @@ func (ctx *RenderContext) drawSpan(x, y int, span Span, baseStyle Style, spanWid
 	spanHasFg := span.Style.Foreground.IsSet()
 	baseFgProvider := baseStyle.ForegroundColor
 	hasBaseFg := baseFgProvider != nil && baseFgProvider.IsSet()
+	hasFg := spanHasFg || hasBaseFg
+	var solidFg Color
+	var solidFgOK bool
+	if spanHasFg {
+		solidFg = span.Style.Foreground
+		solidFgOK = true
+	} else if hasBaseFg {
+		solidFg, solidFgOK = baseFgProvider.(Color)
+	}
 
-	// Check if span has explicit background
+	// Check if span or base style has explicit background
 	explicitBg := span.Style.Background
 	hasExplicitBg := explicitBg.IsSet()
-	hasBaseBg := baseStyle.BackgroundColor != nil && baseStyle.BackgroundColor.IsSet()
+	hasBaseBg := !hasExplicitBg && baseStyle.BackgroundColor != nil && baseStyle.BackgroundColor.IsSet()
+	hasBg := hasExplicitBg || hasBaseBg
+	var solidBg Color
+	var solidBgOK bool
+	if hasExplicitBg {
+		solidBg = explicitBg
+		solidBgOK = true
+	} else if hasBaseBg {
+		solidBg, solidBgOK = baseStyle.BackgroundColor.(Color)
+	}
 
-	// Build text attributes bitmask
-	var attrs uint8
-	if span.Style.Bold {
-		attrs |= uv.AttrBold
-	}
-	if span.Style.Faint {
-		attrs |= uv.AttrFaint
-	}
-	if span.Style.Italic {
-		attrs |= uv.AttrItalic
-	}
-	if span.Style.Blink {
-		attrs |= uv.AttrBlink
-	}
-	if span.Style.Reverse {
-		attrs |= uv.AttrReverse
-	}
-	if span.Style.Conceal {
-		attrs |= uv.AttrConceal
-	}
-	if span.Style.Strikethrough {
-		attrs |= uv.AttrStrikethrough
+	attrs := buildUVAttrs(span.Style.Bold, span.Style.Faint, span.Style.Italic, span.Style.Blink, span.Style.Reverse, span.Style.Conceal, span.Style.Strikethrough)
+	underline := toUVUnderline(span.Style.Underline)
+	var underlineColor color.Color
+	if span.Style.UnderlineColor.IsSet() {
+		underlineColor = ctx.toANSI(span.Style.UnderlineColor)
 	}
 	link := terminalLink(span.Style.Link)
 
+	cell := ctx.scratchCell()
+
+	// Fast path 1: opaque solid background + unset or solid foreground.
+	if hasBg && solidBgOK && solidBg.IsOpaque() && (!hasFg || solidFgOK) {
+		var fgANSI color.Color
+		if hasFg {
+			fgANSI = ctx.toANSI(blendForeground(solidFg, solidBg))
+		}
+		*cell = uv.Cell{
+			Style: uv.Style{
+				Fg:             fgANSI,
+				Bg:             ctx.toANSI(solidBg),
+				Attrs:          attrs,
+				Underline:      underline,
+				UnderlineColor: underlineColor,
+			},
+			Link: link,
+		}
+		ctx.drawConstantStyleText(absX, absY, span.Text, cell)
+		return spanWidth
+	}
+
+	// Fast path 2: inherited background + unset or opaque solid foreground.
+	if !hasBg && (!hasFg || (solidFgOK && solidFg.IsOpaque())) {
+		var fgANSI color.Color
+		if hasFg {
+			fgANSI = ctx.toANSI(solidFg)
+		}
+		*cell = uv.Cell{
+			Style: uv.Style{
+				Fg:             fgANSI,
+				Attrs:          attrs,
+				Underline:      underline,
+				UnderlineColor: underlineColor,
+			},
+			Link: link,
+		}
+		ctx.drawInheritedBgText(absX, absY, span.Text, cell)
+		return spanWidth
+	}
+
+	var resolvedBg Color
+	bgResolved := solidBgOK
+	if solidBgOK {
+		resolvedBg = solidBg
+	}
+
+	*cell = uv.Cell{
+		Style: uv.Style{
+			Attrs:          attrs,
+			Underline:      underline,
+			UnderlineColor: underlineColor,
+		},
+		Link: link,
+	}
+
+	clipLeft := ctx.clip.X
+	clipRight := ctx.clip.X + ctx.clip.Width
+
 	// Draw each grapheme cluster as a cell, advancing by its display width
 	col := 0
-	remaining := span.Text
-	for len(remaining) > 0 {
-		grapheme, width := ansi.FirstGraphemeCluster(remaining, ansi.GraphemeWidth)
+	for remaining := span.Text; len(remaining) > 0; {
+		grapheme, width, rest := nextGrapheme(remaining)
 		cellX := absX + col
 		// Stop if we've passed the right edge of clip rect
-		if cellX >= ctx.clip.X+ctx.clip.Width {
+		if cellX >= clipRight {
 			break
 		}
 		// Only draw if within horizontal clip bounds
-		if cellX >= ctx.clip.X {
-			// Get actual background from terminal buffer (for transparency over siblings)
-			var screenBg Color
-			if existing := ctx.terminal.CellAt(cellX, absY); existing != nil {
-				screenBg = FromANSI(existing.Style.Bg)
-			}
-			if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
-				screenBg = ctx.inheritedBgAt(cellX, absY)
+		if cellX >= clipLeft {
+			if hasBg && !bgResolved {
+				resolvedBg = baseStyle.BackgroundColor.ColorAt(1, 1, 0, 0)
+				bgResolved = true
 			}
 
-			// Sample background at this cell's position
 			var bg Color
-			if hasExplicitBg {
-				bg = explicitBg
-				if !bg.IsOpaque() {
-					if !screenBg.IsSet() {
-						screenBg = Black
-					}
-					bg = bg.BlendOver(screenBg)
-				}
-			} else if hasBaseBg {
-				bg = baseStyle.BackgroundColor.ColorAt(1, 1, 0, 0)
-				if !bg.IsOpaque() {
-					if !screenBg.IsSet() {
-						screenBg = Black
-					}
-					bg = bg.BlendOver(screenBg)
-				}
+			if hasBg && resolvedBg.IsOpaque() {
+				bg = resolvedBg
 			} else {
-				bg = screenBg
+				// Get actual background from terminal buffer (for transparency over siblings)
+				var screenBg Color
+				if existing := ctx.terminal.CellAt(cellX, absY); existing != nil {
+					screenBg = FromANSI(existing.Style.Bg)
+				}
+				if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
+					screenBg = ctx.inheritedBgAt(cellX, absY)
+				}
+				if hasBg {
+					if !screenBg.IsSet() {
+						screenBg = Black
+					}
+					bg = resolvedBg.BlendOver(screenBg)
+				} else {
+					bg = screenBg
+				}
 			}
 
 			// Determine foreground color: span style (Color) overrides base style (ColorProvider)
 			var cellFg Color
-			if spanHasFg {
-				// Span has explicit foreground color
-				cellFg = blendForeground(span.Style.Foreground, bg)
-			} else if hasBaseFg {
-				// Fall back to base style foreground (sample from ColorProvider)
-				// Use span width for horizontal and context height for vertical gradients
-				cellFg = baseFgProvider.ColorAt(spanWidth, ctx.Height, col, y)
-				cellFg = blendForeground(cellFg, bg)
+			if hasFg {
+				if solidFgOK {
+					cellFg = blendForeground(solidFg, bg)
+				} else {
+					// Fall back to base style foreground (sample from ColorProvider)
+					// Use span width for horizontal and context height for vertical gradients
+					cellFg = baseFgProvider.ColorAt(spanWidth, ctx.Height, col, y)
+					cellFg = blendForeground(cellFg, bg)
+				}
 			}
 
-			cellStyle := uv.Style{
-				Fg:        cellFg.toANSI(),
-				Bg:        bg.toANSI(),
-				Attrs:     attrs,
-				Underline: toUVUnderline(span.Style.Underline),
-			}
-			if span.Style.UnderlineColor.IsSet() {
-				cellStyle.UnderlineColor = span.Style.UnderlineColor.toANSI()
-			}
-
-			cell := &uv.Cell{Content: grapheme, Width: width, Style: cellStyle, Link: link}
+			cell.Content = grapheme
+			cell.Width = width
+			cell.Style.Fg = ctx.toANSI(cellFg)
+			cell.Style.Bg = ctx.toANSI(bg)
 			ctx.terminal.SetCell(cellX, absY, cell)
 		}
 		col += width
-		remaining = remaining[len(grapheme):]
+		remaining = rest
 	}
 
 	return spanWidth
@@ -987,6 +1358,7 @@ func (ctx *RenderContext) drawSpan(x, y int, span Span, baseStyle Style, spanWid
 
 // Renderer handles the widget tree rendering pipeline.
 type Renderer struct {
+	scratch                         renderScratch
 	signals                         signalDirtyQueue
 	drag                            *dragSession
 	dragDirty                       bool
@@ -1258,27 +1630,7 @@ func (r *Renderer) renderTreeWithParent(ctx *RenderContext, tree RenderTree, scr
 			backdropCtx := ctx.SubContext(absBorderX, absBorderY, box.Width, box.Height)
 			backdropCtx.DrawBackdrop(0, 0, box.Width, box.Height, style.BackgroundColor)
 		} else {
-			// Opaque background - fill with solid color
-			for row := 0; row < box.Height; row++ {
-				absY := trueAbsBorderY + row
-				if absY < ctx.clip.Y || absY >= ctx.clip.Y+ctx.clip.Height {
-					continue
-				}
-
-				for col := 0; col < box.Width; col++ {
-					absX := trueAbsBorderX + col
-					if absX < ctx.clip.X || absX >= ctx.clip.X+ctx.clip.Width {
-						continue
-					}
-
-					// Sample color at this position (works for both solid colors and gradients)
-					cellColor := style.BackgroundColor.ColorAt(box.Width, box.Height, col, row)
-
-					cellStyle := uv.Style{Bg: cellColor.toANSI()}
-					cell := &uv.Cell{Content: " ", Width: 1, Style: cellStyle}
-					ctx.terminal.SetCell(absX, absY, cell)
-				}
-			}
+			ctx.fillOpaqueProvider(trueAbsBorderX, trueAbsBorderY, box.Width, box.Height, style.BackgroundColor)
 		}
 	}
 
