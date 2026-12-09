@@ -137,6 +137,11 @@ func (s *appSession) handle(ev uv.Event, subX, subY float64) inputResult {
 		key := KeyEvent{event: ev}
 		// A chord in progress may continue with ctrl+c ("ctrl+k ctrl+c").
 		if !s.focus.capturesKey(key) && !s.focus.chordPending() && ev.MatchString("ctrl+c") {
+			// The root widget may take the request over; see QuitRequestHandler.
+			if handler, ok := s.root.(QuitRequestHandler); ok {
+				handler.OnQuitRequest()
+				return inputRender
+			}
 			return inputQuit
 		}
 		s.resetCursorPulse()

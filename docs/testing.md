@@ -76,7 +76,7 @@ After each input the Pilot draws frames until nothing is left to do. Work queued
 | `FocusedID()` | The ID of the focused widget |
 | `Keybinds()` | The keybinds active for the focused widget, as `KeybindBar` sees them |
 | `Clipboard()` | What the app last copied with `SetClipboard` |
-| `Exited()` | Whether the app quit through `Quit` or ctrl+c |
+| `Exited()` | Whether the app quit through `Quit` or ctrl+c. A root `QuitRequestHandler` is asked about ctrl+c, as in a running app |
 | `Buffer()` | The screen's cells, for checks on colors or styles |
 | `AssertSnapshot(name, description)` | Compares the screen with `testdata/<TestName>_<name>.svg` |
 

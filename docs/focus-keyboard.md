@@ -91,6 +91,32 @@ and handle chords: `FormatKeyVerbose` (`Ctrl+k Ctrl+s`), `FormatKeyCaret`
 key, chords included. Widgets other than the bar can read the same information
 with `ctx.ActiveKeybinds()` and `ctx.PendingChord()`.
 
+## Quitting
+
+Ctrl+C quits the app, and so does calling `t.Quit()` from a keybind or handler.
+
+To confirm first, or save, implement `QuitRequestHandler` on the root widget.
+Ctrl+C then calls `OnQuitRequest` instead of quitting, and the app keeps
+running with focus where it was:
+
+```go
+func (a *App) OnQuitRequest() {
+    if !a.unsaved.Peek() || a.confirming.Peek() {
+        t.Quit() // nothing to lose, or ctrl+c pressed again at the prompt
+        return
+    }
+    a.confirming.Set(true) // Build shows a "Discard changes?" dialog
+}
+```
+
+`t.Quit()` always quits, so call it when the user confirms. `OnQuitRequest`
+runs on the UI goroutine, like a keybind action, and only the root widget is
+asked. A [chord](#chords) that continues with ctrl+c still gets the key, as
+does a focused widget that captures it.
+
+In a [Pilot](testing.md) test, `p.Press("ctrl+c")` goes through the same
+handler, and `p.Exited()` reports whether the app quit.
+
 ## Focus in snapshots
 
 Outside a running app, call `RequestFocus` with a stable widget ID immediately

@@ -190,8 +190,28 @@ func startTerminal(t *uv.Terminal, ttys ...*os.File) error {
 	return err
 }
 
-// Quit exits the running application gracefully.
-// This performs the same teardown as pressing Ctrl+C.
+// QuitRequestHandler is implemented by a root widget that decides what
+// happens when the user asks to quit by pressing ctrl+c.
+//
+// Without it, ctrl+c quits the app. With it, ctrl+c calls OnQuitRequest
+// instead and the app keeps running, with focus and state as they were: the
+// handler can show a confirmation, save first, or call [Quit] straight away
+// when there is nothing to lose. [Quit] always quits, so call it once the
+// user confirms. To let a second ctrl+c quit while a confirmation is showing,
+// call [Quit] from the handler when it is already open.
+//
+// OnQuitRequest runs on the UI goroutine, like a keybind action. Only the
+// root widget passed to [Run], [RunInline] or [NewPilot] is asked. Ctrl+c
+// doesn't reach it when the focused widget captures the key (see
+// [KeyCapturer]) or when ctrl+c continues a chord. Nothing else is a quit
+// request: [Quit] and a panic end the app without asking, as does a signal
+// that kills the process.
+type QuitRequestHandler interface {
+	OnQuitRequest()
+}
+
+// Quit exits the running application gracefully. It always quits: a
+// [QuitRequestHandler] is asked about ctrl+c, not about Quit.
 func Quit() {
 	if appCancel != nil {
 		appCancel()

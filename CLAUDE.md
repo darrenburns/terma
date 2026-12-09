@@ -458,6 +458,10 @@ Stack{
 - **Paste**: bracketed paste is on. A paste goes to the focused widget's `HandlePaste` (`PasteHandler`), then
   bubbles to ancestors and the root; unhandled pastes are dropped. `TextInput`/`TextArea` insert it as one edit,
   and their `OnPaste func(string) bool` hook can consume it first.
+- **Quitting**: ctrl+c quits, as does `Quit()`. A root widget that implements `QuitRequestHandler`
+  (`OnQuitRequest()`) gets ctrl+c instead and the app keeps running (confirm, save, or call `Quit()`); `Quit()`
+  always quits. Routed in `appSession.handle`, so `Pilot.Press("ctrl+c")` exercises it. See
+  `docs/focus-keyboard.md`.
 - **External programs**: `RunExternal(cmd)` suspends the UI, runs `$EDITOR`/`$PAGER` attached to the terminal and
   redraws when it exits. Call it from an event handler or `Dispatch` callback (it blocks the event loop).
 - **Shimmer**: `Shimmer{State: NewShimmerState(period), Base: ..., Highlight: ...}` is a `ColorProvider` whose

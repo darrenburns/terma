@@ -362,7 +362,8 @@ func (p *Pilot) Clipboard() string {
 	return p.clipboard[SystemClipboard]
 }
 
-// Exited reports whether the app has quit, through [Quit] or ctrl+c.
+// Exited reports whether the app has quit, through [Quit] or ctrl+c. A root
+// widget that is a [QuitRequestHandler] gets ctrl+c instead, as in [Run].
 func (p *Pilot) Exited() bool {
 	p.t.Helper()
 	p.settle()

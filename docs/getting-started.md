@@ -55,7 +55,7 @@ func main() {
 }
 ```
 
-`t.Run(app)` takes over your terminal, renders your widget tree, and starts the event loop. The event loop handles keyboard input, window resizing, and other events. It returns when the user quits (usually `Ctrl+C`).
+`t.Run(app)` takes over your terminal, renders your widget tree, and starts the event loop. The event loop handles keyboard input, window resizing, and other events. It returns when the user quits (usually `Ctrl+C`). To confirm before quitting, see [Quitting](focus-keyboard.md#quitting).
 
 ## Adding Interactivity with Signals
 

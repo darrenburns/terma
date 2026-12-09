@@ -248,3 +248,93 @@ func TestPilot_KeyParsing(t *testing.T) {
 		assert.Error(t, err, bad)
 	}
 }
+
+// quitConfirmApp asks before quitting: the first ctrl+c shows a prompt, and
+// a second ctrl+c quits.
+type quitConfirmApp struct {
+	confirming Signal[bool]
+	note       *TextInputState
+	chorded    bool
+	requests   int
+}
+
+func newQuitConfirmApp() *quitConfirmApp {
+	return &quitConfirmApp{confirming: NewSignal(false), note: NewTextInputState("")}
+}
+
+func (a *quitConfirmApp) OnQuitRequest() {
+	a.requests++
+	if a.confirming.Peek() {
+		Quit()
+		return
+	}
+	a.confirming.Set(true)
+}
+
+func (a *quitConfirmApp) Keybinds() []Keybind {
+	return []Keybind{
+		{Key: "ctrl+q", Name: "Quit", Action: Quit},
+		{Key: "ctrl+g ctrl+c", Name: "Chord", Action: func() { a.chorded = true }},
+		{Key: "escape", Name: "Stay", Action: func() { a.confirming.Set(false) }},
+	}
+}
+
+func (a *quitConfirmApp) Build(ctx BuildContext) Widget {
+	status := "editing"
+	if a.confirming.Get() {
+		status = "quit? ctrl+c again to quit"
+	}
+	return Column{Children: []Widget{
+		TextInput{ID: "note", State: a.note},
+		Button{ID: "save", Label: "Save"},
+		Text{ID: "status", Content: status},
+	}}
+}
+
+func TestPilot_QuitRequestHandlerTakesCtrlC(t *testing.T) {
+	app := newQuitConfirmApp()
+	p := NewPilot(t, app, 40, 6)
+	p.Type("hi")
+	p.Press("tab")
+	require.Equal(t, "save", p.FocusedID())
+
+	p.Press("ctrl+c")
+	assert.False(t, p.Exited(), "the handler takes ctrl+c, so the app keeps running")
+	assert.Equal(t, 1, app.requests)
+	assert.Equal(t, "quit? ctrl+c again to quit", p.TextOf("status"), "state the handler sets is drawn")
+	assert.Equal(t, "save", p.FocusedID(), "focus stays where it was")
+
+	p.Press("escape", "tab")
+	p.Type("!")
+	assert.Equal(t, "editing", p.TextOf("status"))
+	assert.Equal(t, "hi!", app.note.GetText(), "the app carries on as before")
+
+	p.Press("ctrl+c")
+	assert.False(t, p.Exited())
+	p.Press("ctrl+c")
+	assert.Equal(t, 3, app.requests)
+	assert.True(t, p.Exited(), "the handler quits on the second ctrl+c")
+}
+
+func TestPilot_QuitIgnoresQuitRequestHandler(t *testing.T) {
+	app := newQuitConfirmApp()
+	p := NewPilot(t, app, 40, 6)
+	p.Press("tab", "ctrl+q")
+	assert.True(t, p.Exited(), "Quit always quits")
+	assert.Zero(t, app.requests)
+}
+
+func TestPilot_QuitRequestHandlerLeavesChordsAlone(t *testing.T) {
+	app := newQuitConfirmApp()
+	p := NewPilot(t, app, 40, 6)
+	p.Press("tab", "ctrl+g", "ctrl+c")
+	assert.Zero(t, app.requests, "ctrl+c that continues a chord is not a quit request")
+	assert.True(t, app.chorded)
+	assert.False(t, p.Exited())
+}
+
+func TestPilot_CtrlCQuitsWithoutQuitRequestHandler(t *testing.T) {
+	p := NewPilot(t, newPilotSignupApp(), 40, 12)
+	p.Press("ctrl+c")
+	assert.True(t, p.Exited())
+}
