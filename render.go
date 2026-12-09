@@ -616,6 +616,10 @@ func (ctx *RenderContext) DrawBackdrop(x, y, width, height int, backdrop ColorPr
 				ctx.terminal.SetCell(absX, absY, cell)
 				continue
 			}
+			if existingCell.IsZero() {
+				// Continuation cell of a wide grapheme; updating its leader cell preserves it.
+				continue
+			}
 
 			// Convert existing colors and blend with backdrop
 			existingFg := FromANSI(existingCell.Style.Fg)
@@ -954,8 +958,37 @@ func (ctx *RenderContext) DrawText(x, y int, text string) {
 	ctx.DrawStyledText(x, y, text, Style{})
 }
 
-func (ctx *RenderContext) drawConstantStyleText(absX, absY int, text string, cell *uv.Cell) {
+// clipWideRange reports how a grapheme of display width w starting at cellX
+// intersects ctx.visible and ctx.clip:
+//   - full is true when the whole grapheme lies within ctx.visible and touches
+//     ctx.clip, so it should be written intact at cellX (preserving wide cells
+//     across partial-repaint damage boundaries).
+//   - otherwise, [fillStart, fillEnd) are the columns inside both ctx.visible
+//     and ctx.clip that should be filled with styled spaces so wide cells never
+//     spill outside ctx.visible.
+func (ctx *RenderContext) clipWideRange(cellX, width int) (full bool, fillStart, fillEnd int) {
 	clipLeft := ctx.clip.X
+	clipRight := ctx.clip.X + ctx.clip.Width
+	if width <= 1 {
+		if cellX >= clipLeft && cellX < clipRight {
+			return true, 0, 0
+		}
+		return false, 0, 0
+	}
+	visLeft := ctx.visible.X
+	visRight := ctx.visible.X + ctx.visible.Width
+	left := max(cellX, visLeft)
+	right := min(cellX+width, visRight)
+	if left >= right || left >= clipRight || right <= clipLeft {
+		return false, 0, 0
+	}
+	if left == cellX && right == cellX+width {
+		return true, 0, 0
+	}
+	return false, max(left, clipLeft), min(right, clipRight)
+}
+
+func (ctx *RenderContext) drawConstantStyleText(absX, absY int, text string, cell *uv.Cell) {
 	clipRight := ctx.clip.X + ctx.clip.Width
 	col := 0
 	for remaining := text; len(remaining) > 0; {
@@ -964,10 +997,17 @@ func (ctx *RenderContext) drawConstantStyleText(absX, absY int, text string, cel
 		if cellX >= clipRight {
 			return
 		}
-		if cellX >= clipLeft {
+		full, fillStart, fillEnd := ctx.clipWideRange(cellX, width)
+		if full {
 			cell.Content = grapheme
 			cell.Width = width
 			ctx.terminal.SetCell(cellX, absY, cell)
+		} else if fillStart < fillEnd {
+			cell.Content = " "
+			cell.Width = 1
+			for x := fillStart; x < fillEnd; x++ {
+				ctx.terminal.SetCell(x, absY, cell)
+			}
 		}
 		col += width
 		remaining = rest
@@ -975,11 +1015,27 @@ func (ctx *RenderContext) drawConstantStyleText(absX, absY int, text string, cel
 }
 
 func (ctx *RenderContext) drawInheritedBgText(absX, absY int, text string, cell *uv.Cell) {
-	clipLeft := ctx.clip.X
 	clipRight := ctx.clip.X + ctx.clip.Width
 	var hasLastInherited bool
 	var lastInherited Color
 	var lastInheritedANSI color.Color
+	resolveBg := func(x int) color.Color {
+		if existing, ok := ctx.existingBgANSI(x, absY); ok {
+			return existing
+		}
+		if ctx.inheritedBgAt != nil {
+			inherited := ctx.inheritedBgAt(x, absY)
+			if inherited.IsSet() {
+				if !hasLastInherited || inherited != lastInherited {
+					lastInherited = inherited
+					lastInheritedANSI = ctx.toANSI(inherited)
+					hasLastInherited = true
+				}
+				return lastInheritedANSI
+			}
+		}
+		return nil
+	}
 	col := 0
 	for remaining := text; len(remaining) > 0; {
 		grapheme, width, rest := nextGrapheme(remaining)
@@ -987,25 +1043,19 @@ func (ctx *RenderContext) drawInheritedBgText(absX, absY int, text string, cell 
 		if cellX >= clipRight {
 			return
 		}
-		if cellX >= clipLeft {
-			var bgANSI color.Color
-			if existing, ok := ctx.existingBgANSI(cellX, absY); ok {
-				bgANSI = existing
-			} else if ctx.inheritedBgAt != nil {
-				inherited := ctx.inheritedBgAt(cellX, absY)
-				if inherited.IsSet() {
-					if !hasLastInherited || inherited != lastInherited {
-						lastInherited = inherited
-						lastInheritedANSI = ctx.toANSI(inherited)
-						hasLastInherited = true
-					}
-					bgANSI = lastInheritedANSI
-				}
-			}
+		full, fillStart, fillEnd := ctx.clipWideRange(cellX, width)
+		if full {
 			cell.Content = grapheme
 			cell.Width = width
-			cell.Style.Bg = bgANSI
+			cell.Style.Bg = resolveBg(cellX)
 			ctx.terminal.SetCell(cellX, absY, cell)
+		} else if fillStart < fillEnd {
+			cell.Content = " "
+			cell.Width = 1
+			for x := fillStart; x < fillEnd; x++ {
+				cell.Style.Bg = resolveBg(x)
+				ctx.terminal.SetCell(x, absY, cell)
+			}
 		}
 		col += width
 		remaining = rest
@@ -1110,7 +1160,6 @@ func (ctx *RenderContext) DrawStyledText(x, y int, text string, style Style) {
 		},
 	}
 
-	clipLeft := ctx.clip.X
 	clipRight := ctx.clip.X + ctx.clip.Width
 
 	// Draw each grapheme cluster as a cell, advancing by its display width
@@ -1122,53 +1171,57 @@ func (ctx *RenderContext) DrawStyledText(x, y int, text string, style Style) {
 		if cellX >= clipRight {
 			break
 		}
-		// Only draw if within horizontal clip bounds
-		if cellX >= clipLeft {
+		full, fillStart, fillEnd := ctx.clipWideRange(cellX, width)
+		if full || fillStart < fillEnd {
 			if hasExplicitBg && !explicitBgResolved {
 				explicitBg = style.BackgroundColor.ColorAt(1, 1, 0, 0)
 				explicitBgResolved = true
 			}
-
-			var bg Color
-			if hasExplicitBg && explicitBg.IsOpaque() {
-				bg = explicitBg
-			} else {
-				// Get actual background from terminal buffer (for transparency over siblings)
-				var screenBg Color
-				if existing := ctx.terminal.CellAt(cellX, absY); existing != nil {
-					screenBg = FromANSI(existing.Style.Bg)
-				}
-				if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
-					screenBg = ctx.inheritedBgAt(cellX, absY)
-				}
-				if hasExplicitBg {
-					if !screenBg.IsSet() {
-						screenBg = Black
+			resolveCellColors := func(x int) (color.Color, color.Color) {
+				var bg Color
+				if hasExplicitBg && explicitBg.IsOpaque() {
+					bg = explicitBg
+				} else {
+					var screenBg Color
+					if existing := ctx.terminal.CellAt(x, absY); existing != nil {
+						screenBg = FromANSI(existing.Style.Bg)
 					}
-					bg = explicitBg.BlendOver(screenBg)
-				} else {
-					bg = screenBg
+					if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
+						screenBg = ctx.inheritedBgAt(x, absY)
+					}
+					if hasExplicitBg {
+						if !screenBg.IsSet() {
+							screenBg = Black
+						}
+						bg = explicitBg.BlendOver(screenBg)
+					} else {
+						bg = screenBg
+					}
+				}
+				var fg Color
+				if hasExplicitFg {
+					if solidFgOK {
+						fg = blendForeground(solidFg, bg)
+					} else {
+						fg = style.ForegroundColor.ColorAt(textWidth, ctx.Height, col, y)
+						fg = blendForeground(fg, bg)
+					}
+				}
+				return ctx.toANSI(fg), ctx.toANSI(bg)
+			}
+			if full {
+				cell.Content = grapheme
+				cell.Width = width
+				cell.Style.Fg, cell.Style.Bg = resolveCellColors(cellX)
+				ctx.terminal.SetCell(cellX, absY, cell)
+			} else {
+				cell.Content = " "
+				cell.Width = 1
+				for x := fillStart; x < fillEnd; x++ {
+					cell.Style.Fg, cell.Style.Bg = resolveCellColors(x)
+					ctx.terminal.SetCell(x, absY, cell)
 				}
 			}
-
-			// Sample foreground at this cell's position (supports gradients)
-			var fg Color
-			if hasExplicitFg {
-				if solidFgOK {
-					fg = blendForeground(solidFg, bg)
-				} else {
-					// Sample from ColorProvider using text width and context height
-					// This allows horizontal gradients per-line and vertical gradients across lines
-					fg = style.ForegroundColor.ColorAt(textWidth, ctx.Height, col, y)
-					fg = blendForeground(fg, bg)
-				}
-			}
-
-			cell.Content = grapheme
-			cell.Width = width
-			cell.Style.Fg = ctx.toANSI(fg)
-			cell.Style.Bg = ctx.toANSI(bg)
-			ctx.terminal.SetCell(cellX, absY, cell)
 		}
 		col += width
 		remaining = rest
@@ -1289,7 +1342,6 @@ func (ctx *RenderContext) drawSpan(x, y int, span Span, baseStyle Style, spanWid
 		Link: link,
 	}
 
-	clipLeft := ctx.clip.X
 	clipRight := ctx.clip.X + ctx.clip.Width
 
 	// Draw each grapheme cluster as a cell, advancing by its display width
@@ -1301,53 +1353,57 @@ func (ctx *RenderContext) drawSpan(x, y int, span Span, baseStyle Style, spanWid
 		if cellX >= clipRight {
 			break
 		}
-		// Only draw if within horizontal clip bounds
-		if cellX >= clipLeft {
+		full, fillStart, fillEnd := ctx.clipWideRange(cellX, width)
+		if full || fillStart < fillEnd {
 			if hasBg && !bgResolved {
 				resolvedBg = baseStyle.BackgroundColor.ColorAt(1, 1, 0, 0)
 				bgResolved = true
 			}
-
-			var bg Color
-			if hasBg && resolvedBg.IsOpaque() {
-				bg = resolvedBg
-			} else {
-				// Get actual background from terminal buffer (for transparency over siblings)
-				var screenBg Color
-				if existing := ctx.terminal.CellAt(cellX, absY); existing != nil {
-					screenBg = FromANSI(existing.Style.Bg)
-				}
-				if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
-					screenBg = ctx.inheritedBgAt(cellX, absY)
-				}
-				if hasBg {
-					if !screenBg.IsSet() {
-						screenBg = Black
+			resolveCellColors := func(x int) (color.Color, color.Color) {
+				var bg Color
+				if hasBg && resolvedBg.IsOpaque() {
+					bg = resolvedBg
+				} else {
+					var screenBg Color
+					if existing := ctx.terminal.CellAt(x, absY); existing != nil {
+						screenBg = FromANSI(existing.Style.Bg)
 					}
-					bg = resolvedBg.BlendOver(screenBg)
-				} else {
-					bg = screenBg
+					if !screenBg.IsSet() && ctx.inheritedBgAt != nil {
+						screenBg = ctx.inheritedBgAt(x, absY)
+					}
+					if hasBg {
+						if !screenBg.IsSet() {
+							screenBg = Black
+						}
+						bg = resolvedBg.BlendOver(screenBg)
+					} else {
+						bg = screenBg
+					}
+				}
+				var cellFg Color
+				if hasFg {
+					if solidFgOK {
+						cellFg = blendForeground(solidFg, bg)
+					} else {
+						cellFg = baseFgProvider.ColorAt(spanWidth, ctx.Height, col, y)
+						cellFg = blendForeground(cellFg, bg)
+					}
+				}
+				return ctx.toANSI(cellFg), ctx.toANSI(bg)
+			}
+			if full {
+				cell.Content = grapheme
+				cell.Width = width
+				cell.Style.Fg, cell.Style.Bg = resolveCellColors(cellX)
+				ctx.terminal.SetCell(cellX, absY, cell)
+			} else {
+				cell.Content = " "
+				cell.Width = 1
+				for x := fillStart; x < fillEnd; x++ {
+					cell.Style.Fg, cell.Style.Bg = resolveCellColors(x)
+					ctx.terminal.SetCell(x, absY, cell)
 				}
 			}
-
-			// Determine foreground color: span style (Color) overrides base style (ColorProvider)
-			var cellFg Color
-			if hasFg {
-				if solidFgOK {
-					cellFg = blendForeground(solidFg, bg)
-				} else {
-					// Fall back to base style foreground (sample from ColorProvider)
-					// Use span width for horizontal and context height for vertical gradients
-					cellFg = baseFgProvider.ColorAt(spanWidth, ctx.Height, col, y)
-					cellFg = blendForeground(cellFg, bg)
-				}
-			}
-
-			cell.Content = grapheme
-			cell.Width = width
-			cell.Style.Fg = ctx.toANSI(cellFg)
-			cell.Style.Bg = ctx.toANSI(bg)
-			ctx.terminal.SetCell(cellX, absY, cell)
 		}
 		col += width
 		remaining = rest
