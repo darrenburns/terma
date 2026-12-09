@@ -552,15 +552,17 @@ type textAreaLayout struct {
 // selection. Content's mutation revision also detects in-place slice edits
 // published through the public Content.Set and Content.Update methods.
 type textAreaGeometry struct {
-	core         *anySignalCore[[]string]
-	revision     uint64
-	width        int
-	wrap         WrapMode
-	columns      []int // cumulative grapheme widths; newlines contribute zero
-	lineStarts   []int // grapheme indices of newline-delimited lines, including empty lines
-	layout       textAreaLayout
-	measured     [3]textAreaMeasuredLayout
-	nextMeasured int
+	core            *anySignalCore[[]string]
+	revision        uint64
+	width           int
+	wrap            WrapMode
+	columns         []int // cumulative grapheme widths; newlines contribute zero
+	lineStarts      []int // grapheme indices of newline-delimited lines, including empty lines
+	joinedText      string
+	joinedTextValid bool
+	layout          textAreaLayout
+	measured        [3]textAreaMeasuredLayout
+	nextMeasured    int
 }
 
 type textAreaMeasuredLayout struct {
@@ -576,6 +578,8 @@ func (s *TextAreaState) contentGeometry(graphemes []string, revision uint64) *te
 		cache.layout = textAreaLayout{}
 		cache.measured = [3]textAreaMeasuredLayout{}
 		cache.nextMeasured = 0
+		cache.joinedText = ""
+		cache.joinedTextValid = false
 		cache.core = s.Content.core
 		cache.revision = revision
 		if cap(cache.columns) < len(graphemes)+1 {
@@ -595,6 +599,15 @@ func (s *TextAreaState) contentGeometry(graphemes []string, revision uint64) *te
 		}
 	}
 	return cache
+}
+
+func (s *TextAreaState) joinedText(graphemes []string, revision uint64) string {
+	cache := s.contentGeometry(graphemes, revision)
+	if !cache.joinedTextValid {
+		cache.joinedText = joinGraphemes(graphemes)
+		cache.joinedTextValid = true
+	}
+	return cache.joinedText
 }
 
 func (s *TextAreaState) layoutFor(graphemes []string, revision uint64, wrap WrapMode, width, cursor int) textAreaLayout {
@@ -1604,8 +1617,14 @@ func (t TextArea) Render(ctx *RenderContext) {
 	layout := t.State.layoutFor(graphemes, revision, wrapMode, contentWidth, cursorIdx)
 	t.updateScrollOffsets(layout, contentWidth, ctx.Height)
 	t.revealMovedCursor(layout)
+
+	// Clip row rendering to the visible clip rect (critical when inside a Scrollable
+	// where ctx.Height is the full virtual document height).
+	startRow := max(0, ctx.clip.Y-ctx.Y)
+	endRow := min(ctx.Height, ctx.clip.Y+ctx.clip.Height-ctx.Y)
+
 	if gutterWidth > 0 {
-		t.renderLineNumbers(ctx, layout, gutterWidth, baseStyle, theme)
+		t.renderLineNumbers(ctx, layout, gutterWidth, startRow, endRow, baseStyle, theme)
 		ctx = ctx.SubContext(gutterWidth, 0, ctx.Width-gutterWidth, ctx.Height)
 	}
 
@@ -1613,7 +1632,7 @@ func (t TextArea) Render(ctx *RenderContext) {
 		placeholderStyle := baseStyle
 		placeholderStyle.ForegroundColor = theme.TextMuted
 		lines := wrapText(t.Placeholder, contentWidth, wrapMode)
-		for i := 0; i < ctx.Height && i < len(lines); i++ {
+		for i := startRow; i < endRow && i < len(lines); i++ {
 			line := lines[i]
 			if ansi.StringWidth(line) > contentWidth {
 				line = ansi.Truncate(line, contentWidth, "")
@@ -1634,15 +1653,7 @@ func (t TextArea) Render(ctx *RenderContext) {
 		return
 	}
 
-	// Build highlight maps
-	var highlightMap map[int]SpanStyle
-	if t.Highlighter != nil && len(graphemes) > 0 {
-		text := joinGraphemes(graphemes)
-		highlights := t.Highlighter.Highlight(text, graphemes)
-		highlightMap = buildHighlightMap(highlights)
-	}
-	lineHighlightMap := buildLineHighlightMap(t.LineHighlights, len(layout.lines))
-
+	// Subscribe to selection and search signals even if all rows are currently clipped.
 	selStart, selEnd := selectionBounds(t.State.SelectionAnchor.Get(), cursorIdx, len(graphemes))
 	search := textAreaSearchPaint{
 		matches:      t.State.matchesFor(graphemes, revision, t.State.SearchQuery.Get(), t.State.SearchCaseSensitive.Get()),
@@ -1658,17 +1669,38 @@ func (t TextArea) Render(ctx *RenderContext) {
 	if search.currentStyle == (SpanStyle{}) {
 		search.currentStyle = SpanStyle{Background: theme.Accent, Foreground: theme.TextOnAccent}
 	}
-	t.renderContent(ctx, graphemes, layout, cursorIdx, cursorShown, baseStyle, contentWidth, selStart, selEnd, theme, highlightMap, lineHighlightMap, search)
+
+	scrollY := t.State.scrollOffsetY
+	firstLine := scrollY + startRow
+	lastLine := min(len(layout.lines), scrollY+endRow)
+	if startRow >= endRow || firstLine >= lastLine {
+		return
+	}
+
+	visibleStart := layout.lines[firstLine].start
+	visibleEnd := layout.lines[lastLine-1].end
+
+	// Build highlight lookups covering only the visible grapheme/line range.
+	var visibleHighlights []highlightSpanEntry
+	if t.Highlighter != nil && len(graphemes) > 0 {
+		text := t.State.joinedText(graphemes, revision)
+		highlights := t.Highlighter.Highlight(text, graphemes)
+		visibleHighlights = buildHighlightSlice(highlights, visibleStart, visibleEnd)
+	}
+	lineHighlightMap := buildLineHighlightRange(t.LineHighlights, firstLine, lastLine)
+
+	t.renderContent(ctx, graphemes, t.State.geometry.columns, layout, wrapMode, firstLine, lastLine, visibleStart, cursorIdx, cursorShown, baseStyle, contentWidth, selStart, selEnd, theme, visibleHighlights, lineHighlightMap, search)
 }
 
-func (t TextArea) renderLineNumbers(ctx *RenderContext, layout textAreaLayout, width int, baseStyle Style, theme ThemeData) {
+func (t TextArea) renderLineNumbers(ctx *RenderContext, layout textAreaLayout, width, startRow, endRow int, baseStyle Style, theme ThemeData) {
 	style := baseStyle
 	style.ForegroundColor = theme.TextMuted
 	style = applySpanStyle(style, t.LineNumberStyle)
 	ctx.FillRect(0, 0, width, ctx.Height, style.BackgroundColor.ColorAt(width, ctx.Height, 0, 0))
 	starts := t.State.geometry.lineStarts
-	for row := 0; row < ctx.Height && row+t.State.scrollOffsetY < len(layout.lines); row++ {
-		start := layout.lines[row+t.State.scrollOffsetY].start
+	scrollY := t.State.scrollOffsetY
+	for row := startRow; row < endRow && row+scrollY < len(layout.lines); row++ {
+		start := layout.lines[row+scrollY].start
 		number, found := slices.BinarySearch(starts, start)
 		if !found {
 			continue // A wrapped continuation, not a new logical line.
@@ -1712,7 +1744,7 @@ func (t TextArea) updateScrollOffsets(layout textAreaLayout, contentWidth, viewp
 	}
 }
 
-func (t TextArea) renderContent(ctx *RenderContext, graphemes []string, layout textAreaLayout, cursorIdx int, cursorShown bool, baseStyle Style, contentWidth int, selStart, selEnd int, theme ThemeData, highlightMap map[int]SpanStyle, lineHighlightMap map[int]Style, search textAreaSearchPaint) {
+func (t TextArea) renderContent(ctx *RenderContext, graphemes []string, columns []int, layout textAreaLayout, wrapMode WrapMode, firstLine, lastLine, visibleStart, cursorIdx int, cursorShown bool, baseStyle Style, contentWidth int, selStart, selEnd int, theme ThemeData, visibleHighlights []highlightSpanEntry, lineHighlightMap map[int]Style, search textAreaSearchPaint) {
 	scrollY := t.State.scrollOffsetY
 	scrollX := t.State.scrollOffsetX
 	hasSelection := selStart >= 0
@@ -1720,12 +1752,12 @@ func (t TextArea) renderContent(ctx *RenderContext, graphemes []string, layout t
 	// Graphemes are visited in increasing order, so the match containing the
 	// next one is found by walking forward from the first visible match.
 	match := 0
-	if scrollY < len(layout.lines) {
-		firstVisible := layout.lines[scrollY].start
+	if len(search.matches) > 0 && firstLine < lastLine {
+		firstVisible := layout.lines[firstLine].start
 		match = sort.Search(len(search.matches), func(i int) bool { return search.matches[i].End > firstVisible })
 	}
 
-	for lineIdx := scrollY; lineIdx < len(layout.lines) && lineIdx < scrollY+ctx.Height; lineIdx++ {
+	for lineIdx := firstLine; lineIdx < lastLine; lineIdx++ {
 		line := layout.lines[lineIdx]
 		row := lineIdx - scrollY
 
@@ -1741,17 +1773,20 @@ func (t TextArea) renderContent(ctx *RenderContext, graphemes []string, layout t
 			}
 		}
 
+		i := line.start
 		displayX := 0
-		for i := line.start; i < line.end; i++ {
-			grapheme := graphemes[i]
-			gWidth := graphemeWidth(grapheme)
+		if wrapMode == WrapNone && scrollX > 0 && line.start < line.end {
+			lineColBase := columns[line.start]
+			target := lineColBase + scrollX
+			i = line.start + sort.Search(line.end-line.start, func(k int) bool {
+				return columns[line.start+k+1] > target
+			})
+			displayX = columns[i] - lineColBase
+		}
 
-			if t.State.WrapMode.Peek() == WrapNone {
-				if displayX+gWidth <= scrollX {
-					displayX += gWidth
-					continue
-				}
-			}
+		for ; i < line.end; i++ {
+			grapheme := graphemes[i]
+			gWidth := columns[i+1] - columns[i]
 
 			visibleX := displayX - scrollX
 			if visibleX >= contentWidth {
@@ -1760,6 +1795,9 @@ func (t TextArea) renderContent(ctx *RenderContext, graphemes []string, layout t
 			if visibleX < 0 {
 				displayX += gWidth
 				continue
+			}
+			if gWidth > 1 && visibleX+gWidth > contentWidth && contentWidth > 1 {
+				break
 			}
 
 			// Build style with highlight precedence:
@@ -1770,8 +1808,10 @@ func (t TextArea) renderContent(ctx *RenderContext, graphemes []string, layout t
 			// 5. Current search match (it is the selection)
 			// 6. Cursor (reverse video)
 			style := lineBaseStyle
-			if hs, ok := highlightMap[i]; ok {
-				style = applySpanStyle(style, hs)
+			if len(visibleHighlights) > 0 {
+				if entry := visibleHighlights[i-visibleStart]; entry.set {
+					style = applySpanStyle(style, entry.style)
+				}
 			}
 
 			for match < len(search.matches) && search.matches[match].End <= i {

@@ -42,20 +42,73 @@ func buildHighlightMap(highlights []TextHighlight) map[int]SpanStyle {
 	return result
 }
 
+type highlightSpanEntry struct {
+	style SpanStyle
+	set   bool
+}
+
+// buildHighlightSlice populates a per-grapheme lookup covering only [start, end).
+// Later highlights in the slice override earlier ones for overlapping ranges,
+// matching buildHighlightMap while avoiding O(document) map allocation when only
+// a viewport slice is visible.
+func buildHighlightSlice(highlights []TextHighlight, start, end int) []highlightSpanEntry {
+	if len(highlights) == 0 || start >= end {
+		return nil
+	}
+	var result []highlightSpanEntry
+	for _, h := range highlights {
+		lo := h.Start
+		if lo < start {
+			lo = start
+		}
+		hi := h.End
+		if hi > end {
+			hi = end
+		}
+		if lo >= hi {
+			continue
+		}
+		if result == nil {
+			result = make([]highlightSpanEntry, end-start)
+		}
+		entry := highlightSpanEntry{style: h.Style, set: true}
+		for i := lo; i < hi; i++ {
+			result[i-start] = entry
+		}
+	}
+	return result
+}
+
 // buildLineHighlightMap converts []LineHighlight to a per-line lookup.
 // lineCount is the total number of lines in the content.
 // Later highlights in the slice override earlier ones for overlapping lines.
 func buildLineHighlightMap(highlights []LineHighlight, lineCount int) map[int]Style {
-	if len(highlights) == 0 {
+	return buildLineHighlightRange(highlights, 0, lineCount)
+}
+
+// buildLineHighlightRange converts []LineHighlight to a per-line lookup for
+// lines in [startLine, endLine). Later highlights override earlier ones.
+func buildLineHighlightRange(highlights []LineHighlight, startLine, endLine int) map[int]Style {
+	if len(highlights) == 0 || startLine >= endLine {
 		return nil
 	}
-	result := make(map[int]Style)
+	var result map[int]Style
 	for _, h := range highlights {
-		endLine := h.EndLine
-		if endLine < 0 {
-			endLine = lineCount
+		lo := h.StartLine
+		if lo < startLine {
+			lo = startLine
 		}
-		for i := h.StartLine; i < endLine && i < lineCount; i++ {
+		hi := h.EndLine
+		if hi < 0 || hi > endLine {
+			hi = endLine
+		}
+		if lo >= hi {
+			continue
+		}
+		if result == nil {
+			result = make(map[int]Style, hi-lo)
+		}
+		for i := lo; i < hi; i++ {
 			result[i] = h.Style
 		}
 	}

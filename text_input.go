@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/charmbracelet/x/ansi"
 	"github.com/darrenburns/terma/layout"
@@ -17,15 +18,25 @@ func splitGraphemes(s string) []string {
 	if s == "" {
 		return nil
 	}
-	var graphemes []string
-	remaining := s
-	for len(remaining) > 0 {
-		grapheme, _ := ansi.FirstGraphemeCluster(remaining, ansi.GraphemeWidth)
+	graphemes := make([]string, 0, utf8.RuneCountInString(s))
+	for i := 0; i < len(s); {
+		b := s[i]
+		if b == '\n' {
+			graphemes = append(graphemes, "\n")
+			i++
+			continue
+		}
+		if b >= 0x20 && b < 0x7f && (i+1 == len(s) || s[i+1] < 0x80) {
+			graphemes = append(graphemes, printableASCIIChars[b-0x20])
+			i++
+			continue
+		}
+		grapheme, _ := ansi.FirstGraphemeCluster(s[i:], ansi.GraphemeWidth)
 		if grapheme == "" {
 			break
 		}
 		graphemes = append(graphemes, grapheme)
-		remaining = remaining[len(grapheme):]
+		i += len(grapheme)
 	}
 	return graphemes
 }
@@ -37,6 +48,9 @@ func joinGraphemes(graphemes []string) string {
 
 // graphemeWidth returns the display width of a grapheme cluster.
 func graphemeWidth(s string) int {
+	if len(s) == 1 && s[0] >= 0x20 && s[0] < 0x7f {
+		return 1
+	}
 	_, width := ansi.FirstGraphemeCluster(s, ansi.GraphemeWidth)
 	return width
 }
