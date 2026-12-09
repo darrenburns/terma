@@ -8,7 +8,7 @@ require (
 	github.com/charmbracelet/x/ansi v0.11.3
 	github.com/charmbracelet/x/term v0.2.2
 	github.com/creack/pty v1.1.24
-	github.com/darrenburns/ultraviolet v0.0.0-20261012170537-2684fdbe5bed
+	github.com/darrenburns/ultraviolet v0.0.0-20261209235208-81f961b15692
 	github.com/gorilla/websocket v1.5.3
 	github.com/petermattis/goid v0.0.0-20260918085751-abfca077860b
 	github.com/stretchr/testify v1.12.1
