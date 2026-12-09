@@ -12,20 +12,14 @@ type hoverTargetInfo struct {
 	disabled bool
 }
 
-// hoverRegionResolver gives a painted part of a widget, such as a split
-// divider, its own hover identity. Returning nil keeps the normal
-// widget target. This only changes hover; presses and pointer capture still
-// belong to the original widget.
-type hoverRegionResolver interface {
-	hoverRegionAt(entry *WidgetEntry, x, y int) *WidgetEntry
-}
-
 // hoverTracker tracks pointer hover state and emits transition events on changes.
 type hoverTracker struct {
 	currentID     string
 	currentWidget Widget
 	currentBounds Rect
-	targetSignal  Signal[hoverTargetInfo]
+	// currentDisabled is kept so pointer moves skip a disabled target.
+	currentDisabled bool
+	targetSignal    Signal[hoverTargetInfo]
 
 	pointerX      int
 	pointerY      int
@@ -93,6 +87,7 @@ func (h *hoverTracker) applyTarget(entry *WidgetEntry, x, y int, mod uv.KeyMod, 
 			// Keep bounds fresh for accurate local coordinates on future leave events.
 			h.currentWidget = newWidget
 			h.currentBounds = newBounds
+			h.currentDisabled = entry.Disabled
 		}
 		return targetChanged
 	}
@@ -124,6 +119,7 @@ func (h *hoverTracker) applyTarget(entry *WidgetEntry, x, y int, mod uv.KeyMod, 
 	h.currentID = newID
 	h.currentWidget = newWidget
 	h.currentBounds = newBounds
+	h.currentDisabled = entry != nil && entry.Disabled
 
 	if newWidget != nil {
 		dispatchHoverEvent(newWidget, HoverEvent{

@@ -22,9 +22,17 @@ type SplitPaneState struct {
 	// and releasing the divider repaint it.
 	dragging   Signal[bool]
 	dragOffset int
-	hovered    Signal[bool]
+	// pointer is where the pointer rests within the pane, when it is over the
+	// pane itself (its divider or padding) rather than a child. Render reads
+	// it to tint the divider.
+	pointer Signal[splitPanePointer]
 
 	layoutCache splitPaneLayoutCache
+}
+
+type splitPanePointer struct {
+	x, y int
+	over bool
 }
 
 type splitPaneLayoutCache struct {
@@ -48,7 +56,7 @@ func NewSplitPaneState(initialPosition float64) *SplitPaneState {
 	return &SplitPaneState{
 		DividerPosition: NewSignal(initialPosition),
 		dragging:        NewSignal(false),
-		hovered:         NewSignal(false),
+		pointer:         NewSignal(splitPanePointer{}),
 	}
 }
 
@@ -64,12 +72,45 @@ func (s *SplitPaneState) setDragging(dragging bool) {
 	}
 }
 
+// isHovered reports whether the pointer rests on the divider, subscribing when
+// called during a build or render. It tests the pointer against the current
+// layout, so a divider that moves away from a still pointer loses its hover.
 func (s *SplitPaneState) isHovered() bool {
-	return s != nil && s.hovered.IsValid() && s.hovered.Get()
+	if s == nil || !s.pointer.IsValid() {
+		return false
+	}
+	pointer := s.pointer.Get()
+	return pointer.over && s.dividerContains(pointer.x, pointer.y)
 }
 
-func (s SplitPane) pointerShapeAt(entry *WidgetEntry, x, y int) PointerShape {
-	if !s.State.isDragging() && s.hoverRegionAt(entry, x, y) == nil {
+func (s *SplitPaneState) setPointer(pointer splitPanePointer) {
+	if s != nil && s.pointer.IsValid() {
+		s.pointer.Set(pointer)
+	}
+}
+
+// dividerContains reports whether a position relative to the pane's bounds is
+// on the divider, which excludes the pane's padding and border.
+func (s *SplitPaneState) dividerContains(localX, localY int) bool {
+	if s == nil || !s.layoutCache.valid {
+		return false
+	}
+	cache := s.layoutCache
+	divider := Rect{X: cache.contentOffsetX, Y: cache.contentOffsetY, Width: cache.contentWidth, Height: cache.contentHeight}
+	if cache.orientation == SplitVertical {
+		divider.Y += cache.dividerPos
+		divider.Height = cache.dividerSize
+	} else {
+		divider.X += cache.dividerPos
+		divider.Width = cache.dividerSize
+	}
+	return divider.Contains(localX, localY)
+}
+
+// PointerShapeAt shows a resize pointer over the divider and for the whole of
+// a drag. Implements the PointerShapeProvider interface.
+func (s SplitPane) PointerShapeAt(localX, localY int) PointerShape {
+	if !s.State.isDragging() && !s.State.dividerContains(localX, localY) {
 		return PointerInherit
 	}
 	if s.Style.Pointer != PointerInherit {
@@ -81,47 +122,10 @@ func (s SplitPane) pointerShapeAt(entry *WidgetEntry, x, y int) PointerShape {
 	return PointerEWResize
 }
 
-// hoverRegionAt distinguishes the divider from the pane's padding and content.
-// Mouse presses still target the SplitPane, retaining its existing capture.
-func (s SplitPane) hoverRegionAt(entry *WidgetEntry, x, y int) *WidgetEntry {
-	if s.State == nil || !s.State.layoutCache.valid {
-		return nil
-	}
-	cache := s.State.layoutCache
-	bounds := Rect{
-		X: entry.Bounds.X + cache.contentOffsetX, Y: entry.Bounds.Y + cache.contentOffsetY,
-		Width: cache.contentWidth, Height: cache.contentHeight,
-	}
-	if cache.orientation == SplitVertical {
-		bounds.Y += cache.dividerPos
-		bounds.Height = cache.dividerSize
-	} else {
-		bounds.X += cache.dividerPos
-		bounds.Width = cache.dividerSize
-	}
-	visible := bounds.Intersect(entry.Visible)
-	if !visible.Contains(x, y) {
-		return nil
-	}
-	region := *entry
-	region.ID = entry.ID + "-divider-hover"
-	region.Bounds, region.Visible = bounds, visible
-	region.EventWidget = splitPaneDividerHover{pane: s, id: region.ID}
-	return &region
-}
-
-type splitPaneDividerHover struct {
-	pane SplitPane
-	id   string
-}
-
-func (h splitPaneDividerHover) Build(BuildContext) Widget { return EmptyWidget{} }
-func (h splitPaneDividerHover) WidgetID() string          { return h.id }
-func (h splitPaneDividerHover) OnHover(event HoverEvent) {
-	if h.pane.State.hovered.IsValid() {
-		h.pane.State.hovered.Set(event.Type == HoverEnter)
-	}
-	h.pane.OnHover(event)
+// OnPointerMove tracks the pointer so the divider is tinted while the pointer
+// rests on it. Implements the PointerMoveHandler interface.
+func (s SplitPane) OnPointerMove(event MouseEvent) {
+	s.State.setPointer(splitPanePointer{x: event.LocalX, y: event.LocalY, over: true})
 }
 
 // SetPosition sets the divider position (clamped to valid range).
@@ -371,6 +375,9 @@ func (s SplitPane) OnMouseUp(event MouseEvent) {
 
 // OnHover is called on hover enter/leave transitions.
 func (s SplitPane) OnHover(event HoverEvent) {
+	if event.Type == HoverLeave {
+		s.State.setPointer(splitPanePointer{})
+	}
 	if s.Hover != nil {
 		s.Hover(event)
 	}

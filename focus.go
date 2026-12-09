@@ -146,6 +146,27 @@ type MouseMoveHandler interface {
 	OnMouseMove(event MouseEvent)
 }
 
+// PointerMoveHandler is implemented by widgets that follow the pointer while
+// it is over them, such as a widget that paints many rows itself and
+// highlights the one under the pointer. Unlike MouseMoveHandler it needs no
+// press.
+//
+// OnPointerMove is called on the hovered widget (the same direct target that
+// receives OnHover; it does not bubble) each time the pointer's cell within it
+// changes: on mouse motion, and after a frame when the widget moved or
+// scrolled under a still pointer. The first call follows HoverEnter. LocalX
+// and LocalY are relative to the widget's bounds and ClickCount is 0.
+//
+// Button is MouseNone when the pointer rests with nothing held. During a
+// press it is the held button, whichever widget took the press, and a press
+// or release without motion is delivered as a change of Button; ignore events
+// with a button to follow only the resting pointer. A disabled widget is not
+// told. There is no call when the pointer leaves: implement Hoverable and
+// treat HoverLeave as the end.
+type PointerMoveHandler interface {
+	OnPointerMove(event MouseEvent)
+}
+
 // MouseWheelHandler receives wheel input over a widget or its descendants.
 // Return true to consume the event. Returning false lets the widget's normal
 // scrolling run, then bubbles to its ancestors, innermost first.

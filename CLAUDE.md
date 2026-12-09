@@ -204,6 +204,12 @@ func main() {
 - `KeybindProvider`: Returns declarative `[]Keybind` for queryable key mappings
 - `FocusTrapper`: Has `TrapsFocus() bool` — constrains Tab/Shift+Tab to subtree
 - `Clickable`/`Hoverable`: Mouse interaction handlers
+- `PointerMoveHandler`: Has `OnPointerMove(MouseEvent)` — the pointer's widget-local cell, sent to the hovered widget
+  when it changes (no press needed; `Button` is the held button, or `MouseNone`), including after a frame that moved
+  or scrolled the widget under a still pointer. Leaving is `OnHover(HoverLeave)`. For widgets that paint their own rows or regions; keep the position in
+  a signal read in `Render`. See `docs/focus-keyboard.md`.
+- `PointerShapeProvider`: Has `PointerShapeAt(localX, localY int) PointerShape` — the mouse pointer by position
+  inside one widget; `PointerInherit` falls back to `Style.Pointer` and the ancestors. See `docs/styling.md`.
 
 ### Dimensions
 

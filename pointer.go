@@ -2,7 +2,8 @@ package terma
 
 // PointerShape is a mouse pointer shape from the Kitty OSC 22 protocol.
 // Terminals without support leave the pointer unchanged. This does not change
-// the text cursor. Set a widget's Style.Pointer to select a shape on hover.
+// the text cursor. Set a widget's Style.Pointer to select a shape on hover, or
+// implement PointerShapeProvider to choose one by position within the widget.
 type PointerShape string
 
 const (
@@ -57,10 +58,20 @@ func (p PointerShape) sequence() string {
 	}
 }
 
-// pointerShapeResolver lets painted regions, such as a divider, choose a
-// pointer independently of the containing widget's style.
-type pointerShapeResolver interface {
-	pointerShapeAt(entry *WidgetEntry, x, y int) PointerShape
+// PointerShapeProvider is implemented by widgets that choose the mouse pointer
+// by position, such as a resize shape over a divider they paint themselves.
+//
+// PointerShapeAt is given the pointer's position relative to the widget's
+// bounds and returns the shape to show there. It takes precedence over the
+// widget's Style.Pointer; return PointerInherit to fall back to that style and
+// then to the ancestors. It is asked of the widget under the pointer and each
+// of its ancestors in turn, on pointer input and after every frame, so it
+// should be cheap and must not change state. While a press on the widget is
+// held, only that widget's chain is asked and the position can lie outside its
+// bounds; return the same shape for the whole drag to keep it. Disabled
+// widgets are not asked.
+type PointerShapeProvider interface {
+	PointerShapeAt(localX, localY int) PointerShape
 }
 
 func (m *mouseRouter) updatePointerShape() {
@@ -74,12 +85,12 @@ func (m *mouseRouter) updatePointerShape() {
 	}
 	shape := PointerDefault
 	for entry != nil && !entry.Disabled {
-		resolver, ok := entry.EventWidget.(pointerShapeResolver)
+		provider, ok := entry.EventWidget.(PointerShapeProvider)
 		if !ok {
-			resolver, ok = entry.Widget.(pointerShapeResolver)
+			provider, ok = entry.Widget.(PointerShapeProvider)
 		}
 		if ok {
-			if resolved := resolver.pointerShapeAt(entry, x, y); resolved != PointerInherit {
+			if resolved := provider.PointerShapeAt(x-entry.Bounds.X, y-entry.Bounds.Y); resolved != PointerInherit {
 				shape = resolved
 				break
 			}

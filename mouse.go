@@ -88,6 +88,12 @@ type mouseRouter struct {
 	pointerX, pointerY int
 	pointerKnown       bool
 
+	// pointerMove is the last position given to the hover target's
+	// OnPointerMove, so it is told only of changes. subX and subY are the
+	// pointer's place within its cell at the last motion.
+	pointerMove pointerMoveKey
+	subX, subY  float64
+
 	// pressed is set from a press until its release. captureID is the widget
 	// that took it, if any: a press can also dismiss an overlay or land on a
 	// modal's backdrop, and then its release goes nowhere. ownerID is the
@@ -99,9 +105,20 @@ type mouseRouter struct {
 	captureButton uv.MouseButton
 }
 
+// pointerMoveKey identifies a delivered pointer position: the hover target,
+// the pointer's cell within it and the button held.
+type pointerMoveKey struct {
+	id     string
+	x, y   int
+	button uv.MouseButton
+	ok     bool
+}
+
 func newMouseRouter(renderer *Renderer, focusManager *FocusManager, hoveredSignal AnySignal[Widget]) *mouseRouter {
 	m := &mouseRouter{
 		renderer:        renderer,
+		subX:            0.5,
+		subY:            0.5,
 		focusManager:    focusManager,
 		hoveredSignal:   hoveredSignal,
 		pointerSequence: resetPointerShape,
@@ -143,13 +160,6 @@ func (m *mouseRouter) hoverTarget(x, y int) *WidgetEntry {
 	entry, consumed := m.target(x, y, false)
 	if consumed {
 		return nil
-	}
-	if entry != nil && !entry.Disabled {
-		if regions, ok := entry.EventWidget.(hoverRegionResolver); ok {
-			if region := regions.hoverRegionAt(entry, x, y); region != nil {
-				return region
-			}
-		}
 	}
 	return entry
 }
@@ -262,6 +272,7 @@ func (m *mouseRouter) release(ev uv.MouseReleaseEvent, subX, subY float64) {
 // motion handles pointer movement, reporting whether a render is needed.
 func (m *mouseRouter) motion(ev uv.MouseMotionEvent, subX, subY float64) bool {
 	m.pointerX, m.pointerY, m.pointerKnown = ev.X, ev.Y, true
+	m.subX, m.subY = subX, subY
 	changed := false
 	if m.pressed {
 		if ev.Button == uv.MouseNone {
@@ -297,6 +308,9 @@ func (m *mouseRouter) motion(ev uv.MouseMotionEvent, subX, subY float64) bool {
 			changed = true
 		}
 		if m.updateItemHover() {
+			changed = true
+		}
+		if m.dispatchPointerMove() {
 			changed = true
 		}
 		// A painted region's shape can change without changing hover identity.
@@ -340,7 +354,45 @@ func (m *mouseRouter) reconcileHover() bool {
 	if m.updateItemHover() {
 		changed = true
 	}
+	// The hover target may have moved or scrolled under a still pointer.
+	if m.dispatchPointerMove() {
+		changed = true
+	}
 	return changed
+}
+
+// dispatchPointerMove tells the hover target where the pointer is within it,
+// if it is a PointerMoveHandler and the position or the held button has
+// changed since it was last told. It reports whether the handler ran.
+func (m *mouseRouter) dispatchPointerMove() bool {
+	h := &m.hover
+	handler, ok := h.currentWidget.(PointerMoveHandler)
+	if !ok || !h.pointerKnown || h.currentDisabled {
+		m.pointerMove = pointerMoveKey{}
+		return false
+	}
+	// The router knows of a release before the next motion report does.
+	button := uv.MouseNone
+	if m.pressed {
+		button = m.captureButton
+	}
+	key := pointerMoveKey{id: h.currentID, x: h.pointerX - h.currentBounds.X, y: h.pointerY - h.currentBounds.Y, button: button, ok: true}
+	if key == m.pointerMove {
+		return false
+	}
+	m.pointerMove = key
+	handler.OnPointerMove(MouseEvent{
+		X:        h.pointerX,
+		Y:        h.pointerY,
+		LocalX:   key.x,
+		LocalY:   key.y,
+		Button:   button,
+		Mod:      h.pointerMod,
+		WidgetID: h.currentID,
+		SubCellX: m.subX,
+		SubCellY: m.subY,
+	})
+	return true
 }
 
 // dispatchMouseWheel is the cell-based convenience path used by scroll tests.

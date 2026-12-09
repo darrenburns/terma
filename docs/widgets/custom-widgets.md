@@ -19,6 +19,7 @@ A custom widget implements `Build(ctx BuildContext) Widget`.
 - Update signals in handlers or setup code rather than during `Build()`.
 - `SignalText` and the other [reactive text helpers](presentedtext.md) read changing text during painting.
 - A leaf widget that draws its own content also implements `Renderable`.
+- A leaf that paints many parts can implement [`PointerMoveHandler`](../focus-keyboard.md#pointer-move-events) to learn the pointer's position within it, and [`PointerShapeProvider`](../styling.md#mouse-pointers) to set the mouse pointer by position.
 - `ContainerLayoutBuilder` receives child layout nodes and returns the container layout node.
 
 ## Related

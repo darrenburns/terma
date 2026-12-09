@@ -47,6 +47,34 @@ update when a rebuild or layout change occurs beneath a stationary mouse.
 `SplitPane` automatically uses the appropriate resize pointer over its divider
 and while dragging. Set its `Style.Pointer` to override that behavior.
 
+A widget that paints several parts itself can choose the pointer by position:
+
+```go
+type PointerShapeProvider interface {
+    PointerShapeAt(localX, localY int) PointerShape
+}
+```
+
+```go
+// A resize pointer over the divider column and for the whole of a drag.
+func (v DiffView) PointerShapeAt(localX, localY int) terma.PointerShape {
+    if v.State.Dragging() || localX == v.State.DividerX() {
+        return terma.PointerEWResize
+    }
+    return terma.PointerInherit
+}
+```
+
+The position is relative to the widget's bounds. A returned shape takes
+precedence over the widget's `Style.Pointer`; `PointerInherit` falls back to
+that style and then to the ancestors, each of which is asked in the same way
+with the position in its own coordinates. `PointerShapeAt` is called on pointer
+input and after every frame, so the shape stays right when content scrolls
+under a still pointer. Keep it cheap and free of side effects. During a drag
+only the pressed widget and its ancestors are asked, and the position can lie
+outside the widget. To highlight the part under the pointer as well, see
+[Pointer Move Events](focus-keyboard.md#pointer-move-events).
+
 Pointer shapes require a terminal that supports OSC 22, such as Kitty or
 Ghostty; other terminals leave the pointer unchanged. `terma-browser` also
 supports Terma's pointer shapes. The pointer resets when the app exits or

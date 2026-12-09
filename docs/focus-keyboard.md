@@ -193,6 +193,88 @@ under a stationary mouse and dismisses after the mouse leaves and re-enters it.
 `HoverLeave` is a pointer leave transition, not keyboard focus blur.
 Keyboard focus blur remains `Blurrable.OnBlur()` and is unchanged.
 
+## Pointer Move Events
+
+`OnHover` reports only that the pointer entered or left a widget. A widget that
+paints its own content, such as a diff or log view drawing many rows in one
+`Render`, also needs to know where the pointer rests inside it:
+
+```go
+type PointerMoveHandler interface {
+    OnPointerMove(event MouseEvent)
+}
+```
+
+`OnPointerMove` is called on the hovered widget each time the pointer's cell
+within it changes; no press is needed. `LocalX` and `LocalY` are relative to
+the widget's bounds and `ClickCount` is zero. Like hover, it goes to the direct
+target only and does not bubble.
+
+- The first call follows `HoverEnter`. There is no call when the pointer leaves:
+  implement `Hoverable` and treat `HoverLeave` as the end.
+- The position is checked again after every frame, so the widget is told its new
+  local position when it moves or scrolls under a still pointer (wheel
+  scrolling, a layout change, `ScrollState.SetOffset`).
+- `Button` is `uv.MouseNone` while the pointer rests with nothing held. During a
+  press it is the held button, whichever widget took the press (the pressed
+  widget also receives `OnMouseMove`). A press or release without motion is
+  delivered as a change of `Button`, so a widget that returns early when
+  `event.Button != uv.MouseNone` follows only the resting pointer and is told
+  where it rests after a drag ends.
+- Disabled widgets, widgets behind a modal and widgets covered by an overlay
+  are not told.
+- Widgets that do not implement the interface are unaffected: motion inside
+  them still asks for no frame.
+
+Keep the position in a signal and read it in `Render`, so a move repaints the
+widget without rebuilding or laying it out:
+
+```go
+type Lines struct {
+    ID    string
+    Lines []string
+    Row   terma.Signal[int] // row under the pointer, -1 for none
+    hover terma.Color
+}
+
+func (l Lines) Build(ctx terma.BuildContext) terma.Widget {
+    l.hover = ctx.Theme().Hover
+    return l
+}
+
+func (l Lines) GetContentDimensions() (terma.Dimension, terma.Dimension) {
+    return terma.Flex(1), terma.Cells(len(l.Lines))
+}
+
+func (l Lines) Render(ctx *terma.RenderContext) {
+    hovered := l.Row.Get()
+    for row, line := range l.Lines {
+        if row == hovered {
+            ctx.FillRect(0, row, ctx.Width, 1, l.hover)
+        }
+        ctx.DrawText(0, row, line)
+    }
+}
+
+func (l Lines) OnPointerMove(event terma.MouseEvent) { l.Row.Set(event.LocalY) }
+
+func (l Lines) OnHover(event terma.HoverEvent) {
+    if event.Type == terma.HoverLeave {
+        l.Row.Set(-1)
+    }
+}
+```
+
+Terma has no separate notion of a hover region inside a widget. Store the
+position and decide what it is over when painting, against the geometry of the
+frame being painted. A part that moves away from a still pointer (a divider
+dragged by a key, say) then loses its highlight without any further event.
+`SplitPane` tints its divider this way. To change the mouse pointer over part
+of a widget, implement [`PointerShapeProvider`](styling.md#mouse-pointers).
+
+In tests, `Pilot.MouseMove(x, y)` with no button down moves the pointer,
+`Pilot.Scroll` moves content under it, and `Pilot.PointerShape()` reads the shape.
+
 ## Mouse Wheel Events
 
 Any custom widget can implement a consumable wheel handler:

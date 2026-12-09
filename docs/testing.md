@@ -58,7 +58,7 @@ After each input the Pilot draws frames until nothing is left to do. Work queued
 | `Click(id)` | Clicks the middle of the visible part of the widget with that ID |
 | `ClickAt(x, y)` | Clicks the left button at a screen cell |
 | `MouseDown(x, y, button, mod)` / `MouseUp(...)` | Presses or releases a button with modifiers, for shift-click, right-click or the start and end of a drag |
-| `MouseMove(x, y)` | Moves the pointer. Between `MouseDown` and `MouseUp` this drags |
+| `MouseMove(x, y)` | Moves the pointer. Between `MouseDown` and `MouseUp` this drags; otherwise it hovers, which `OnHover` and `OnPointerMove` see |
 | `Hover(id)` | Moves the pointer over a widget |
 | `Scroll(x, y, lines)` | Turns the mouse wheel. Positive lines scroll down |
 | `Resize(width, height)` | Resizes the screen |
@@ -75,6 +75,7 @@ After each input the Pilot draws frames until nothing is left to do. Work queued
 | `Bounds(id)` | The widget's screen rectangle |
 | `FocusedID()` | The ID of the focused widget |
 | `Keybinds()` | The keybinds active for the focused widget, as `KeybindBar` sees them |
+| `PointerShape()` | The mouse pointer shape the app last asked for, `PointerDefault` if none |
 | `Clipboard()` | What the app last copied with `SetClipboard` |
 | `Exited()` | Whether the app quit through `Quit` or ctrl+c. A root `QuitRequestHandler` is asked about ctrl+c, as in a running app |
 | `Buffer()` | The screen's cells, for checks on colors or styles |

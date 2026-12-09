@@ -47,7 +47,7 @@ func TestSplitPaneHover_OnlyDivider(t *testing.T) {
 				pointer = PointerNSResize
 			}
 			assert.Equal(t, pointer, p.PointerShape())
-			assert.True(t, pane.State.hovered.Peek())
+			assert.True(t, pane.State.isHovered())
 			assert.Equal(t, base, bgAt(p, x, y), "hover leaves the background unchanged")
 			assert.Equal(t, getTheme().Hover.BlendOver(baseForeground), FromANSI(p.Buffer().CellAt(x, y).Style.Fg))
 			assert.False(t, pane.State.dragging.Peek(), "hover does not start dragging")
@@ -61,16 +61,16 @@ func TestSplitPaneHover_OnlyDivider(t *testing.T) {
 			}
 			p.MouseMove(paddingX, paddingY)
 			assert.Equal(t, PointerDefault, p.PointerShape())
-			assert.False(t, pane.State.hovered.Peek(), "padding along the divider's axis is not the divider")
+			assert.False(t, pane.State.isHovered(), "padding along the divider's axis is not the divider")
 			assert.Equal(t, base, bgAt(p, x, y))
 			assert.Equal(t, baseForeground, FromANSI(p.Buffer().CellAt(x, y).Style.Fg))
 			p.MouseMove(bounds.X+pane.State.layoutCache.contentOffsetX, bounds.Y+pane.State.layoutCache.contentOffsetY)
-			assert.False(t, pane.State.hovered.Peek(), "pane content has no divider hover")
+			assert.False(t, pane.State.isHovered(), "pane content has no divider hover")
 
 			p.MouseMove(x, y)
 			pane.State.SetPosition(0.8)
 			p.settle()
-			assert.False(t, pane.State.hovered.Peek(), "moving the divider away clears stationary-pointer hover")
+			assert.False(t, pane.State.isHovered(), "moving the divider away clears stationary-pointer hover")
 			assert.Equal(t, PointerDefault, p.PointerShape())
 
 			x, y = splitPaneHoverPoint(t, p, pane)
@@ -133,7 +133,7 @@ func TestSplitPaneHover_DisabledDoesNotTint(t *testing.T) {
 	baseForeground := FromANSI(p.Buffer().CellAt(x, y).Style.Fg)
 	p.MouseMove(x, y)
 	assert.Equal(t, PointerDefault, p.PointerShape())
-	assert.False(t, pane.State.hovered.Peek())
+	assert.False(t, pane.State.isHovered())
 	assert.Equal(t, base, bgAt(p, x, y))
 	assert.Equal(t, baseForeground, FromANSI(p.Buffer().CellAt(x, y).Style.Fg))
 }
