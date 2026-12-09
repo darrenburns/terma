@@ -681,6 +681,37 @@ func run(root Widget, mode screenMode) (runErr error) {
 					}
 					ev = next
 				}
+				// Consecutive window size updates (with interleaved pixel size
+				// reports from SIGWINCH) collapse to the latest dimensions so
+				// a resize drag never paints stale intermediate sizes.
+				if resize, isResize := ev.(uv.WindowSizeEvent); isResize {
+					sgrRepair.reset()
+					latest, pixel, next := coalesceWindowSize(resize, termEvents)
+					if seq := pointer.handle(latest); seq != "" {
+						_, _ = t.WriteString(seq)
+						_ = t.Flush()
+					}
+					images.handle(latest, renderer)
+					if pixel != nil {
+						if seq := pointer.handle(*pixel); seq != "" {
+							_, _ = t.WriteString(seq)
+							_ = t.Flush()
+						}
+						images.handle(*pixel, renderer)
+					}
+					if placedEv, placed := mode.locate(latest); placed {
+						size := placedEv.(uv.WindowSizeEvent)
+						mode.resize(t, renderer, size.Width, size.Height)
+						images.erased()
+						width = size.Width
+						height = size.Height
+						requestRender()
+					}
+					if next == nil {
+						continue
+					}
+					ev = next
+				}
 				// A report with a negative coordinate (the pointer outside
 				// the window, in pixel mode) arrives in pieces, mostly as key
 				// presses; hold them and handle the mouse event they make.
@@ -763,6 +794,33 @@ func run(root Widget, mode screenMode) (runErr error) {
 
 	<-ctx.Done()
 	return runErr
+}
+
+// coalesceWindowSize folds queued WindowSizeEvent and WindowPixelSizeEvent
+// reports into the latest dimensions so rapid terminal resizes don't trigger
+// redundant intermediate redraws. It returns the latest cell size, the latest
+// interleaved pixel size (if any), and the first non-resize event encountered.
+func coalesceWindowSize(ev uv.WindowSizeEvent, events <-chan uv.Event) (uv.WindowSizeEvent, *uv.WindowPixelSizeEvent, uv.Event) {
+	var pixel *uv.WindowPixelSizeEvent
+	for {
+		select {
+		case next, ok := <-events:
+			if !ok {
+				return ev, pixel, nil
+			}
+			switch e := next.(type) {
+			case uv.WindowSizeEvent:
+				ev = e
+			case uv.WindowPixelSizeEvent:
+				p := e
+				pixel = &p
+			default:
+				return ev, pixel, next
+			}
+		default:
+			return ev, pixel, nil
+		}
+	}
 }
 
 // dispatchKey routes a key press. The next key of a chord in progress goes
