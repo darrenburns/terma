@@ -1,6 +1,6 @@
 # Animation
 
-Terma provides a complete animation system for smooth transitions, loading indicators, and dynamic visual effects. Animations integrate with the reactive signal system, automatically triggering widget rebuilds when values change.
+Terma provides a complete animation system for smooth transitions, loading indicators, and dynamic visual effects. Reading animation signals during paint lets a widget update without rebuilding or measuring it on each frame.
 
 ## Animation Types
 
@@ -10,6 +10,183 @@ Terma provides a complete animation system for smooth transitions, loading indic
 | `AnimatedValue[T]` | Wrap a value that animates on change |
 | `FrameAnimation[T]` | Cycle through discrete frames |
 | `Spinner` | Pre-built loading indicators |
+| `AnimationClock` | Track elapsed time while an open-ended animation is visible |
+| `fx.Cue` | Synchronize one or more effects on a single timeline |
+
+## Effects on existing widgets
+
+Run `go run ./cmd/fx-demo` or open **Effects** in the demo gallery.
+Press **F6** or click a page name to switch views.
+
+- **Release checklist** shows Elastic underline, Constellation, Afterglow and Focus transfer. Use the arrow keys to change tabs, F2 to reload, Tab to move focus and Space to check a task. F3 cycles through normal speed, quarter speed and motion off. F4 changes the theme.
+- **Code review** shows Beacon, Ascent, Glint, Unveil and Prism. Press 1–5 to replay individual effects or Space for a tour. Use S for speed, T for theme, +/− for strength and R for reduced motion.
+
+<video controls muted loop playsinline src="../assets/fx-demo.mp4"></video>
+
+Import `github.com/darrenburns/terma/fx` alongside `github.com/darrenburns/terma`.
+Terma handles timing, layout, focus and painting. The `fx` package supplies
+effects that work with ordinary widgets, borders and colour providers.
+
+### Sharing a timeline
+
+Keep each `fx.Cue` across builds. Call `Play()` from a handler on the UI
+goroutine to start or restart an effect. Call `Stop()` to restore the
+resting appearance. When data arrives from a worker, use `terma.Dispatch`
+to update the content and play the cue together.
+
+```go
+// Create once. Both the border and the background follow this cue.
+arrival := fx.NewCue(fx.DefaultPrismDuration)
+
+// In Build.
+card := terma.Column{
+    Style: terma.Style{
+        Border: terma.RoundedBorder(fx.Prism(arrival, theme.Border, theme)),
+        BackgroundColor: fx.PrismWash(arrival, theme.Surface, theme),
+    },
+    Children: children,
+}
+```
+
+Use `fx.NewCues(duration)` for a set of keyed items. Call `Play(id)` on
+arrival and `Get(id)` when building each item. Completed entries are removed
+automatically. For an exclusive highlight use `PlayExclusive(id)`.
+
+At startup, call `fx.SetReducedMotion(fx.ReducedMotionFromEnv())` to respect
+`TERMA_REDUCED_MOTION` and `REDUCED_MOTION`. This skips new effects, including
+automatic tab and focus transitions. Stop any ongoing cues or loading
+animations when changing this setting at runtime. For a single cue, use
+`WithReducedMotion(true)`. Keep application state changes independent of
+completion callbacks so the action still works with motion disabled.
+
+### Custom effects
+
+Use `terma.PaintLayer` to paint over any widget after its descendants have
+rendered. For example, this adds a temporary tint to a whole panel using
+the same cue as the card above.
+
+```go
+panel := terma.PaintLayer(child, func(ctx *terma.RenderContext) {
+    if p := arrival.Progress(); p < 1 {
+        tint := ctx.Theme().Accent.WithAlpha(0.2 * (1 - p))
+        ctx.DrawBackdrop(0, 0, ctx.Width, ctx.Height, tint)
+    }
+})
+```
+
+For finer control, `ctx.TransformCells` passes a copy of each damaged
+grapheme and its local coordinates to a callback. Return the cell with
+any changes. A one-column replacement fills both columns of a wide glyph.
+The layer excludes margins and separately positioned floats. Signals read
+inside the paint callback only request a repaint. Changes to the underlying
+content can still require layout.
+
+### Constellation
+
+Give `Constellation` any widget as its `Child`. The effect runs over the
+finished cells of the child and its descendants, including borders, spans
+and nested controls. The child determines the size. For an initially empty
+result set, give the panel a height so there is room for the loading effect.
+
+```go
+// Keep these on your app.
+stars := fx.NewConstellationState(0)
+files := terma.NewListState([]string{})
+
+// In Build.
+panel := fx.Constellation{
+    State: stars,
+    Child: terma.Column{
+        Style: terma.Style{Width: terma.Flex(1), Height: terma.Cells(10)},
+        Children: []terma.Widget{
+            terma.Text{Content: "Matching files"},
+            terma.List[string]{ID: "files", State: files},
+        },
+    },
+}
+```
+
+Call `stars.Start()` when a request begins, then `files.SetItems(matches)`
+and `stars.Reveal()` together when it succeeds. Call `stars.Stop()` to show
+the child immediately on cancellation. You can also call `Reveal` directly.
+The default reveal takes 620 ms. Removing the last loading view suspends
+its ticker until the view is painted again. To synchronize another effect
+with the reveal, bind it to `stars.RevealCue()`.
+
+The mask is visual. Child widgets continue to receive input and data
+updates, including while obscured. Use `terma.DisabledWhen` if controls
+should be unavailable while a request is pending. Separately positioned
+floats paint in their own layer outside the effect.
+
+### Elastic underline
+
+Keep an `ElasticUnderline` per bar. Give it to a `TabBar` or `TabView`, or
+use `Wrap` with any horizontal row and the zero-based index of its active
+child. The indicator uses the child's measured position and width. Allow
+one extra row for the line. Selection changes immediately, and a second
+change redirects both edges from their current positions.
+
+```go
+line := &fx.ElasticUnderline{}
+bar := terma.TabBar{State: tabs, Underline: line}
+
+// A separate indicator for a custom segmented control.
+segments := &fx.ElasticUnderline{}
+selector := segments.Wrap(terma.Row{Spacing: 2, Children: buttons}, selected)
+```
+
+### Afterglow
+
+Wrap an action, a status panel or a whole group of controls. The pulse
+travels across the group in 500 ms. Call `glow.Play()` after a successful
+action and `glow.Stop()` to cancel. For a single foreground, background
+or border, use `fx.AfterglowColor(glow, base, highlight)` as a colour provider.
+
+```go
+glow := fx.NewCue(fx.DefaultAfterglowDuration)
+checked := terma.NewCheckboxState(false)
+
+// In Build.
+task := fx.Afterglow{
+    Cue: glow,
+    RevealStrikethrough: true,
+    Child: &terma.Checkbox{
+        ID: "review", State: checked, Label: "Review release notes",
+        Style: terma.Style{Strikethrough: checked.Checked.Get()},
+        OnChange: func(done bool) {
+            if done {
+                glow.Play()
+            } else {
+                glow.Stop()
+            }
+        },
+    },
+}
+```
+
+`RevealStrikethrough` reveals the child's existing strike as the wave passes.
+It follows terminal columns, keeping wide characters and combining marks
+together. The child controls its final appearance, including with motion off.
+
+### Focus transfer
+
+Share one `FocusTransfer` across a group of focusable widgets. Give each a stable ID and
+pass that ID to the matching border colour. The effect uses the positions
+of the old and new fields to choose the direction of travel. The default
+transition takes 250 ms.
+
+```go
+ring := &fx.FocusTransfer{}
+field := func(id string, state *terma.TextInputState) terma.Widget {
+    return terma.TextInput{
+        ID: id, State: state,
+        Style: terma.Style{Border: terma.RoundedBorder(ring.Color(ctx, id))},
+    }
+}
+form := terma.Column{Children: []terma.Widget{
+    field("branch", branch), field("tag", tag),
+}}
+```
 
 ## Animation[T]
 

@@ -147,6 +147,13 @@ func (s Signal[T]) Update(fn func(T) T) {
 	scheduleRender()
 }
 
+// hasListeners reports whether any mounted widget still observes this signal.
+func (s Signal[T]) hasListeners() bool {
+	s.core.mu.Lock()
+	defer s.core.mu.Unlock()
+	return len(s.core.listeners) != 0 || len(s.core.selectors.byNode) != 0
+}
+
 // unsubscribe removes a widget node from the listeners.
 // Called when a widget is unmounted.
 // Thread-safe.

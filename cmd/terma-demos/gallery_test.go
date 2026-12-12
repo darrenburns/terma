@@ -165,3 +165,22 @@ func TestGalleryOpensShimmerDemo(test *testing.T) {
 		require.Contains(test, screen, text)
 	}
 }
+
+func TestGalleryEffectsSwitching(test *testing.T) {
+	galleryTheme(test)
+	g := NewGallery(demos)
+	defer g.Close()
+	p := t.NewPilot(test, g, 80, 24)
+	g.show("fx")
+	require.Contains(test, p.ScreenText(), "Constellation")
+	p.Press("f6")
+	require.Contains(test, p.ScreenText(), "Beacon")
+	p.Press("f6")
+	require.Contains(test, p.ScreenText(), "Constellation")
+	p.Click("fx-review")
+	p.Press("space")
+	g.show("")
+	require.Equal(test, demokit.Themes[0], t.CurrentThemeName())
+	require.Equal(test, homeListID, p.FocusedID())
+	require.False(test, p.HasActiveAnimations())
+}

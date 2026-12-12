@@ -489,3 +489,9 @@ func (p *Pilot) center(id string) (int, int) {
 	area := p.visible(id)
 	return area.X + area.Width/2, area.Y + area.Height/2
 }
+
+// Stats reports the renderer's activity in the most recent frame.
+func (p *Pilot) Stats() RenderStats { return p.session.renderer.Stats() }
+
+// HasActiveAnimations reports whether the animation controller has work to do.
+func (p *Pilot) HasActiveAnimations() bool { return p.animation.HasActiveAnimations() }

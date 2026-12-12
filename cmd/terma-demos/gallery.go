@@ -56,6 +56,11 @@ func (g *Gallery) Keybinds() []t.Keybind {
 // show switches to the demo with the given key, or to the home page for "".
 // Returning home puts the list's cursor on the demo just left.
 func (g *Gallery) show(key string) {
+	if previous := g.active.Peek(); previous != key {
+		if demo, ok := g.instances[previous].(interface{ Leave() }); ok {
+			demo.Leave()
+		}
+	}
 	focusID := homeListID
 	if key != "" {
 		focusID = g.instance(key).InitialFocus()

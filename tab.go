@@ -308,11 +308,18 @@ const (
 	TabKeybindCtrlNumbers
 )
 
+// TabIndicator wraps the tab row using the active tab's index.
+// Implementations can observe the measured tab positions with LayoutObserver.
+type TabIndicator interface {
+	Wrap(row Row, activeIndex int) Widget
+}
+
 // TabBar is a focusable widget that renders a horizontal row of tabs.
 // It supports keyboard navigation and position-based keybindings.
 type TabBar struct {
 	ID             string                // Optional unique identifier
 	DisableFocus   bool                  // If true, prevent keyboard focus
+	Underline      TabIndicator          // Optional animated indicator below the tabs
 	State          *TabState             // Required - holds tabs and active key
 	KeybindPattern TabKeybindPattern     // Position keybind style
 	OnTabChange    func(key string)      // Tab selection callback
@@ -608,7 +615,7 @@ func (t TabBar) Build(ctx BuildContext) Widget {
 	if style.Height.IsUnset() {
 		style.Height = t.Height
 	}
-	return Row{
+	row := Row{
 		ID:        t.ID,
 		Style:     style,
 		Children:  children,
@@ -617,12 +624,18 @@ func (t TabBar) Build(ctx BuildContext) Widget {
 		MouseUp:   t.MouseUp,
 		Hover:     t.Hover,
 	}
+	if t.Underline != nil {
+		active := slices.IndexFunc(tabs, func(tab Tab) bool { return tab.Key == activeKey })
+		return t.Underline.Wrap(row, active)
+	}
+	return row
 }
 
 // TabView is a convenience composite that combines TabBar with a content area.
 // It renders tabs at the top and the active tab's content below.
 type TabView struct {
 	ID             string            // Optional identifier
+	Underline      TabIndicator      // Optional animated indicator below the tabs
 	State          *TabState         // Required - holds tabs and active key
 	KeybindPattern TabKeybindPattern // Position keybind style
 	OnTabChange    func(key string)  // Tab selection callback
@@ -672,6 +685,7 @@ func (t TabView) Build(ctx BuildContext) Widget {
 	tabBar := TabBar{
 		ID:             t.ID + "-tabbar",
 		State:          t.State,
+		Underline:      t.Underline,
 		KeybindPattern: t.KeybindPattern,
 		OnTabChange:    t.OnTabChange,
 		OnTabClose:     t.OnTabClose,

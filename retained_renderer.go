@@ -1018,6 +1018,13 @@ func (r *Renderer) paintRetainedNode(ctx *RenderContext, node *widgetNode, scree
 		}
 	}
 
+	if layer, ok := node.widget.(paintLayer); ok {
+		withSignalRead(node, readPhasePaint, func() struct{} {
+			layer.apply(ctx, LayoutMetrics{layout: node.layout}, absContentX, absContentY)
+			return struct{}{}
+		})
+	}
+
 	if recordRegistry {
 		node.registered = r.registeredSince(registryStart)
 		node.hitClip = ctx.clip

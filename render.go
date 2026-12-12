@@ -1860,6 +1860,10 @@ func (r *Renderer) renderTreeWithParent(ctx *RenderContext, tree RenderTree, scr
 			scrollable.renderScrollbar(scrollbarCtx, box.ScrollOffsetY, focused)
 		}
 	}
+
+	if layer, ok := tree.Widget.(paintLayer); ok {
+		layer.apply(ctx, LayoutMetrics{layout: tree.Layout}, absContentX, absContentY)
+	}
 }
 
 // pointerLayer returns the range of registry entries that can take pointer

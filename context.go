@@ -290,3 +290,24 @@ func (ctx BuildContext) Theme() ThemeData {
 func (ctx BuildContext) RequestFocus(id string) {
 	pendingFocusID = id
 }
+
+// FocusedID returns the focused widget's ID, or "" if nothing has focus.
+// It subscribes the current build or paint to focus changes.
+func (ctx BuildContext) FocusedID() string {
+	ctx.subscribeToFocus()
+	if ctx.focusManager == nil {
+		return ""
+	}
+	return ctx.focusManager.FocusedID()
+}
+
+// WidgetBounds looks up a registered widget's screen coordinates in the
+// current layout. This is a snapshot and does not subscribe to layout changes.
+func (ctx BuildContext) WidgetBounds(id string) (Rect, bool) {
+	if ctx.renderer != nil && id != "" {
+		if entry := ctx.renderer.WidgetByID(id); entry != nil {
+			return entry.Bounds, true
+		}
+	}
+	return Rect{}, false
+}
