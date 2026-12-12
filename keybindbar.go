@@ -75,9 +75,10 @@ func (f KeybindBar) Build(ctx BuildContext) Widget {
 	}
 
 	// A keybind with no action that starts other chords labels their group.
+	prefixes := chordPrefixes(keybinds)
 	groupLabels := make(map[string]bool)
 	for _, kb := range keybinds {
-		if kb.Action == nil && startsChord(kb.Key, keybinds) {
+		if kb.Action == nil && prefixes[strings.Join(keySteps(kb.Key), " ")] {
 			groupLabels[kb.Key] = true
 		}
 	}

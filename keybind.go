@@ -3,6 +3,7 @@ package terma
 import (
 	"slices"
 	"strings"
+	"unicode"
 )
 
 // Keybind represents a single declarative keybinding.
@@ -48,17 +49,24 @@ func keySteps(key string) []string {
 	return strings.Fields(key)
 }
 
-// startsChord reports whether key is the start of a longer chord among
-// keybinds.
-func startsChord(key string, keybinds []Keybind) bool {
-	steps := keySteps(key)
+// chordPrefixes indexes the proper prefixes in a single widget's bindings.
+// Most widgets have only single keys. Skip splitting those and allocate the
+// index only if the widget has chords.
+func chordPrefixes(keybinds []Keybind) map[string]bool {
+	var prefixes map[string]bool
 	for _, kb := range keybinds {
-		other := keySteps(kb.Key)
-		if len(other) > len(steps) && slices.Equal(other[:len(steps)], steps) {
-			return true
+		if strings.IndexFunc(kb.Key, unicode.IsSpace) < 0 {
+			continue
+		}
+		steps := keySteps(kb.Key)
+		for n := 1; n < len(steps); n++ {
+			if prefixes == nil {
+				prefixes = make(map[string]bool)
+			}
+			prefixes[strings.Join(steps[:n], " ")] = true
 		}
 	}
-	return false
+	return prefixes
 }
 
 // keyStepMatches reports whether event is the key press step names.

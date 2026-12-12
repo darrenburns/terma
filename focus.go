@@ -3,6 +3,7 @@ package terma
 import (
 	"reflect"
 	"slices"
+	"strings"
 
 	uv "github.com/darrenburns/ultraviolet"
 )
@@ -386,6 +387,7 @@ func (fm *FocusManager) ActiveKeybinds() []Keybind {
 	var keybinds []Keybind
 	claimed := make(map[string]bool) // first key presses an earlier widget handles
 	for i, list := range fm.keybindChain(nil) {
+		prefixes := chordPrefixes(list)
 		var firsts []string
 		for _, kb := range list {
 			steps := keySteps(kb.Key)
@@ -396,7 +398,7 @@ func (fm *FocusManager) ActiveKeybinds() []Keybind {
 				continue
 			}
 			firsts = append(firsts, steps[0])
-			if kb.Action != nil && startsChord(kb.Key, list) {
+			if kb.Action != nil && prefixes[strings.Join(steps, " ")] {
 				continue
 			}
 			keybinds = append(keybinds, kb)
