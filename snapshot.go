@@ -16,10 +16,10 @@ import (
 
 // SVGOptions configures SVG output generation.
 type SVGOptions struct {
-	FontFamily string  // Default: "Menlo, Monaco, Consolas, monospace"
+	FontFamily string  // Default: "Fira Code, Menlo, Monaco, Consolas, monospace"
 	FontSize   int     // Default: 14
 	LineHeight float64 // Default: 1.4
-	CellWidth  float64 // Default: calculated from font size (fontSize * 0.6)
+	CellWidth  float64 // Horizontal spacing of terminal columns in pixels. Defaults to FontSize * 0.6.
 	Background Color   // Default: black
 	Padding    int     // Default: 8
 }
@@ -128,6 +128,7 @@ func SaveSnapshotWithOptions(widget Widget, width, height int, path string, opts
 }
 
 // BufferToSVG converts a cell buffer to an SVG string.
+// Each grapheme keeps its terminal position when neighboring styles change.
 func BufferToSVG(buf CellBuffer, width, height int, opts SVGOptions) string {
 	// Apply defaults for zero values
 	if opts.FontFamily == "" {
