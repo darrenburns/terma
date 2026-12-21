@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -29,7 +30,7 @@
   <rect x="150.8" y="8.0" width="8.4" height="19.6" fill="#646464"/>
   <rect x="159.2" y="8.0" width="8.4" height="19.6" fill="#646464"/>
   <rect x="167.6" y="8.0" width="8.4" height="19.6" fill="#646464"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">Background</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">B<tspan x="16.4">a</tspan><tspan x="24.8">c</tspan><tspan x="33.2">k</tspan><tspan x="41.6">g</tspan><tspan x="50.0">r</tspan><tspan x="58.4">o</tspan><tspan x="66.8">u</tspan><tspan x="75.2">n</tspan><tspan x="83.6">d</tspan></text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="16.4" y="27.6" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="24.8" y="27.6" width="8.4" height="19.6" fill="#B44646"/>
@@ -50,8 +51,8 @@
   <rect x="150.8" y="27.6" width="8.4" height="19.6" fill="#646464"/>
   <rect x="159.2" y="27.6" width="8.4" height="19.6" fill="#646464"/>
   <rect x="167.6" y="27.6" width="8.4" height="19.6" fill="#646464"/>
-  <text x="8.0" y="37.4" fill="#E0DEF4">Conte</text>
-  <text x="50.0" y="37.4" fill="#E0DEF4">Overlay</text>
+  <text x="8.0" y="37.4" fill="#E0DEF4">C<tspan x="16.4">o</tspan><tspan x="24.8">n</tspan><tspan x="33.2">t</tspan><tspan x="41.6">e</tspan></text>
+  <text x="50.0" y="37.4" fill="#E0DEF4">O<tspan x="58.4">v</tspan><tspan x="66.8">e</tspan><tspan x="75.2">r</tspan><tspan x="83.6">l</tspan><tspan x="92.0">a</tspan><tspan x="100.4">y</tspan></text>
   <rect x="8.0" y="47.2" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="16.4" y="47.2" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="24.8" y="47.2" width="8.4" height="19.6" fill="#B44646"/>

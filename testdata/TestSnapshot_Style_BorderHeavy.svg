@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -25,7 +26,7 @@
   <path d="M 117.2000 17.8000 L 125.6000 17.8000" fill="none" stroke="#C8C8C8" stroke-width="2.1000" shape-rendering="crispEdges"/>
   <path d="M 125.6000 17.8000 L 129.8000 17.8000 M 129.8000 17.8000 L 129.8000 27.6000" fill="none" stroke="#C8C8C8" stroke-width="2.1000" shape-rendering="crispEdges"/>
   <path d="M 12.2000 27.6000 L 12.2000 47.2000" fill="none" stroke="#C8C8C8" stroke-width="2.1000" shape-rendering="crispEdges"/>
-  <text x="16.4" y="37.4" fill="#E0DEF4">Heavy</text>
+  <text x="16.4" y="37.4" fill="#E0DEF4">H<tspan x="24.8">e</tspan><tspan x="33.2">a</tspan><tspan x="41.6">v</tspan><tspan x="50.0">y</tspan></text>
   <path d="M 129.8000 27.6000 L 129.8000 47.2000" fill="none" stroke="#C8C8C8" stroke-width="2.1000" shape-rendering="crispEdges"/>
   <path d="M 12.2000 47.2000 L 12.2000 66.8000" fill="none" stroke="#C8C8C8" stroke-width="2.1000" shape-rendering="crispEdges"/>
   <path d="M 129.8000 47.2000 L 129.8000 66.8000" fill="none" stroke="#C8C8C8" stroke-width="2.1000" shape-rendering="crispEdges"/>

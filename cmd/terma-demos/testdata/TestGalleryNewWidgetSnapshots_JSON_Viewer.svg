@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -110,16 +111,16 @@
   <rect x="831.2" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="839.6" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <text x="16.4" y="17.8" class="bold" fill="#C4A7E7">≡</text>
-  <text x="33.2" y="17.8" class="bold" fill="#C4A7E7">JSON</text>
-  <text x="75.2" y="17.8" class="bold" fill="#C4A7E7">Viewer</text>
-  <text x="142.4" y="17.8" fill="#908CAA">Tree</text>
-  <text x="184.4" y="17.8" fill="#908CAA">navigation</text>
+  <text x="33.2" y="17.8" class="bold" fill="#C4A7E7">J<tspan x="41.6">S</tspan><tspan x="50.0">O</tspan><tspan x="58.4">N</tspan></text>
+  <text x="75.2" y="17.8" class="bold" fill="#C4A7E7">V<tspan x="83.6">i</tspan><tspan x="92.0">e</tspan><tspan x="100.4">w</tspan><tspan x="108.8">e</tspan><tspan x="117.2">r</tspan></text>
+  <text x="142.4" y="17.8" fill="#908CAA">T<tspan x="150.8">r</tspan><tspan x="159.2">e</tspan><tspan x="167.6">e</tspan></text>
+  <text x="184.4" y="17.8" fill="#908CAA">n<tspan x="192.8">a</tspan><tspan x="201.2">v</tspan><tspan x="209.6">i</tspan><tspan x="218.0">g</tspan><tspan x="226.4">a</tspan><tspan x="234.8">t</tspan><tspan x="243.2">i</tspan><tspan x="251.6">o</tspan><tspan x="260.0">n</tspan></text>
   <text x="276.8" y="17.8" fill="#908CAA">+</text>
-  <text x="293.6" y="17.8" fill="#908CAA">JSONPath</text>
-  <text x="596.0" y="17.8" class="bold" fill="#F6C177">ctrl+g</text>
-  <text x="654.8" y="17.8" fill="#908CAA">demos</text>
-  <text x="713.6" y="17.8" fill="#908CAA">theme</text>
-  <text x="764.0" y="17.8" class="bold" fill="#F6C177">rose-pine</text>
+  <text x="293.6" y="17.8" fill="#908CAA">J<tspan x="302.0">S</tspan><tspan x="310.4">O</tspan><tspan x="318.8">N</tspan><tspan x="327.2">P</tspan><tspan x="335.6">a</tspan><tspan x="344.0">t</tspan><tspan x="352.4">h</tspan></text>
+  <text x="596.0" y="17.8" class="bold" fill="#F6C177">c<tspan x="604.4">t</tspan><tspan x="612.8">r</tspan><tspan x="621.2">l</tspan><tspan x="629.6">+</tspan><tspan x="638.0">g</tspan></text>
+  <text x="654.8" y="17.8" fill="#908CAA">d<tspan x="663.2">e</tspan><tspan x="671.6">m</tspan><tspan x="680.0">o</tspan><tspan x="688.4">s</tspan></text>
+  <text x="713.6" y="17.8" fill="#908CAA">t<tspan x="722.0">h</tspan><tspan x="730.4">e</tspan><tspan x="738.8">m</tspan><tspan x="747.2">e</tspan></text>
+  <text x="764.0" y="17.8" class="bold" fill="#F6C177">r<tspan x="772.4">o</tspan><tspan x="780.8">s</tspan><tspan x="789.2">e</tspan><tspan x="797.6">-</tspan><tspan x="806.0">p</tspan><tspan x="814.4">i</tspan><tspan x="822.8">n</tspan><tspan x="831.2">e</tspan></text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="27.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="24.8" y="27.6" width="8.4" height="19.6" fill="#191724"/>
@@ -321,7 +322,7 @@
   <rect x="831.2" y="47.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="47.2" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 24.8000 57.0000 L 24.8000 57.0000 Q 20.6000 57.0000 20.6000 61.2000 L 20.6000 66.8000" fill="none" stroke="#403D52" stroke-width="1.0500"/>
-  <text x="41.6" y="57.0" class="bold" fill="#908CAA">JSONPath</text>
+  <text x="41.6" y="57.0" class="bold" fill="#908CAA">J<tspan x="50.0">S</tspan><tspan x="58.4">O</tspan><tspan x="66.8">N</tspan><tspan x="75.2">P</tspan><tspan x="83.6">a</tspan><tspan x="92.0">t</tspan><tspan x="100.4">h</tspan></text>
   <path d="M 125.6000 57.0000 L 134.0000 57.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 134.0000 57.0000 L 142.4000 57.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 142.4000 57.0000 L 150.8000 57.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -508,12 +509,12 @@
   <rect x="831.2" y="66.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="66.8" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 20.6000 66.8000 L 20.6000 86.4000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="33.2" y="76.6" fill="#908CAA">Try</text>
-  <text x="66.8" y="76.6" fill="#908CAA">$..price</text>
-  <text x="142.4" y="76.6" fill="#908CAA">or</text>
-  <text x="167.6" y="76.6" fill="#908CAA">$.store.books[?@.price</text>
+  <text x="33.2" y="76.6" fill="#908CAA">T<tspan x="41.6">r</tspan><tspan x="50.0">y</tspan></text>
+  <text x="66.8" y="76.6" fill="#908CAA">$<tspan x="75.2">.</tspan><tspan x="83.6">.</tspan><tspan x="92.0">p</tspan><tspan x="100.4">r</tspan><tspan x="108.8">i</tspan><tspan x="117.2">c</tspan><tspan x="125.6">e</tspan></text>
+  <text x="142.4" y="76.6" fill="#908CAA">o<tspan x="150.8">r</tspan></text>
+  <text x="167.6" y="76.6" fill="#908CAA">$<tspan x="176.0">.</tspan><tspan x="184.4">s</tspan><tspan x="192.8">t</tspan><tspan x="201.2">o</tspan><tspan x="209.6">r</tspan><tspan x="218.0">e</tspan><tspan x="226.4">.</tspan><tspan x="234.8">b</tspan><tspan x="243.2">o</tspan><tspan x="251.6">o</tspan><tspan x="260.0">k</tspan><tspan x="268.4">s</tspan><tspan x="276.8">[</tspan><tspan x="285.2">?</tspan><tspan x="293.6">@</tspan><tspan x="302.0">.</tspan><tspan x="310.4">p</tspan><tspan x="318.8">r</tspan><tspan x="327.2">i</tspan><tspan x="335.6">c</tspan><tspan x="344.0">e</tspan></text>
   <text x="360.8" y="76.6" fill="#908CAA">&lt;</text>
-  <text x="377.6" y="76.6" fill="#908CAA">10]</text>
+  <text x="377.6" y="76.6" fill="#908CAA">1<tspan x="386.0">0</tspan><tspan x="394.4">]</tspan></text>
   <path d="M 835.4000 66.8000 L 835.4000 86.4000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="86.4" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="86.4" width="8.4" height="19.6" fill="#191724"/>
@@ -813,17 +814,17 @@
   <rect x="822.8" y="106.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="831.2" y="106.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="106.0" width="8.4" height="19.6" fill="#191724"/>
-  <text x="16.4" y="115.8" fill="#E0DEF4">Whole</text>
-  <text x="66.8" y="115.8" fill="#E0DEF4">document</text>
+  <text x="16.4" y="115.8" fill="#E0DEF4">W<tspan x="24.8">h</tspan><tspan x="33.2">o</tspan><tspan x="41.6">l</tspan><tspan x="50.0">e</tspan></text>
+  <text x="66.8" y="115.8" fill="#E0DEF4">d<tspan x="75.2">o</tspan><tspan x="83.6">c</tspan><tspan x="92.0">u</tspan><tspan x="100.4">m</tspan><tspan x="108.8">e</tspan><tspan x="117.2">n</tspan><tspan x="125.6">t</tspan></text>
   <text x="142.4" y="115.8" fill="#E0DEF4">·</text>
-  <text x="159.2" y="115.8" fill="#E0DEF4">object</text>
-  <text x="218.0" y="115.8" fill="#E0DEF4">keys</text>
-  <text x="260.0" y="115.8" fill="#E0DEF4">sorted</text>
+  <text x="159.2" y="115.8" fill="#E0DEF4">o<tspan x="167.6">b</tspan><tspan x="176.0">j</tspan><tspan x="184.4">e</tspan><tspan x="192.8">c</tspan><tspan x="201.2">t</tspan></text>
+  <text x="218.0" y="115.8" fill="#E0DEF4">k<tspan x="226.4">e</tspan><tspan x="234.8">y</tspan><tspan x="243.2">s</tspan></text>
+  <text x="260.0" y="115.8" fill="#E0DEF4">s<tspan x="268.4">o</tspan><tspan x="276.8">r</tspan><tspan x="285.2">t</tspan><tspan x="293.6">e</tspan><tspan x="302.0">d</tspan></text>
   <text x="318.8" y="115.8" fill="#E0DEF4">·</text>
-  <text x="335.6" y="115.8" fill="#E0DEF4">original</text>
-  <text x="411.2" y="115.8" fill="#E0DEF4">array</text>
-  <text x="461.6" y="115.8" fill="#E0DEF4">indices</text>
-  <text x="528.8" y="115.8" fill="#E0DEF4">preserved</text>
+  <text x="335.6" y="115.8" fill="#E0DEF4">o<tspan x="344.0">r</tspan><tspan x="352.4">i</tspan><tspan x="360.8">g</tspan><tspan x="369.2">i</tspan><tspan x="377.6">n</tspan><tspan x="386.0">a</tspan><tspan x="394.4">l</tspan></text>
+  <text x="411.2" y="115.8" fill="#E0DEF4">a<tspan x="419.6">r</tspan><tspan x="428.0">r</tspan><tspan x="436.4">a</tspan><tspan x="444.8">y</tspan></text>
+  <text x="461.6" y="115.8" fill="#E0DEF4">i<tspan x="470.0">n</tspan><tspan x="478.4">d</tspan><tspan x="486.8">i</tspan><tspan x="495.2">c</tspan><tspan x="503.6">e</tspan><tspan x="512.0">s</tspan></text>
+  <text x="528.8" y="115.8" fill="#E0DEF4">p<tspan x="537.2">r</tspan><tspan x="545.6">e</tspan><tspan x="554.0">s</tspan><tspan x="562.4">e</tspan><tspan x="570.8">r</tspan><tspan x="579.2">v</tspan><tspan x="587.6">e</tspan><tspan x="596.0">d</tspan></text>
   <rect x="8.0" y="125.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="125.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="24.8" y="125.6" width="8.4" height="19.6" fill="#191724"/>
@@ -925,7 +926,7 @@
   <rect x="831.2" y="125.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="125.6" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 24.8000 135.4000 L 24.8000 135.4000 Q 20.6000 135.4000 20.6000 139.6000 L 20.6000 145.2000" fill="none" stroke="#C4A7E7" stroke-width="1.0500"/>
-  <text x="41.6" y="135.4" class="bold" fill="#C4A7E7">Document</text>
+  <text x="41.6" y="135.4" class="bold" fill="#C4A7E7">D<tspan x="50.0">o</tspan><tspan x="58.4">c</tspan><tspan x="66.8">u</tspan><tspan x="75.2">m</tspan><tspan x="83.6">e</tspan><tspan x="92.0">n</tspan><tspan x="100.4">t</tspan></text>
   <path d="M 125.6000 135.4000 L 134.0000 135.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 134.0000 135.4000 L 142.4000 135.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 142.4000 135.4000 L 150.8000 135.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -1113,9 +1114,9 @@
   <rect x="839.6" y="145.2" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 20.6000 145.2000 L 20.6000 164.8000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="33.2" y="155.0" fill="#191724">▼</text>
-  <text x="50.0" y="155.0" fill="#191724">$:</text>
-  <text x="75.2" y="155.0" fill="#191724">{3</text>
-  <text x="100.4" y="155.0" fill="#191724">keys}</text>
+  <text x="50.0" y="155.0" fill="#191724">$<tspan x="58.4">:</tspan></text>
+  <text x="75.2" y="155.0" fill="#191724">{<tspan x="83.6">3</tspan></text>
+  <text x="100.4" y="155.0" fill="#191724">k<tspan x="108.8">e</tspan><tspan x="117.2">y</tspan><tspan x="125.6">s</tspan><tspan x="134.0">}</tspan></text>
   <path d="M 835.4000 145.2000 L 835.4000 164.8000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="164.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="164.8" width="8.4" height="19.6" fill="#191724"/>
@@ -1221,9 +1222,9 @@
   <path d="M 37.4000 174.6000 L 41.6000 174.6000 M 37.4000 164.8000 L 37.4000 174.6000 M 37.4000 174.6000 L 37.4000 184.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 41.6000 174.6000 L 50.0000 174.6000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="50.0" y="174.6" fill="#E0DEF4">▼</text>
-  <text x="66.8" y="174.6" fill="#C4A7E7">&#34;store&#34;:</text>
-  <text x="142.4" y="174.6" fill="#908CAA">{3</text>
-  <text x="167.6" y="174.6" fill="#908CAA">keys}</text>
+  <text x="66.8" y="174.6" fill="#C4A7E7">&#34;<tspan x="75.2">s</tspan><tspan x="83.6">t</tspan><tspan x="92.0">o</tspan><tspan x="100.4">r</tspan><tspan x="108.8">e</tspan><tspan x="117.2">&#34;</tspan><tspan x="125.6">:</tspan></text>
+  <text x="142.4" y="174.6" fill="#908CAA">{<tspan x="150.8">3</tspan></text>
+  <text x="167.6" y="174.6" fill="#908CAA">k<tspan x="176.0">e</tspan><tspan x="184.4">y</tspan><tspan x="192.8">s</tspan><tspan x="201.2">}</tspan></text>
   <path d="M 835.4000 164.8000 L 835.4000 184.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="184.4" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="184.4" width="8.4" height="19.6" fill="#191724"/>
@@ -1330,9 +1331,9 @@
   <path d="M 54.2000 194.2000 L 58.4000 194.2000 M 54.2000 184.4000 L 54.2000 194.2000 M 54.2000 194.2000 L 54.2000 204.0000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 58.4000 194.2000 L 66.8000 194.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="66.8" y="194.2" fill="#E0DEF4">▼</text>
-  <text x="83.6" y="194.2" fill="#C4A7E7">&#34;books&#34;:</text>
-  <text x="159.2" y="194.2" fill="#908CAA">[3</text>
-  <text x="184.4" y="194.2" fill="#908CAA">items]</text>
+  <text x="83.6" y="194.2" fill="#C4A7E7">&#34;<tspan x="92.0">b</tspan><tspan x="100.4">o</tspan><tspan x="108.8">o</tspan><tspan x="117.2">k</tspan><tspan x="125.6">s</tspan><tspan x="134.0">&#34;</tspan><tspan x="142.4">:</tspan></text>
+  <text x="159.2" y="194.2" fill="#908CAA">[<tspan x="167.6">3</tspan></text>
+  <text x="184.4" y="194.2" fill="#908CAA">i<tspan x="192.8">t</tspan><tspan x="201.2">e</tspan><tspan x="209.6">m</tspan><tspan x="218.0">s</tspan><tspan x="226.4">]</tspan></text>
   <path d="M 835.4000 184.4000 L 835.4000 204.0000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="204.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="204.0" width="8.4" height="19.6" fill="#191724"/>
@@ -1440,9 +1441,9 @@
   <path d="M 71.0000 213.8000 L 75.2000 213.8000 M 71.0000 204.0000 L 71.0000 213.8000 M 71.0000 213.8000 L 71.0000 223.6000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 75.2000 213.8000 L 83.6000 213.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="83.6" y="213.8" fill="#E0DEF4">▼</text>
-  <text x="100.4" y="213.8" fill="#C4A7E7">[0]:</text>
-  <text x="142.4" y="213.8" fill="#908CAA">{4</text>
-  <text x="167.6" y="213.8" fill="#908CAA">keys}</text>
+  <text x="100.4" y="213.8" fill="#C4A7E7">[<tspan x="108.8">0</tspan><tspan x="117.2">]</tspan><tspan x="125.6">:</tspan></text>
+  <text x="142.4" y="213.8" fill="#908CAA">{<tspan x="150.8">4</tspan></text>
+  <text x="167.6" y="213.8" fill="#908CAA">k<tspan x="176.0">e</tspan><tspan x="184.4">y</tspan><tspan x="192.8">s</tspan><tspan x="201.2">}</tspan></text>
   <path d="M 835.4000 204.0000 L 835.4000 223.6000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="223.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="223.6" width="8.4" height="19.6" fill="#191724"/>
@@ -1550,11 +1551,11 @@
   <path d="M 71.0000 223.6000 L 71.0000 243.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 233.4000 L 92.0000 233.4000 M 87.8000 223.6000 L 87.8000 233.4000 M 87.8000 233.4000 L 87.8000 243.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 233.4000 L 100.4000 233.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="233.4" fill="#C4A7E7">&#34;author&#34;:</text>
-  <text x="201.2" y="233.4" fill="#9CCFD8">&#34;J.</text>
-  <text x="234.8" y="233.4" fill="#9CCFD8">R.</text>
-  <text x="260.0" y="233.4" fill="#9CCFD8">R.</text>
-  <text x="285.2" y="233.4" fill="#9CCFD8">Tolkien&#34;</text>
+  <text x="117.2" y="233.4" fill="#C4A7E7">&#34;<tspan x="125.6">a</tspan><tspan x="134.0">u</tspan><tspan x="142.4">t</tspan><tspan x="150.8">h</tspan><tspan x="159.2">o</tspan><tspan x="167.6">r</tspan><tspan x="176.0">&#34;</tspan><tspan x="184.4">:</tspan></text>
+  <text x="201.2" y="233.4" fill="#9CCFD8">&#34;<tspan x="209.6">J</tspan><tspan x="218.0">.</tspan></text>
+  <text x="234.8" y="233.4" fill="#9CCFD8">R<tspan x="243.2">.</tspan></text>
+  <text x="260.0" y="233.4" fill="#9CCFD8">R<tspan x="268.4">.</tspan></text>
+  <text x="285.2" y="233.4" fill="#9CCFD8">T<tspan x="293.6">o</tspan><tspan x="302.0">l</tspan><tspan x="310.4">k</tspan><tspan x="318.8">i</tspan><tspan x="327.2">e</tspan><tspan x="335.6">n</tspan><tspan x="344.0">&#34;</tspan></text>
   <path d="M 835.4000 223.6000 L 835.4000 243.2000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="243.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="243.2" width="8.4" height="19.6" fill="#191724"/>
@@ -1662,8 +1663,8 @@
   <path d="M 71.0000 243.2000 L 71.0000 262.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 253.0000 L 92.0000 253.0000 M 87.8000 243.2000 L 87.8000 253.0000 M 87.8000 253.0000 L 87.8000 262.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 253.0000 L 100.4000 253.0000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="253.0" fill="#C4A7E7">&#34;inStock&#34;:</text>
-  <text x="209.6" y="253.0" fill="#F6C177">true</text>
+  <text x="117.2" y="253.0" fill="#C4A7E7">&#34;<tspan x="125.6">i</tspan><tspan x="134.0">n</tspan><tspan x="142.4">S</tspan><tspan x="150.8">t</tspan><tspan x="159.2">o</tspan><tspan x="167.6">c</tspan><tspan x="176.0">k</tspan><tspan x="184.4">&#34;</tspan><tspan x="192.8">:</tspan></text>
+  <text x="209.6" y="253.0" fill="#F6C177">t<tspan x="218.0">r</tspan><tspan x="226.4">u</tspan><tspan x="234.8">e</tspan></text>
   <path d="M 835.4000 243.2000 L 835.4000 262.8000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="262.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="262.8" width="8.4" height="19.6" fill="#191724"/>
@@ -1771,8 +1772,8 @@
   <path d="M 71.0000 262.8000 L 71.0000 282.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 272.6000 L 92.0000 272.6000 M 87.8000 262.8000 L 87.8000 272.6000 M 87.8000 272.6000 L 87.8000 282.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 272.6000 L 100.4000 272.6000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="272.6" fill="#C4A7E7">&#34;price&#34;:</text>
-  <text x="192.8" y="272.6" fill="#F6C177">8.99</text>
+  <text x="117.2" y="272.6" fill="#C4A7E7">&#34;<tspan x="125.6">p</tspan><tspan x="134.0">r</tspan><tspan x="142.4">i</tspan><tspan x="150.8">c</tspan><tspan x="159.2">e</tspan><tspan x="167.6">&#34;</tspan><tspan x="176.0">:</tspan></text>
+  <text x="192.8" y="272.6" fill="#F6C177">8<tspan x="201.2">.</tspan><tspan x="209.6">9</tspan><tspan x="218.0">9</tspan></text>
   <path d="M 835.4000 262.8000 L 835.4000 282.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="282.4" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="282.4" width="8.4" height="19.6" fill="#191724"/>
@@ -1880,9 +1881,9 @@
   <path d="M 71.0000 282.4000 L 71.0000 302.0000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 292.2000 L 92.0000 292.2000 M 87.8000 282.4000 L 87.8000 292.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 292.2000 L 100.4000 292.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="292.2" fill="#C4A7E7">&#34;title&#34;:</text>
-  <text x="192.8" y="292.2" fill="#9CCFD8">&#34;The</text>
-  <text x="234.8" y="292.2" fill="#9CCFD8">Hobbit&#34;</text>
+  <text x="117.2" y="292.2" fill="#C4A7E7">&#34;<tspan x="125.6">t</tspan><tspan x="134.0">i</tspan><tspan x="142.4">t</tspan><tspan x="150.8">l</tspan><tspan x="159.2">e</tspan><tspan x="167.6">&#34;</tspan><tspan x="176.0">:</tspan></text>
+  <text x="192.8" y="292.2" fill="#9CCFD8">&#34;<tspan x="201.2">T</tspan><tspan x="209.6">h</tspan><tspan x="218.0">e</tspan></text>
+  <text x="234.8" y="292.2" fill="#9CCFD8">H<tspan x="243.2">o</tspan><tspan x="251.6">b</tspan><tspan x="260.0">b</tspan><tspan x="268.4">i</tspan><tspan x="276.8">t</tspan><tspan x="285.2">&#34;</tspan></text>
   <path d="M 835.4000 282.4000 L 835.4000 302.0000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="302.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="302.0" width="8.4" height="19.6" fill="#191724"/>
@@ -1990,9 +1991,9 @@
   <path d="M 71.0000 311.8000 L 75.2000 311.8000 M 71.0000 302.0000 L 71.0000 311.8000 M 71.0000 311.8000 L 71.0000 321.6000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 75.2000 311.8000 L 83.6000 311.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="83.6" y="311.8" fill="#E0DEF4">▼</text>
-  <text x="100.4" y="311.8" fill="#C4A7E7">[1]:</text>
-  <text x="142.4" y="311.8" fill="#908CAA">{4</text>
-  <text x="167.6" y="311.8" fill="#908CAA">keys}</text>
+  <text x="100.4" y="311.8" fill="#C4A7E7">[<tspan x="108.8">1</tspan><tspan x="117.2">]</tspan><tspan x="125.6">:</tspan></text>
+  <text x="142.4" y="311.8" fill="#908CAA">{<tspan x="150.8">4</tspan></text>
+  <text x="167.6" y="311.8" fill="#908CAA">k<tspan x="176.0">e</tspan><tspan x="184.4">y</tspan><tspan x="192.8">s</tspan><tspan x="201.2">}</tspan></text>
   <path d="M 835.4000 302.0000 L 835.4000 321.6000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="321.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="321.6" width="8.4" height="19.6" fill="#191724"/>
@@ -2100,9 +2101,9 @@
   <path d="M 71.0000 321.6000 L 71.0000 341.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 331.4000 L 92.0000 331.4000 M 87.8000 321.6000 L 87.8000 331.4000 M 87.8000 331.4000 L 87.8000 341.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 331.4000 L 100.4000 331.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="331.4" fill="#C4A7E7">&#34;author&#34;:</text>
-  <text x="201.2" y="331.4" fill="#9CCFD8">&#34;Frank</text>
-  <text x="260.0" y="331.4" fill="#9CCFD8">Herbert&#34;</text>
+  <text x="117.2" y="331.4" fill="#C4A7E7">&#34;<tspan x="125.6">a</tspan><tspan x="134.0">u</tspan><tspan x="142.4">t</tspan><tspan x="150.8">h</tspan><tspan x="159.2">o</tspan><tspan x="167.6">r</tspan><tspan x="176.0">&#34;</tspan><tspan x="184.4">:</tspan></text>
+  <text x="201.2" y="331.4" fill="#9CCFD8">&#34;<tspan x="209.6">F</tspan><tspan x="218.0">r</tspan><tspan x="226.4">a</tspan><tspan x="234.8">n</tspan><tspan x="243.2">k</tspan></text>
+  <text x="260.0" y="331.4" fill="#9CCFD8">H<tspan x="268.4">e</tspan><tspan x="276.8">r</tspan><tspan x="285.2">b</tspan><tspan x="293.6">e</tspan><tspan x="302.0">r</tspan><tspan x="310.4">t</tspan><tspan x="318.8">&#34;</tspan></text>
   <path d="M 835.4000 321.6000 L 835.4000 341.2000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="341.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="341.2" width="8.4" height="19.6" fill="#191724"/>
@@ -2210,8 +2211,8 @@
   <path d="M 71.0000 341.2000 L 71.0000 360.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 351.0000 L 92.0000 351.0000 M 87.8000 341.2000 L 87.8000 351.0000 M 87.8000 351.0000 L 87.8000 360.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 351.0000 L 100.4000 351.0000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="351.0" fill="#C4A7E7">&#34;inStock&#34;:</text>
-  <text x="209.6" y="351.0" fill="#F6C177">false</text>
+  <text x="117.2" y="351.0" fill="#C4A7E7">&#34;<tspan x="125.6">i</tspan><tspan x="134.0">n</tspan><tspan x="142.4">S</tspan><tspan x="150.8">t</tspan><tspan x="159.2">o</tspan><tspan x="167.6">c</tspan><tspan x="176.0">k</tspan><tspan x="184.4">&#34;</tspan><tspan x="192.8">:</tspan></text>
+  <text x="209.6" y="351.0" fill="#F6C177">f<tspan x="218.0">a</tspan><tspan x="226.4">l</tspan><tspan x="234.8">s</tspan><tspan x="243.2">e</tspan></text>
   <path d="M 835.4000 341.2000 L 835.4000 360.8000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="360.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="360.8" width="8.4" height="19.6" fill="#191724"/>
@@ -2319,8 +2320,8 @@
   <path d="M 71.0000 360.8000 L 71.0000 380.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 370.6000 L 92.0000 370.6000 M 87.8000 360.8000 L 87.8000 370.6000 M 87.8000 370.6000 L 87.8000 380.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 370.6000 L 100.4000 370.6000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="370.6" fill="#C4A7E7">&#34;price&#34;:</text>
-  <text x="192.8" y="370.6" fill="#F6C177">14.50</text>
+  <text x="117.2" y="370.6" fill="#C4A7E7">&#34;<tspan x="125.6">p</tspan><tspan x="134.0">r</tspan><tspan x="142.4">i</tspan><tspan x="150.8">c</tspan><tspan x="159.2">e</tspan><tspan x="167.6">&#34;</tspan><tspan x="176.0">:</tspan></text>
+  <text x="192.8" y="370.6" fill="#F6C177">1<tspan x="201.2">4</tspan><tspan x="209.6">.</tspan><tspan x="218.0">5</tspan><tspan x="226.4">0</tspan></text>
   <path d="M 835.4000 360.8000 L 835.4000 380.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="380.4" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="380.4" width="8.4" height="19.6" fill="#191724"/>
@@ -2428,8 +2429,8 @@
   <path d="M 71.0000 380.4000 L 71.0000 400.0000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 390.2000 L 92.0000 390.2000 M 87.8000 380.4000 L 87.8000 390.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 390.2000 L 100.4000 390.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="390.2" fill="#C4A7E7">&#34;title&#34;:</text>
-  <text x="192.8" y="390.2" fill="#9CCFD8">&#34;Dune&#34;</text>
+  <text x="117.2" y="390.2" fill="#C4A7E7">&#34;<tspan x="125.6">t</tspan><tspan x="134.0">i</tspan><tspan x="142.4">t</tspan><tspan x="150.8">l</tspan><tspan x="159.2">e</tspan><tspan x="167.6">&#34;</tspan><tspan x="176.0">:</tspan></text>
+  <text x="192.8" y="390.2" fill="#9CCFD8">&#34;<tspan x="201.2">D</tspan><tspan x="209.6">u</tspan><tspan x="218.0">n</tspan><tspan x="226.4">e</tspan><tspan x="234.8">&#34;</tspan></text>
   <path d="M 835.4000 380.4000 L 835.4000 400.0000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="400.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="400.0" width="8.4" height="19.6" fill="#191724"/>
@@ -2537,9 +2538,9 @@
   <path d="M 71.0000 409.8000 L 75.2000 409.8000 M 71.0000 400.0000 L 71.0000 409.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 75.2000 409.8000 L 83.6000 409.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="83.6" y="409.8" fill="#E0DEF4">▼</text>
-  <text x="100.4" y="409.8" fill="#C4A7E7">[2]:</text>
-  <text x="142.4" y="409.8" fill="#908CAA">{4</text>
-  <text x="167.6" y="409.8" fill="#908CAA">keys}</text>
+  <text x="100.4" y="409.8" fill="#C4A7E7">[<tspan x="108.8">2</tspan><tspan x="117.2">]</tspan><tspan x="125.6">:</tspan></text>
+  <text x="142.4" y="409.8" fill="#908CAA">{<tspan x="150.8">4</tspan></text>
+  <text x="167.6" y="409.8" fill="#908CAA">k<tspan x="176.0">e</tspan><tspan x="184.4">y</tspan><tspan x="192.8">s</tspan><tspan x="201.2">}</tspan></text>
   <rect x="814.40" y="407.35" width="8.40" height="12.25" fill="#26233A"/>
   <path d="M 835.4000 400.0000 L 835.4000 419.6000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="419.6" width="8.4" height="19.6" fill="#191724"/>
@@ -2647,11 +2648,11 @@
   <path d="M 54.2000 419.6000 L 54.2000 439.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 429.4000 L 92.0000 429.4000 M 87.8000 419.6000 L 87.8000 429.4000 M 87.8000 429.4000 L 87.8000 439.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 429.4000 L 100.4000 429.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="429.4" fill="#C4A7E7">&#34;author&#34;:</text>
-  <text x="201.2" y="429.4" fill="#9CCFD8">&#34;Ursula</text>
-  <text x="268.4" y="429.4" fill="#9CCFD8">K.</text>
-  <text x="293.6" y="429.4" fill="#9CCFD8">Le</text>
-  <text x="318.8" y="429.4" fill="#9CCFD8">Guin&#34;</text>
+  <text x="117.2" y="429.4" fill="#C4A7E7">&#34;<tspan x="125.6">a</tspan><tspan x="134.0">u</tspan><tspan x="142.4">t</tspan><tspan x="150.8">h</tspan><tspan x="159.2">o</tspan><tspan x="167.6">r</tspan><tspan x="176.0">&#34;</tspan><tspan x="184.4">:</tspan></text>
+  <text x="201.2" y="429.4" fill="#9CCFD8">&#34;<tspan x="209.6">U</tspan><tspan x="218.0">r</tspan><tspan x="226.4">s</tspan><tspan x="234.8">u</tspan><tspan x="243.2">l</tspan><tspan x="251.6">a</tspan></text>
+  <text x="268.4" y="429.4" fill="#9CCFD8">K<tspan x="276.8">.</tspan></text>
+  <text x="293.6" y="429.4" fill="#9CCFD8">L<tspan x="302.0">e</tspan></text>
+  <text x="318.8" y="429.4" fill="#9CCFD8">G<tspan x="327.2">u</tspan><tspan x="335.6">i</tspan><tspan x="344.0">n</tspan><tspan x="352.4">&#34;</tspan></text>
   <path d="M 835.4000 419.6000 L 835.4000 439.2000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="439.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="439.2" width="8.4" height="19.6" fill="#191724"/>
@@ -2758,8 +2759,8 @@
   <path d="M 54.2000 439.2000 L 54.2000 458.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 449.0000 L 92.0000 449.0000 M 87.8000 439.2000 L 87.8000 449.0000 M 87.8000 449.0000 L 87.8000 458.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 449.0000 L 100.4000 449.0000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="449.0" fill="#C4A7E7">&#34;inStock&#34;:</text>
-  <text x="209.6" y="449.0" fill="#F6C177">true</text>
+  <text x="117.2" y="449.0" fill="#C4A7E7">&#34;<tspan x="125.6">i</tspan><tspan x="134.0">n</tspan><tspan x="142.4">S</tspan><tspan x="150.8">t</tspan><tspan x="159.2">o</tspan><tspan x="167.6">c</tspan><tspan x="176.0">k</tspan><tspan x="184.4">&#34;</tspan><tspan x="192.8">:</tspan></text>
+  <text x="209.6" y="449.0" fill="#F6C177">t<tspan x="218.0">r</tspan><tspan x="226.4">u</tspan><tspan x="234.8">e</tspan></text>
   <path d="M 835.4000 439.2000 L 835.4000 458.8000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="458.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="458.8" width="8.4" height="19.6" fill="#191724"/>
@@ -2866,8 +2867,8 @@
   <path d="M 54.2000 458.8000 L 54.2000 478.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 468.6000 L 92.0000 468.6000 M 87.8000 458.8000 L 87.8000 468.6000 M 87.8000 468.6000 L 87.8000 478.4000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 468.6000 L 100.4000 468.6000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="468.6" fill="#C4A7E7">&#34;price&#34;:</text>
-  <text x="192.8" y="468.6" fill="#F6C177">7.50</text>
+  <text x="117.2" y="468.6" fill="#C4A7E7">&#34;<tspan x="125.6">p</tspan><tspan x="134.0">r</tspan><tspan x="142.4">i</tspan><tspan x="150.8">c</tspan><tspan x="159.2">e</tspan><tspan x="167.6">&#34;</tspan><tspan x="176.0">:</tspan></text>
+  <text x="192.8" y="468.6" fill="#F6C177">7<tspan x="201.2">.</tspan><tspan x="209.6">5</tspan><tspan x="218.0">0</tspan></text>
   <path d="M 835.4000 458.8000 L 835.4000 478.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="478.4" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="478.4" width="8.4" height="19.6" fill="#191724"/>
@@ -2974,11 +2975,11 @@
   <path d="M 54.2000 478.4000 L 54.2000 498.0000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 87.8000 488.2000 L 92.0000 488.2000 M 87.8000 478.4000 L 87.8000 488.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 92.0000 488.2000 L 100.4000 488.2000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="117.2" y="488.2" fill="#C4A7E7">&#34;title&#34;:</text>
-  <text x="192.8" y="488.2" fill="#9CCFD8">&#34;A</text>
-  <text x="218.0" y="488.2" fill="#9CCFD8">Wizard</text>
-  <text x="276.8" y="488.2" fill="#9CCFD8">of</text>
-  <text x="302.0" y="488.2" fill="#9CCFD8">Earthsea&#34;</text>
+  <text x="117.2" y="488.2" fill="#C4A7E7">&#34;<tspan x="125.6">t</tspan><tspan x="134.0">i</tspan><tspan x="142.4">t</tspan><tspan x="150.8">l</tspan><tspan x="159.2">e</tspan><tspan x="167.6">&#34;</tspan><tspan x="176.0">:</tspan></text>
+  <text x="192.8" y="488.2" fill="#9CCFD8">&#34;<tspan x="201.2">A</tspan></text>
+  <text x="218.0" y="488.2" fill="#9CCFD8">W<tspan x="226.4">i</tspan><tspan x="234.8">z</tspan><tspan x="243.2">a</tspan><tspan x="251.6">r</tspan><tspan x="260.0">d</tspan></text>
+  <text x="276.8" y="488.2" fill="#9CCFD8">o<tspan x="285.2">f</tspan></text>
+  <text x="302.0" y="488.2" fill="#9CCFD8">E<tspan x="310.4">a</tspan><tspan x="318.8">r</tspan><tspan x="327.2">t</tspan><tspan x="335.6">h</tspan><tspan x="344.0">s</tspan><tspan x="352.4">e</tspan><tspan x="360.8">a</tspan><tspan x="369.2">&#34;</tspan></text>
   <path d="M 835.4000 478.4000 L 835.4000 498.0000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="498.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="498.0" width="8.4" height="19.6" fill="#191724"/>
@@ -3085,9 +3086,9 @@
   <path d="M 54.2000 507.8000 L 58.4000 507.8000 M 54.2000 498.0000 L 54.2000 507.8000 M 54.2000 507.8000 L 54.2000 517.6000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 58.4000 507.8000 L 66.8000 507.8000" fill="none" stroke="#383547" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="66.8" y="507.8" fill="#E0DEF4">▼</text>
-  <text x="83.6" y="507.8" fill="#C4A7E7">&#34;location&#34;:</text>
-  <text x="184.4" y="507.8" fill="#908CAA">{2</text>
-  <text x="209.6" y="507.8" fill="#908CAA">keys}</text>
+  <text x="83.6" y="507.8" fill="#C4A7E7">&#34;<tspan x="92.0">l</tspan><tspan x="100.4">o</tspan><tspan x="108.8">c</tspan><tspan x="117.2">a</tspan><tspan x="125.6">t</tspan><tspan x="134.0">i</tspan><tspan x="142.4">o</tspan><tspan x="150.8">n</tspan><tspan x="159.2">&#34;</tspan><tspan x="167.6">:</tspan></text>
+  <text x="184.4" y="507.8" fill="#908CAA">{<tspan x="192.8">2</tspan></text>
+  <text x="209.6" y="507.8" fill="#908CAA">k<tspan x="218.0">e</tspan><tspan x="226.4">y</tspan><tspan x="234.8">s</tspan><tspan x="243.2">}</tspan></text>
   <path d="M 835.4000 498.0000 L 835.4000 517.6000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="517.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="517.6" width="8.4" height="19.6" fill="#191724"/>
@@ -3387,15 +3388,15 @@
   <rect x="822.8" y="537.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="831.2" y="537.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="537.2" width="8.4" height="19.6" fill="#191724"/>
-  <text x="16.4" y="547.0" fill="#E0DEF4">Enter</text>
-  <text x="66.8" y="547.0" fill="#E0DEF4">or</text>
-  <text x="92.0" y="547.0" fill="#E0DEF4">double-click</text>
+  <text x="16.4" y="547.0" fill="#E0DEF4">E<tspan x="24.8">n</tspan><tspan x="33.2">t</tspan><tspan x="41.6">e</tspan><tspan x="50.0">r</tspan></text>
+  <text x="66.8" y="547.0" fill="#E0DEF4">o<tspan x="75.2">r</tspan></text>
+  <text x="92.0" y="547.0" fill="#E0DEF4">d<tspan x="100.4">o</tspan><tspan x="108.8">u</tspan><tspan x="117.2">b</tspan><tspan x="125.6">l</tspan><tspan x="134.0">e</tspan><tspan x="142.4">-</tspan><tspan x="150.8">c</tspan><tspan x="159.2">l</tspan><tspan x="167.6">i</tspan><tspan x="176.0">c</tspan><tspan x="184.4">k</tspan></text>
   <text x="201.2" y="547.0" fill="#E0DEF4">a</text>
-  <text x="218.0" y="547.0" fill="#E0DEF4">value</text>
-  <text x="268.4" y="547.0" fill="#E0DEF4">to</text>
-  <text x="293.6" y="547.0" fill="#E0DEF4">inspect</text>
-  <text x="360.8" y="547.0" fill="#E0DEF4">its</text>
-  <text x="394.4" y="547.0" fill="#E0DEF4">JSONPath</text>
+  <text x="218.0" y="547.0" fill="#E0DEF4">v<tspan x="226.4">a</tspan><tspan x="234.8">l</tspan><tspan x="243.2">u</tspan><tspan x="251.6">e</tspan></text>
+  <text x="268.4" y="547.0" fill="#E0DEF4">t<tspan x="276.8">o</tspan></text>
+  <text x="293.6" y="547.0" fill="#E0DEF4">i<tspan x="302.0">n</tspan><tspan x="310.4">s</tspan><tspan x="318.8">p</tspan><tspan x="327.2">e</tspan><tspan x="335.6">c</tspan><tspan x="344.0">t</tspan></text>
+  <text x="360.8" y="547.0" fill="#E0DEF4">i<tspan x="369.2">t</tspan><tspan x="377.6">s</tspan></text>
+  <text x="394.4" y="547.0" fill="#E0DEF4">J<tspan x="402.8">S</tspan><tspan x="411.2">O</tspan><tspan x="419.6">N</tspan><tspan x="428.0">P</tspan><tspan x="436.4">a</tspan><tspan x="444.8">t</tspan><tspan x="453.2">h</tspan></text>
   <rect x="8.0" y="556.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="556.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="24.8" y="556.8" width="8.4" height="19.6" fill="#191724"/>
@@ -3597,17 +3598,17 @@
   <rect x="831.2" y="576.4" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="839.6" y="576.4" width="8.4" height="19.6" fill="#1F1D2E"/>
   <text x="16.4" y="586.2" fill="#F6C177">/</text>
-  <text x="33.2" y="586.2" fill="#908CAA">JSONPath</text>
-  <text x="108.8" y="586.2" fill="#F6C177">escape</text>
-  <text x="167.6" y="586.2" fill="#908CAA">Clear</text>
+  <text x="33.2" y="586.2" fill="#908CAA">J<tspan x="41.6">S</tspan><tspan x="50.0">O</tspan><tspan x="58.4">N</tspan><tspan x="66.8">P</tspan><tspan x="75.2">a</tspan><tspan x="83.6">t</tspan><tspan x="92.0">h</tspan></text>
+  <text x="108.8" y="586.2" fill="#F6C177">e<tspan x="117.2">s</tspan><tspan x="125.6">c</tspan><tspan x="134.0">a</tspan><tspan x="142.4">p</tspan><tspan x="150.8">e</tspan></text>
+  <text x="167.6" y="586.2" fill="#908CAA">C<tspan x="176.0">l</tspan><tspan x="184.4">e</tspan><tspan x="192.8">a</tspan><tspan x="201.2">r</tspan></text>
   <text x="218.0" y="586.2" fill="#F6C177">e</text>
-  <text x="234.8" y="586.2" fill="#908CAA">Expand</text>
-  <text x="293.6" y="586.2" fill="#908CAA">all</text>
+  <text x="234.8" y="586.2" fill="#908CAA">E<tspan x="243.2">x</tspan><tspan x="251.6">p</tspan><tspan x="260.0">a</tspan><tspan x="268.4">n</tspan><tspan x="276.8">d</tspan></text>
+  <text x="293.6" y="586.2" fill="#908CAA">a<tspan x="302.0">l</tspan><tspan x="310.4">l</tspan></text>
   <text x="327.2" y="586.2" fill="#F6C177">c</text>
-  <text x="344.0" y="586.2" fill="#908CAA">Collapse</text>
-  <text x="419.6" y="586.2" fill="#908CAA">all</text>
+  <text x="344.0" y="586.2" fill="#908CAA">C<tspan x="352.4">o</tspan><tspan x="360.8">l</tspan><tspan x="369.2">l</tspan><tspan x="377.6">a</tspan><tspan x="386.0">p</tspan><tspan x="394.4">s</tspan><tspan x="402.8">e</tspan></text>
+  <text x="419.6" y="586.2" fill="#908CAA">a<tspan x="428.0">l</tspan><tspan x="436.4">l</tspan></text>
   <text x="453.2" y="586.2" fill="#F6C177">t</text>
-  <text x="470.0" y="586.2" fill="#908CAA">Theme</text>
-  <text x="520.4" y="586.2" fill="#F6C177">ctrl+g</text>
-  <text x="579.2" y="586.2" fill="#908CAA">Demos</text>
+  <text x="470.0" y="586.2" fill="#908CAA">T<tspan x="478.4">h</tspan><tspan x="486.8">e</tspan><tspan x="495.2">m</tspan><tspan x="503.6">e</tspan></text>
+  <text x="520.4" y="586.2" fill="#F6C177">c<tspan x="528.8">t</tspan><tspan x="537.2">r</tspan><tspan x="545.6">l</tspan><tspan x="554.0">+</tspan><tspan x="562.4">g</tspan></text>
+  <text x="579.2" y="586.2" fill="#908CAA">D<tspan x="587.6">e</tspan><tspan x="596.0">m</tspan><tspan x="604.4">o</tspan><tspan x="612.8">s</tspan></text>
 </svg>

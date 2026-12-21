@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -237,8 +238,8 @@
   <rect x="411.2" y="66.8" width="8.4" height="19.6" fill="#14121D"/>
   <rect x="419.6" y="66.8" width="8.4" height="19.6" fill="#14121D"/>
   <path d="M 113.0000 66.8000 L 113.0000 86.4000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="134.0" y="76.6" fill="#E0DEF4">Something</text>
-  <text x="218.0" y="76.6" fill="#E0DEF4">happened.</text>
+  <text x="134.0" y="76.6" fill="#E0DEF4">S<tspan x="142.4">o</tspan><tspan x="150.8">m</tspan><tspan x="159.2">e</tspan><tspan x="167.6">t</tspan><tspan x="176.0">h</tspan><tspan x="184.4">i</tspan><tspan x="192.8">n</tspan><tspan x="201.2">g</tspan></text>
+  <text x="218.0" y="76.6" fill="#E0DEF4">h<tspan x="226.4">a</tspan><tspan x="234.8">p</tspan><tspan x="243.2">p</tspan><tspan x="251.6">e</tspan><tspan x="260.0">n</tspan><tspan x="268.4">e</tspan><tspan x="276.8">d</tspan><tspan x="285.2">.</tspan></text>
   <path d="M 314.6000 66.8000 L 314.6000 86.4000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="86.4" width="8.4" height="19.6" fill="#14121D"/>
   <rect x="16.4" y="86.4" width="8.4" height="19.6" fill="#14121D"/>
@@ -344,7 +345,7 @@
   <rect x="419.6" y="106.0" width="8.4" height="19.6" fill="#14121D"/>
   <path d="M 113.0000 106.0000 L 113.0000 125.6000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="134.0" y="115.8" fill="#767487">[</text>
-  <text x="142.4" y="115.8" fill="#E0DEF4">OK</text>
+  <text x="142.4" y="115.8" fill="#E0DEF4">O<tspan x="150.8">K</tspan></text>
   <text x="159.2" y="115.8" fill="#767487">]</text>
   <path d="M 314.6000 106.0000 L 314.6000 125.6000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="125.6" width="8.4" height="19.6" fill="#14121D"/>

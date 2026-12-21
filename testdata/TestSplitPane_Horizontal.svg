@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -9,11 +10,11 @@
     .strikethrough { text-decoration: line-through; }
   </style>
   <rect width="100%" height="100%" fill="#000000"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">Left</text>
-  <text x="50.0" y="17.8" fill="#E0DEF4">pane</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">L<tspan x="16.4">e</tspan><tspan x="24.8">f</tspan><tspan x="33.2">t</tspan></text>
+  <text x="50.0" y="17.8" fill="#E0DEF4">p<tspan x="58.4">a</tspan><tspan x="66.8">n</tspan><tspan x="75.2">e</tspan></text>
   <path d="M 171.8000 8.0000 L 171.8000 27.6000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="176.0" y="17.8" fill="#E0DEF4">Right</text>
-  <text x="226.4" y="17.8" fill="#E0DEF4">pane</text>
+  <text x="176.0" y="17.8" fill="#E0DEF4">R<tspan x="184.4">i</tspan><tspan x="192.8">g</tspan><tspan x="201.2">h</tspan><tspan x="209.6">t</tspan></text>
+  <text x="226.4" y="17.8" fill="#E0DEF4">p<tspan x="234.8">a</tspan><tspan x="243.2">n</tspan><tspan x="251.6">e</tspan></text>
   <path d="M 171.8000 27.6000 L 171.8000 47.2000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 171.8000 47.2000 L 171.8000 66.8000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 171.8000 66.8000 L 171.8000 86.4000" fill="none" stroke="#C4A7E7" stroke-width="1.0500" shape-rendering="crispEdges"/>

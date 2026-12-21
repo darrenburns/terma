@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -110,22 +111,22 @@
   <rect x="831.2" y="8.0" width="8.4" height="19.6" fill="#1A1826"/>
   <rect x="839.6" y="8.0" width="8.4" height="19.6" fill="#1A1826"/>
   <text x="16.4" y="17.8" fill="#4D4360">≡</text>
-  <text x="33.2" y="17.8" fill="#4D4360">Pilot</text>
-  <text x="92.0" y="17.8" fill="#3D3B4E">The</text>
-  <text x="125.6" y="17.8" fill="#3D3B4E">app</text>
-  <text x="159.2" y="17.8" fill="#3D3B4E">on</text>
-  <text x="184.4" y="17.8" fill="#3D3B4E">the</text>
-  <text x="218.0" y="17.8" fill="#3D3B4E">left</text>
-  <text x="260.0" y="17.8" fill="#3D3B4E">is</text>
-  <text x="285.2" y="17.8" fill="#3D3B4E">tested</text>
-  <text x="344.0" y="17.8" fill="#3D3B4E">by</text>
-  <text x="369.2" y="17.8" fill="#3D3B4E">the</text>
-  <text x="402.8" y="17.8" fill="#3D3B4E">code</text>
-  <text x="444.8" y="17.8" fill="#3D3B4E">on</text>
-  <text x="470.0" y="17.8" fill="#3D3B4E">the</text>
-  <text x="503.6" y="17.8" fill="#3D3B4E">right</text>
-  <text x="713.6" y="17.8" fill="#3D3B4E">theme</text>
-  <text x="764.0" y="17.8" fill="#5C4B3E">rose-pine</text>
+  <text x="33.2" y="17.8" fill="#4D4360">P<tspan x="41.6">i</tspan><tspan x="50.0">l</tspan><tspan x="58.4">o</tspan><tspan x="66.8">t</tspan></text>
+  <text x="92.0" y="17.8" fill="#3D3B4E">T<tspan x="100.4">h</tspan><tspan x="108.8">e</tspan></text>
+  <text x="125.6" y="17.8" fill="#3D3B4E">a<tspan x="134.0">p</tspan><tspan x="142.4">p</tspan></text>
+  <text x="159.2" y="17.8" fill="#3D3B4E">o<tspan x="167.6">n</tspan></text>
+  <text x="184.4" y="17.8" fill="#3D3B4E">t<tspan x="192.8">h</tspan><tspan x="201.2">e</tspan></text>
+  <text x="218.0" y="17.8" fill="#3D3B4E">l<tspan x="226.4">e</tspan><tspan x="234.8">f</tspan><tspan x="243.2">t</tspan></text>
+  <text x="260.0" y="17.8" fill="#3D3B4E">i<tspan x="268.4">s</tspan></text>
+  <text x="285.2" y="17.8" fill="#3D3B4E">t<tspan x="293.6">e</tspan><tspan x="302.0">s</tspan><tspan x="310.4">t</tspan><tspan x="318.8">e</tspan><tspan x="327.2">d</tspan></text>
+  <text x="344.0" y="17.8" fill="#3D3B4E">b<tspan x="352.4">y</tspan></text>
+  <text x="369.2" y="17.8" fill="#3D3B4E">t<tspan x="377.6">h</tspan><tspan x="386.0">e</tspan></text>
+  <text x="402.8" y="17.8" fill="#3D3B4E">c<tspan x="411.2">o</tspan><tspan x="419.6">d</tspan><tspan x="428.0">e</tspan></text>
+  <text x="444.8" y="17.8" fill="#3D3B4E">o<tspan x="453.2">n</tspan></text>
+  <text x="470.0" y="17.8" fill="#3D3B4E">t<tspan x="478.4">h</tspan><tspan x="486.8">e</tspan></text>
+  <text x="503.6" y="17.8" fill="#3D3B4E">r<tspan x="512.0">i</tspan><tspan x="520.4">g</tspan><tspan x="528.8">h</tspan><tspan x="537.2">t</tspan></text>
+  <text x="713.6" y="17.8" fill="#3D3B4E">t<tspan x="722.0">h</tspan><tspan x="730.4">e</tspan><tspan x="738.8">m</tspan><tspan x="747.2">e</tspan></text>
+  <text x="764.0" y="17.8" fill="#5C4B3E">r<tspan x="772.4">o</tspan><tspan x="780.8">s</tspan><tspan x="789.2">e</tspan><tspan x="797.6">-</tspan><tspan x="806.0">p</tspan><tspan x="814.4">i</tspan><tspan x="822.8">n</tspan><tspan x="831.2">e</tspan></text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="27.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="24.8" y="27.6" width="8.4" height="19.6" fill="#191724"/>
@@ -327,8 +328,8 @@
   <rect x="831.2" y="47.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="47.2" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 33.2000 57.0000 L 33.2000 57.0000 Q 29.0000 57.0000 29.0000 61.2000 L 29.0000 66.8000" fill="none" stroke="#252232" stroke-width="1.0500"/>
-  <text x="50.0" y="57.0" fill="#3D3A4C">Sign</text>
-  <text x="92.0" y="57.0" fill="#3D3A4C">up</text>
+  <text x="50.0" y="57.0" fill="#3D3A4C">S<tspan x="58.4">i</tspan><tspan x="66.8">g</tspan><tspan x="75.2">n</tspan></text>
+  <text x="92.0" y="57.0" fill="#3D3A4C">u<tspan x="100.4">p</tspan></text>
   <path d="M 125.6000 57.0000 L 134.0000 57.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 134.0000 57.0000 L 142.4000 57.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 142.4000 57.0000 L 150.8000 57.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -355,7 +356,7 @@
   <path d="M 318.8000 57.0000 L 327.2000 57.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 327.2000 57.0000 L 327.2000 57.0000 Q 331.4000 57.0000 331.4000 61.2000 L 331.4000 66.8000" fill="none" stroke="#252232" stroke-width="1.0500"/>
   <path d="M 360.8000 57.0000 L 360.8000 57.0000 Q 356.6000 57.0000 356.6000 61.2000 L 356.6000 66.8000" fill="none" stroke="#252232" stroke-width="1.0500"/>
-  <text x="377.6" y="57.0" fill="#3D3A4C">pilotdemo_test.go</text>
+  <text x="377.6" y="57.0" fill="#3D3A4C">p<tspan x="386.0">i</tspan><tspan x="394.4">l</tspan><tspan x="402.8">o</tspan><tspan x="411.2">t</tspan><tspan x="419.6">d</tspan><tspan x="428.0">e</tspan><tspan x="436.4">m</tspan><tspan x="444.8">o</tspan><tspan x="453.2">_</tspan><tspan x="461.6">t</tspan><tspan x="470.0">e</tspan><tspan x="478.4">s</tspan><tspan x="486.8">t</tspan><tspan x="495.2">.</tspan><tspan x="503.6">g</tspan><tspan x="512.0">o</tspan></text>
   <path d="M 537.2000 57.0000 L 545.6000 57.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 545.6000 57.0000 L 554.0000 57.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 554.0000 57.0000 L 562.4000 57.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -492,12 +493,12 @@
   <rect x="831.2" y="66.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="66.8" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 29.0000 66.8000 L 29.0000 86.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="41.6" y="76.6" fill="#3D3A4C">Name</text>
+  <text x="41.6" y="76.6" fill="#3D3A4C">N<tspan x="50.0">a</tspan><tspan x="58.4">m</tspan><tspan x="66.8">e</tspan></text>
   <path d="M 331.4000 66.8000 L 331.4000 86.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 356.6000 66.8000 L 356.6000 86.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="369.2" y="76.6" fill="#3D3A4C">func</text>
-  <text x="411.2" y="76.6" fill="#3D3A4C">TestSignupFlow(test</text>
-  <text x="579.2" y="76.6" fill="#3D3A4C">*testing.T)</text>
+  <text x="369.2" y="76.6" fill="#3D3A4C">f<tspan x="377.6">u</tspan><tspan x="386.0">n</tspan><tspan x="394.4">c</tspan></text>
+  <text x="411.2" y="76.6" fill="#3D3A4C">T<tspan x="419.6">e</tspan><tspan x="428.0">s</tspan><tspan x="436.4">t</tspan><tspan x="444.8">S</tspan><tspan x="453.2">i</tspan><tspan x="461.6">g</tspan><tspan x="470.0">n</tspan><tspan x="478.4">u</tspan><tspan x="486.8">p</tspan><tspan x="495.2">F</tspan><tspan x="503.6">l</tspan><tspan x="512.0">o</tspan><tspan x="520.4">w</tspan><tspan x="528.8">(</tspan><tspan x="537.2">t</tspan><tspan x="545.6">e</tspan><tspan x="554.0">s</tspan><tspan x="562.4">t</tspan></text>
+  <text x="579.2" y="76.6" fill="#3D3A4C">*<tspan x="587.6">t</tspan><tspan x="596.0">e</tspan><tspan x="604.4">s</tspan><tspan x="612.8">t</tspan><tspan x="621.2">i</tspan><tspan x="629.6">n</tspan><tspan x="638.0">g</tspan><tspan x="646.4">.</tspan><tspan x="654.8">T</tspan><tspan x="663.2">)</tspan></text>
   <text x="680.0" y="76.6" fill="#3D3A4C">{</text>
   <path d="M 827.0000 66.8000 L 827.0000 86.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="86.4" width="8.4" height="19.6" fill="#191724"/>
@@ -603,9 +604,9 @@
   <path d="M 29.0000 86.4000 L 29.0000 106.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 331.4000 86.4000 L 331.4000 106.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 356.6000 86.4000 L 356.6000 106.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="402.8" y="96.2" fill="#3D3A4C">previous</text>
-  <text x="478.4" y="96.2" fill="#3D3A4C">:=</text>
-  <text x="503.6" y="96.2" fill="#3D3A4C">t.CurrentThemeName()</text>
+  <text x="402.8" y="96.2" fill="#3D3A4C">p<tspan x="411.2">r</tspan><tspan x="419.6">e</tspan><tspan x="428.0">v</tspan><tspan x="436.4">i</tspan><tspan x="444.8">o</tspan><tspan x="453.2">u</tspan><tspan x="461.6">s</tspan></text>
+  <text x="478.4" y="96.2" fill="#3D3A4C">:<tspan x="486.8">=</tspan></text>
+  <text x="503.6" y="96.2" fill="#3D3A4C">t<tspan x="512.0">.</tspan><tspan x="520.4">C</tspan><tspan x="528.8">u</tspan><tspan x="537.2">r</tspan><tspan x="545.6">r</tspan><tspan x="554.0">e</tspan><tspan x="562.4">n</tspan><tspan x="570.8">t</tspan><tspan x="579.2">T</tspan><tspan x="587.6">h</tspan><tspan x="596.0">e</tspan><tspan x="604.4">m</tspan><tspan x="612.8">e</tspan><tspan x="621.2">N</tspan><tspan x="629.6">a</tspan><tspan x="638.0">m</tspan><tspan x="646.4">e</tspan><tspan x="654.8">(</tspan><tspan x="663.2">)</tspan></text>
   <path d="M 827.0000 86.4000 L 827.0000 106.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="106.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="106.0" width="8.4" height="19.6" fill="#191724"/>
@@ -708,10 +709,10 @@
   <rect x="831.2" y="106.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="106.0" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 29.0000 106.0000 L 29.0000 125.6000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="41.6" y="115.8" fill="#555364">Ada</text>
+  <text x="41.6" y="115.8" fill="#555364">A<tspan x="50.0">d</tspan><tspan x="58.4">a</tspan></text>
   <path d="M 331.4000 106.0000 L 331.4000 125.6000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 356.6000 106.0000 L 356.6000 125.6000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="402.8" y="115.8" fill="#3D3A4C">t.SetTheme(t.ThemeNameRosePine)</text>
+  <text x="402.8" y="115.8" fill="#3D3A4C">t<tspan x="411.2">.</tspan><tspan x="419.6">S</tspan><tspan x="428.0">e</tspan><tspan x="436.4">t</tspan><tspan x="444.8">T</tspan><tspan x="453.2">h</tspan><tspan x="461.6">e</tspan><tspan x="470.0">m</tspan><tspan x="478.4">e</tspan><tspan x="486.8">(</tspan><tspan x="495.2">t</tspan><tspan x="503.6">.</tspan><tspan x="512.0">T</tspan><tspan x="520.4">h</tspan><tspan x="528.8">e</tspan><tspan x="537.2">m</tspan><tspan x="545.6">e</tspan><tspan x="554.0">N</tspan><tspan x="562.4">a</tspan><tspan x="570.8">m</tspan><tspan x="579.2">e</tspan><tspan x="587.6">R</tspan><tspan x="596.0">o</tspan><tspan x="604.4">s</tspan><tspan x="612.8">e</tspan><tspan x="621.2">P</tspan><tspan x="629.6">i</tspan><tspan x="638.0">n</tspan><tspan x="646.4">e</tspan><tspan x="654.8">)</tspan></text>
   <path d="M 827.0000 106.0000 L 827.0000 125.6000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="125.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="125.6" width="8.4" height="19.6" fill="#191724"/>
@@ -816,10 +817,10 @@
   <path d="M 29.0000 125.6000 L 29.0000 145.2000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 331.4000 125.6000 L 331.4000 145.2000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 356.6000 125.6000 L 356.6000 145.2000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="402.8" y="135.4" fill="#3D3A4C">test.Cleanup(func()</text>
+  <text x="402.8" y="135.4" fill="#3D3A4C">t<tspan x="411.2">e</tspan><tspan x="419.6">s</tspan><tspan x="428.0">t</tspan><tspan x="436.4">.</tspan><tspan x="444.8">C</tspan><tspan x="453.2">l</tspan><tspan x="461.6">e</tspan><tspan x="470.0">a</tspan><tspan x="478.4">n</tspan><tspan x="486.8">u</tspan><tspan x="495.2">p</tspan><tspan x="503.6">(</tspan><tspan x="512.0">f</tspan><tspan x="520.4">u</tspan><tspan x="528.8">n</tspan><tspan x="537.2">c</tspan><tspan x="545.6">(</tspan><tspan x="554.0">)</tspan></text>
   <text x="570.8" y="135.4" fill="#3D3A4C">{</text>
-  <text x="587.6" y="135.4" fill="#3D3A4C">t.SetTheme(previous)</text>
-  <text x="764.0" y="135.4" fill="#3D3A4C">})</text>
+  <text x="587.6" y="135.4" fill="#3D3A4C">t<tspan x="596.0">.</tspan><tspan x="604.4">S</tspan><tspan x="612.8">e</tspan><tspan x="621.2">t</tspan><tspan x="629.6">T</tspan><tspan x="638.0">h</tspan><tspan x="646.4">e</tspan><tspan x="654.8">m</tspan><tspan x="663.2">e</tspan><tspan x="671.6">(</tspan><tspan x="680.0">p</tspan><tspan x="688.4">r</tspan><tspan x="696.8">e</tspan><tspan x="705.2">v</tspan><tspan x="713.6">i</tspan><tspan x="722.0">o</tspan><tspan x="730.4">u</tspan><tspan x="738.8">s</tspan><tspan x="747.2">)</tspan></text>
+  <text x="764.0" y="135.4" fill="#3D3A4C">}<tspan x="772.4">)</tspan></text>
   <path d="M 827.0000 125.6000 L 827.0000 145.2000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="145.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="145.2" width="8.4" height="19.6" fill="#191724"/>
@@ -923,8 +924,8 @@
   <rect x="839.6" y="145.2" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 29.0000 145.2000 L 29.0000 164.8000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="41.6" y="155.0" fill="#242231">[</text>
-  <text x="50.0" y="155.0" fill="#555364">Sign</text>
-  <text x="92.0" y="155.0" fill="#555364">up</text>
+  <text x="50.0" y="155.0" fill="#555364">S<tspan x="58.4">i</tspan><tspan x="66.8">g</tspan><tspan x="75.2">n</tspan></text>
+  <text x="92.0" y="155.0" fill="#555364">u<tspan x="100.4">p</tspan></text>
   <text x="108.8" y="155.0" fill="#242231">]</text>
   <path d="M 285.2000 155.0000 L 285.2000 155.0000 Q 281.0000 155.0000 281.0000 159.2000 L 281.0000 164.8000" fill="none" stroke="#403D52" stroke-width="1.0500"/>
   <path d="M 285.2000 155.0000 L 293.6000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -938,7 +939,7 @@
   <path d="M 352.4000 155.0000 L 360.8000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 360.8000 155.0000 L 369.2000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 369.2000 155.0000 L 377.6000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="394.4" y="155.0" fill="#403D52">Welcome</text>
+  <text x="394.4" y="155.0" fill="#403D52">W<tspan x="402.8">e</tspan><tspan x="411.2">l</tspan><tspan x="419.6">c</tspan><tspan x="428.0">o</tspan><tspan x="436.4">m</tspan><tspan x="444.8">e</tspan></text>
   <path d="M 470.0000 155.0000 L 478.4000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 478.4000 155.0000 L 486.8000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 486.8000 155.0000 L 495.2000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -952,7 +953,7 @@
   <path d="M 554.0000 155.0000 L 562.4000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 562.4000 155.0000 L 570.8000 155.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 570.8000 155.0000 L 570.8000 155.0000 Q 575.0000 155.0000 575.0000 159.2000 L 575.0000 164.8000" fill="none" stroke="#403D52" stroke-width="1.0500"/>
-  <text x="587.6" y="155.0" fill="#3D3A4C">struct{})</text>
+  <text x="587.6" y="155.0" fill="#3D3A4C">s<tspan x="596.0">t</tspan><tspan x="604.4">r</tspan><tspan x="612.8">u</tspan><tspan x="621.2">c</tspan><tspan x="629.6">t</tspan><tspan x="638.0">{</tspan><tspan x="646.4">}</tspan><tspan x="654.8">)</tspan></text>
   <path d="M 827.0000 145.2000 L 827.0000 164.8000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="164.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="164.8" width="8.4" height="19.6" fill="#191724"/>
@@ -1057,8 +1058,8 @@
   <path d="M 29.0000 164.8000 L 29.0000 184.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 281.0000 164.8000 L 281.0000 184.4000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 575.0000 164.8000 L 575.0000 184.4000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="579.2" y="174.6" fill="#3D3A4C">(context.Context)</text>
-  <text x="730.4" y="174.6" fill="#3D3A4C">error</text>
+  <text x="579.2" y="174.6" fill="#3D3A4C">(<tspan x="587.6">c</tspan><tspan x="596.0">o</tspan><tspan x="604.4">n</tspan><tspan x="612.8">t</tspan><tspan x="621.2">e</tspan><tspan x="629.6">x</tspan><tspan x="638.0">t</tspan><tspan x="646.4">.</tspan><tspan x="654.8">C</tspan><tspan x="663.2">o</tspan><tspan x="671.6">n</tspan><tspan x="680.0">t</tspan><tspan x="688.4">e</tspan><tspan x="696.8">x</tspan><tspan x="705.2">t</tspan><tspan x="713.6">)</tspan></text>
+  <text x="730.4" y="174.6" fill="#3D3A4C">e<tspan x="738.8">r</tspan><tspan x="747.2">r</tspan><tspan x="755.6">o</tspan><tspan x="764.0">r</tspan></text>
   <text x="780.8" y="174.6" fill="#3D3A4C">{</text>
   <text x="797.6" y="174.6" fill="#3D3A4C">&lt;</text>
   <path d="M 827.0000 164.8000 L 827.0000 184.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -1164,15 +1165,15 @@
   <rect x="839.6" y="184.4" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 29.0000 184.4000 L 29.0000 204.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 281.0000 184.4000 L 281.0000 204.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="302.0" y="194.2" fill="#E0DEF4">Your</text>
-  <text x="344.0" y="194.2" fill="#E0DEF4">invite</text>
-  <text x="402.8" y="194.2" fill="#E0DEF4">code</text>
-  <text x="444.8" y="194.2" fill="#E0DEF4">is</text>
-  <text x="470.0" y="194.2" fill="#E0DEF4">INVITE-ADA</text>
+  <text x="302.0" y="194.2" fill="#E0DEF4">Y<tspan x="310.4">o</tspan><tspan x="318.8">u</tspan><tspan x="327.2">r</tspan></text>
+  <text x="344.0" y="194.2" fill="#E0DEF4">i<tspan x="352.4">n</tspan><tspan x="360.8">v</tspan><tspan x="369.2">i</tspan><tspan x="377.6">t</tspan><tspan x="386.0">e</tspan></text>
+  <text x="402.8" y="194.2" fill="#E0DEF4">c<tspan x="411.2">o</tspan><tspan x="419.6">d</tspan><tspan x="428.0">e</tspan></text>
+  <text x="444.8" y="194.2" fill="#E0DEF4">i<tspan x="453.2">s</tspan></text>
+  <text x="470.0" y="194.2" fill="#E0DEF4">I<tspan x="478.4">N</tspan><tspan x="486.8">V</tspan><tspan x="495.2">I</tspan><tspan x="503.6">T</tspan><tspan x="512.0">E</tspan><tspan x="520.4">-</tspan><tspan x="528.8">A</tspan><tspan x="537.2">D</tspan><tspan x="545.6">A</tspan></text>
   <path d="M 575.0000 184.4000 L 575.0000 204.0000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="587.6" y="194.2" fill="#3D3A4C">app,</text>
-  <text x="629.6" y="194.2" fill="#3D3A4C">100,</text>
-  <text x="671.6" y="194.2" fill="#3D3A4C">22)</text>
+  <text x="587.6" y="194.2" fill="#3D3A4C">a<tspan x="596.0">p</tspan><tspan x="604.4">p</tspan><tspan x="612.8">,</tspan></text>
+  <text x="629.6" y="194.2" fill="#3D3A4C">1<tspan x="638.0">0</tspan><tspan x="646.4">0</tspan><tspan x="654.8">,</tspan></text>
+  <text x="671.6" y="194.2" fill="#3D3A4C">2<tspan x="680.0">2</tspan><tspan x="688.4">)</tspan></text>
   <path d="M 827.0000 184.4000 L 827.0000 204.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="204.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="204.0" width="8.4" height="19.6" fill="#191724"/>
@@ -1410,11 +1411,11 @@
   <rect x="839.6" y="223.6" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 281.0000 223.6000 L 281.0000 243.2000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <text x="302.0" y="233.4" fill="#767487">[</text>
-  <text x="310.4" y="233.4" fill="#E0DEF4">Copy</text>
-  <text x="352.4" y="233.4" fill="#E0DEF4">code</text>
+  <text x="310.4" y="233.4" fill="#E0DEF4">C<tspan x="318.8">o</tspan><tspan x="327.2">p</tspan><tspan x="335.6">y</tspan></text>
+  <text x="352.4" y="233.4" fill="#E0DEF4">c<tspan x="360.8">o</tspan><tspan x="369.2">d</tspan><tspan x="377.6">e</tspan></text>
   <text x="386.0" y="233.4" fill="#767487">]</text>
   <text x="411.2" y="233.4" fill="#3C3A4C">[</text>
-  <text x="419.6" y="233.4" fill="#E0DEF4">Close</text>
+  <text x="419.6" y="233.4" fill="#E0DEF4">C<tspan x="428.0">l</tspan><tspan x="436.4">o</tspan><tspan x="444.8">s</tspan><tspan x="453.2">e</tspan></text>
   <text x="461.6" y="233.4" fill="#3C3A4C">]</text>
   <path d="M 575.0000 223.6000 L 575.0000 243.2000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 827.0000 223.6000 L 827.0000 243.2000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
@@ -1520,11 +1521,11 @@
   <rect x="839.6" y="243.2" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 281.0000 243.2000 L 281.0000 262.8000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 575.0000 243.2000 L 575.0000 262.8000" fill="none" stroke="#403D52" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="587.6" y="253.0" fill="#3D3A4C">name</text>
-  <text x="629.6" y="253.0" fill="#3D3A4C">explains</text>
-  <text x="705.2" y="253.0" fill="#3D3A4C">why</text>
-  <text x="738.8" y="253.0" fill="#3D3A4C">and</text>
-  <text x="772.4" y="253.0" fill="#3D3A4C">retu</text>
+  <text x="587.6" y="253.0" fill="#3D3A4C">n<tspan x="596.0">a</tspan><tspan x="604.4">m</tspan><tspan x="612.8">e</tspan></text>
+  <text x="629.6" y="253.0" fill="#3D3A4C">e<tspan x="638.0">x</tspan><tspan x="646.4">p</tspan><tspan x="654.8">l</tspan><tspan x="663.2">a</tspan><tspan x="671.6">i</tspan><tspan x="680.0">n</tspan><tspan x="688.4">s</tspan></text>
+  <text x="705.2" y="253.0" fill="#3D3A4C">w<tspan x="713.6">h</tspan><tspan x="722.0">y</tspan></text>
+  <text x="738.8" y="253.0" fill="#3D3A4C">a<tspan x="747.2">n</tspan><tspan x="755.6">d</tspan></text>
+  <text x="772.4" y="253.0" fill="#3D3A4C">r<tspan x="780.8">e</tspan><tspan x="789.2">t</tspan><tspan x="797.6">u</tspan></text>
   <path d="M 827.0000 243.2000 L 827.0000 262.8000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="262.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="262.8" width="8.4" height="19.6" fill="#191724"/>
@@ -1764,12 +1765,12 @@
   <rect x="831.2" y="282.4" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="282.4" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 356.6000 282.4000 L 356.6000 302.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="402.8" y="292.2" fill="#3D3A4C">assert.Equal(test,</text>
-  <text x="562.4" y="292.2" fill="#3D3A4C">&#34;Enter</text>
+  <text x="402.8" y="292.2" fill="#3D3A4C">a<tspan x="411.2">s</tspan><tspan x="419.6">s</tspan><tspan x="428.0">e</tspan><tspan x="436.4">r</tspan><tspan x="444.8">t</tspan><tspan x="453.2">.</tspan><tspan x="461.6">E</tspan><tspan x="470.0">q</tspan><tspan x="478.4">u</tspan><tspan x="486.8">a</tspan><tspan x="495.2">l</tspan><tspan x="503.6">(</tspan><tspan x="512.0">t</tspan><tspan x="520.4">e</tspan><tspan x="528.8">s</tspan><tspan x="537.2">t</tspan><tspan x="545.6">,</tspan></text>
+  <text x="562.4" y="292.2" fill="#3D3A4C">&#34;<tspan x="570.8">E</tspan><tspan x="579.2">n</tspan><tspan x="587.6">t</tspan><tspan x="596.0">e</tspan><tspan x="604.4">r</tspan></text>
   <text x="621.2" y="292.2" fill="#3D3A4C">a</text>
-  <text x="638.0" y="292.2" fill="#3D3A4C">name</text>
-  <text x="680.0" y="292.2" fill="#3D3A4C">first&#34;,</text>
-  <text x="747.2" y="292.2" fill="#3D3A4C">p.TextO</text>
+  <text x="638.0" y="292.2" fill="#3D3A4C">n<tspan x="646.4">a</tspan><tspan x="654.8">m</tspan><tspan x="663.2">e</tspan></text>
+  <text x="680.0" y="292.2" fill="#3D3A4C">f<tspan x="688.4">i</tspan><tspan x="696.8">r</tspan><tspan x="705.2">s</tspan><tspan x="713.6">t</tspan><tspan x="722.0">&#34;</tspan><tspan x="730.4">,</tspan></text>
+  <text x="747.2" y="292.2" fill="#3D3A4C">p<tspan x="755.6">.</tspan><tspan x="764.0">T</tspan><tspan x="772.4">e</tspan><tspan x="780.8">x</tspan><tspan x="789.2">t</tspan><tspan x="797.6">O</tspan></text>
   <path d="M 827.0000 282.4000 L 827.0000 302.0000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="302.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="302.0" width="8.4" height="19.6" fill="#191724"/>
@@ -1872,9 +1873,9 @@
   <rect x="831.2" y="302.0" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="302.0" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 356.6000 302.0000 L 356.6000 321.6000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="402.8" y="311.8" fill="#3D3A4C">assert.Equal(test,</text>
-  <text x="562.4" y="311.8" fill="#3D3A4C">&#34;name&#34;,</text>
-  <text x="629.6" y="311.8" fill="#3D3A4C">p.FocusedID())</text>
+  <text x="402.8" y="311.8" fill="#3D3A4C">a<tspan x="411.2">s</tspan><tspan x="419.6">s</tspan><tspan x="428.0">e</tspan><tspan x="436.4">r</tspan><tspan x="444.8">t</tspan><tspan x="453.2">.</tspan><tspan x="461.6">E</tspan><tspan x="470.0">q</tspan><tspan x="478.4">u</tspan><tspan x="486.8">a</tspan><tspan x="495.2">l</tspan><tspan x="503.6">(</tspan><tspan x="512.0">t</tspan><tspan x="520.4">e</tspan><tspan x="528.8">s</tspan><tspan x="537.2">t</tspan><tspan x="545.6">,</tspan></text>
+  <text x="562.4" y="311.8" fill="#3D3A4C">&#34;<tspan x="570.8">n</tspan><tspan x="579.2">a</tspan><tspan x="587.6">m</tspan><tspan x="596.0">e</tspan><tspan x="604.4">&#34;</tspan><tspan x="612.8">,</tspan></text>
+  <text x="629.6" y="311.8" fill="#3D3A4C">p<tspan x="638.0">.</tspan><tspan x="646.4">F</tspan><tspan x="654.8">o</tspan><tspan x="663.2">c</tspan><tspan x="671.6">u</tspan><tspan x="680.0">s</tspan><tspan x="688.4">e</tspan><tspan x="696.8">d</tspan><tspan x="705.2">I</tspan><tspan x="713.6">D</tspan><tspan x="722.0">(</tspan><tspan x="730.4">)</tspan><tspan x="738.8">)</tspan></text>
   <path d="M 827.0000 302.0000 L 827.0000 321.6000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="321.6" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="321.6" width="8.4" height="19.6" fill="#191724"/>
@@ -2079,16 +2080,16 @@
   <rect x="831.2" y="341.2" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="341.2" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 356.6000 341.2000 L 356.6000 360.8000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="402.8" y="351.0" fill="#3D3A4C">//</text>
-  <text x="428.0" y="351.0" fill="#3D3A4C">Type</text>
+  <text x="402.8" y="351.0" fill="#3D3A4C">/<tspan x="411.2">/</tspan></text>
+  <text x="428.0" y="351.0" fill="#3D3A4C">T<tspan x="436.4">y</tspan><tspan x="444.8">p</tspan><tspan x="453.2">e</tspan></text>
   <text x="470.0" y="351.0" fill="#3D3A4C">a</text>
-  <text x="486.8" y="351.0" fill="#3D3A4C">name</text>
-  <text x="528.8" y="351.0" fill="#3D3A4C">and</text>
-  <text x="562.4" y="351.0" fill="#3D3A4C">press</text>
-  <text x="612.8" y="351.0" fill="#3D3A4C">enter:</text>
+  <text x="486.8" y="351.0" fill="#3D3A4C">n<tspan x="495.2">a</tspan><tspan x="503.6">m</tspan><tspan x="512.0">e</tspan></text>
+  <text x="528.8" y="351.0" fill="#3D3A4C">a<tspan x="537.2">n</tspan><tspan x="545.6">d</tspan></text>
+  <text x="562.4" y="351.0" fill="#3D3A4C">p<tspan x="570.8">r</tspan><tspan x="579.2">e</tspan><tspan x="587.6">s</tspan><tspan x="596.0">s</tspan></text>
+  <text x="612.8" y="351.0" fill="#3D3A4C">e<tspan x="621.2">n</tspan><tspan x="629.6">t</tspan><tspan x="638.0">e</tspan><tspan x="646.4">r</tspan><tspan x="654.8">:</tspan></text>
   <text x="671.6" y="351.0" fill="#3D3A4C">a</text>
-  <text x="688.4" y="351.0" fill="#3D3A4C">spinner</text>
-  <text x="755.6" y="351.0" fill="#3D3A4C">runs</text>
+  <text x="688.4" y="351.0" fill="#3D3A4C">s<tspan x="696.8">p</tspan><tspan x="705.2">i</tspan><tspan x="713.6">n</tspan><tspan x="722.0">n</tspan><tspan x="730.4">e</tspan><tspan x="738.8">r</tspan></text>
+  <text x="755.6" y="351.0" fill="#3D3A4C">r<tspan x="764.0">u</tspan><tspan x="772.4">n</tspan><tspan x="780.8">s</tspan></text>
   <text x="797.6" y="351.0" fill="#3D3A4C">w</text>
   <path d="M 827.0000 341.2000 L 827.0000 360.8000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="360.8" width="8.4" height="19.6" fill="#191724"/>
@@ -2192,7 +2193,7 @@
   <rect x="831.2" y="360.8" width="8.4" height="19.6" fill="#191724"/>
   <rect x="839.6" y="360.8" width="8.4" height="19.6" fill="#191724"/>
   <path d="M 356.6000 360.8000 L 356.6000 380.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="402.8" y="370.6" fill="#3D3A4C">p.Type(&#34;Ada&#34;)</text>
+  <text x="402.8" y="370.6" fill="#3D3A4C">p<tspan x="411.2">.</tspan><tspan x="419.6">T</tspan><tspan x="428.0">y</tspan><tspan x="436.4">p</tspan><tspan x="444.8">e</tspan><tspan x="453.2">(</tspan><tspan x="461.6">&#34;</tspan><tspan x="470.0">A</tspan><tspan x="478.4">d</tspan><tspan x="486.8">a</tspan><tspan x="495.2">&#34;</tspan><tspan x="503.6">)</tspan></text>
   <path d="M 827.0000 360.8000 L 827.0000 380.4000" fill="none" stroke="#252232" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="380.4" width="8.4" height="19.6" fill="#191724"/>
   <rect x="16.4" y="380.4" width="8.4" height="19.6" fill="#191724"/>
@@ -2551,6 +2552,6 @@
   <rect x="822.8" y="419.6" width="8.4" height="19.6" fill="#1A1826"/>
   <rect x="831.2" y="419.6" width="8.4" height="19.6" fill="#1A1826"/>
   <rect x="839.6" y="419.6" width="8.4" height="19.6" fill="#1A1826"/>
-  <text x="16.4" y="429.4" fill="#5C4B3E">enter/space</text>
-  <text x="117.2" y="429.4" fill="#3D3B4E">Press</text>
+  <text x="16.4" y="429.4" fill="#5C4B3E">e<tspan x="24.8">n</tspan><tspan x="33.2">t</tspan><tspan x="41.6">e</tspan><tspan x="50.0">r</tspan><tspan x="58.4">/</tspan><tspan x="66.8">s</tspan><tspan x="75.2">p</tspan><tspan x="83.6">a</tspan><tspan x="92.0">c</tspan><tspan x="100.4">e</tspan></text>
+  <text x="117.2" y="429.4" fill="#3D3B4E">P<tspan x="125.6">r</tspan><tspan x="134.0">e</tspan><tspan x="142.4">s</tspan><tspan x="150.8">s</tspan></text>
 </svg>

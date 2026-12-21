@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -9,9 +10,9 @@
     .strikethrough { text-decoration: line-through; }
   </style>
   <rect width="100%" height="100%" fill="#000000"/>
-  <text x="16.4" y="37.4" class="bold" fill="#F8F8F2">Extended</text>
-  <text x="92.0" y="37.4" class="bold" fill="#F8F8F2">Theme</text>
-  <text x="142.4" y="37.4" class="bold" fill="#F8F8F2">Test</text>
+  <text x="16.4" y="37.4" class="bold" fill="#F8F8F2">E<tspan x="24.8">x</tspan><tspan x="33.2">t</tspan><tspan x="41.6">e</tspan><tspan x="50.0">n</tspan><tspan x="58.4">d</tspan><tspan x="66.8">e</tspan><tspan x="75.2">d</tspan></text>
+  <text x="92.0" y="37.4" class="bold" fill="#F8F8F2">T<tspan x="100.4">h</tspan><tspan x="108.8">e</tspan><tspan x="117.2">m</tspan><tspan x="125.6">e</tspan></text>
+  <text x="142.4" y="37.4" class="bold" fill="#F8F8F2">T<tspan x="150.8">e</tspan><tspan x="159.2">s</tspan><tspan x="167.6">t</tspan></text>
   <rect x="16.4" y="66.8" width="8.4" height="19.6" fill="#FF0000"/>
   <rect x="24.8" y="66.8" width="8.4" height="19.6" fill="#FF0000"/>
   <rect x="33.2" y="66.8" width="8.4" height="19.6" fill="#FF0000"/>
@@ -30,10 +31,10 @@
   <rect x="150.8" y="66.8" width="8.4" height="19.6" fill="#00FF00"/>
   <rect x="159.2" y="66.8" width="8.4" height="19.6" fill="#00FF00"/>
   <text x="16.4" y="76.6" fill="#9E1318">[</text>
-  <text x="24.8" y="76.6" fill="#282A36">Primary</text>
+  <text x="24.8" y="76.6" fill="#282A36">P<tspan x="33.2">r</tspan><tspan x="41.6">i</tspan><tspan x="50.0">m</tspan><tspan x="58.4">a</tspan><tspan x="66.8">r</tspan><tspan x="75.2">y</tspan></text>
   <text x="83.6" y="76.6" fill="#9E1318">]</text>
   <text x="100.4" y="76.6" fill="#06DF08">[</text>
-  <text x="108.8" y="76.6" fill="#282A36">Accent</text>
+  <text x="108.8" y="76.6" fill="#282A36">A<tspan x="117.2">c</tspan><tspan x="125.6">c</tspan><tspan x="134.0">e</tspan><tspan x="142.4">n</tspan><tspan x="150.8">t</tspan></text>
   <text x="159.2" y="76.6" fill="#06DF08">]</text>
   <rect x="16.4" y="106.0" width="8.4" height="19.6" fill="#FFFF00"/>
   <rect x="24.8" y="106.0" width="8.4" height="19.6" fill="#FFFF00"/>
@@ -52,9 +53,9 @@
   <rect x="142.4" y="106.0" width="8.4" height="19.6" fill="#FF00FF"/>
   <rect x="150.8" y="106.0" width="8.4" height="19.6" fill="#FF00FF"/>
   <text x="16.4" y="115.8" fill="#DFDF08">[</text>
-  <text x="24.8" y="115.8" fill="#282A36">Success</text>
+  <text x="24.8" y="115.8" fill="#282A36">S<tspan x="33.2">u</tspan><tspan x="41.6">c</tspan><tspan x="50.0">c</tspan><tspan x="58.4">e</tspan><tspan x="66.8">s</tspan><tspan x="75.2">s</tspan></text>
   <text x="83.6" y="115.8" fill="#DFDF08">]</text>
   <text x="100.4" y="115.8" fill="#DF06E1">[</text>
-  <text x="108.8" y="115.8" fill="#282A36">Error</text>
+  <text x="108.8" y="115.8" fill="#282A36">E<tspan x="117.2">r</tspan><tspan x="125.6">r</tspan><tspan x="134.0">o</tspan><tspan x="142.4">r</tspan></text>
   <text x="150.8" y="115.8" fill="#DF06E1">]</text>
 </svg>

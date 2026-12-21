@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -33,7 +34,7 @@
   <rect x="192.8" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="201.2" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="209.6" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">he</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">h<tspan x="16.4">e</tspan></text>
   <rect x="24.8" y="8.0" width="8.4" height="19.6" fill="#F6C177"/>
   <text x="24.8" y="17.8" fill="#1F1D2E"> </text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#F6C177"/>
@@ -71,10 +72,10 @@
   <rect x="276.8" y="27.6" width="8.4" height="19.6" fill="#F6C177"/>
   <rect x="285.2" y="27.6" width="8.4" height="19.6" fill="#F6C177"/>
   <rect x="293.6" y="27.6" width="8.4" height="19.6" fill="#F6C177"/>
-  <text x="16.4" y="37.4" fill="#191724">he</text>
+  <text x="16.4" y="37.4" fill="#191724">h<tspan x="24.8">e</tspan></text>
   <path d="M 16.40 45.70 H 33.20" fill="none" stroke="#F6C177" stroke-width="1.00"/>
-  <text x="33.2" y="37.4" fill="#191724">llo</text>
-  <text x="226.4" y="37.4" fill="#191724">greeting</text>
+  <text x="33.2" y="37.4" fill="#191724">l<tspan x="41.6">l</tspan><tspan x="50.0">o</tspan></text>
+  <text x="226.4" y="37.4" fill="#191724">g<tspan x="234.8">r</tspan><tspan x="243.2">e</tspan><tspan x="251.6">e</tspan><tspan x="260.0">t</tspan><tspan x="268.4">i</tspan><tspan x="276.8">n</tspan><tspan x="285.2">g</tspan></text>
   <rect x="8.0" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="16.4" y="47.2" width="8.4" height="19.6" fill="#554640"/>
   <rect x="24.8" y="47.2" width="8.4" height="19.6" fill="#554640"/>
@@ -110,10 +111,10 @@
   <rect x="276.8" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="285.2" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="293.6" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="16.4" y="57.0" fill="#E0DEF4">he</text>
+  <text x="16.4" y="57.0" fill="#E0DEF4">h<tspan x="24.8">e</tspan></text>
   <path d="M 16.40 65.30 H 33.20" fill="none" stroke="#F6C177" stroke-width="1.00"/>
-  <text x="33.2" y="57.0" fill="#E0DEF4">lp</text>
-  <text x="209.6" y="57.0" fill="#908CAA">assistance</text>
+  <text x="33.2" y="57.0" fill="#E0DEF4">l<tspan x="41.6">p</tspan></text>
+  <text x="209.6" y="57.0" fill="#908CAA">a<tspan x="218.0">s</tspan><tspan x="226.4">s</tspan><tspan x="234.8">i</tspan><tspan x="243.2">s</tspan><tspan x="251.6">t</tspan><tspan x="260.0">a</tspan><tspan x="268.4">n</tspan><tspan x="276.8">c</tspan><tspan x="285.2">e</tspan></text>
   <rect x="8.0" y="66.8" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="16.4" y="66.8" width="8.4" height="19.6" fill="#554640"/>
   <rect x="24.8" y="66.8" width="8.4" height="19.6" fill="#554640"/>
@@ -149,7 +150,7 @@
   <rect x="276.8" y="66.8" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="285.2" y="66.8" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="293.6" y="66.8" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="16.4" y="76.6" fill="#E0DEF4">he</text>
+  <text x="16.4" y="76.6" fill="#E0DEF4">h<tspan x="24.8">e</tspan></text>
   <path d="M 16.40 84.90 H 33.20" fill="none" stroke="#F6C177" stroke-width="1.00"/>
-  <text x="33.2" y="76.6" fill="#E0DEF4">licopter</text>
+  <text x="33.2" y="76.6" fill="#E0DEF4">l<tspan x="41.6">i</tspan><tspan x="50.0">c</tspan><tspan x="58.4">o</tspan><tspan x="66.8">p</tspan><tspan x="75.2">t</tspan><tspan x="83.6">e</tspan><tspan x="92.0">r</tspan></text>
 </svg>

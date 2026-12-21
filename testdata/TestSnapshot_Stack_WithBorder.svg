@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -76,8 +77,8 @@
   <rect x="176.0" y="27.6" width="8.4" height="19.6" fill="#646464"/>
   <rect x="184.4" y="27.6" width="8.4" height="19.6" fill="#646464"/>
   <path d="M 12.2000 27.6000 L 12.2000 47.2000" fill="none" stroke="#8C468C" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="16.4" y="37.4" fill="#E0DEF4">Bordered</text>
-  <text x="92.0" y="37.4" fill="#E0DEF4">Stack</text>
+  <text x="16.4" y="37.4" fill="#E0DEF4">B<tspan x="24.8">o</tspan><tspan x="33.2">r</tspan><tspan x="41.6">d</tspan><tspan x="50.0">e</tspan><tspan x="58.4">r</tspan><tspan x="66.8">e</tspan><tspan x="75.2">d</tspan></text>
+  <text x="92.0" y="37.4" fill="#E0DEF4">S<tspan x="100.4">t</tspan><tspan x="108.8">a</tspan><tspan x="117.2">c</tspan><tspan x="125.6">k</tspan></text>
   <path d="M 188.6000 27.6000 L 188.6000 47.2000" fill="none" stroke="#8C468C" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <rect x="8.0" y="47.2" width="8.4" height="19.6" fill="#646464"/>
   <rect x="16.4" y="47.2" width="8.4" height="19.6" fill="#646464"/>

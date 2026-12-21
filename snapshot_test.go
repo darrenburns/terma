@@ -1,6 +1,7 @@
 package terma
 
 import (
+	"encoding/xml"
 	"os"
 	"path/filepath"
 	"strings"
@@ -51,6 +52,23 @@ func TestRenderToBuffer(t *testing.T) {
 	assert.Equal(t, "T", cell.Content)
 }
 
+// Read the text in each run, including its individually positioned graphemes.
+func snapshotTextRuns(t *testing.T, svg string) []string {
+	t.Helper()
+	var doc struct {
+		Text []svgTextElement `xml:"text"`
+	}
+	require.NoError(t, xml.Unmarshal([]byte(svg), &doc))
+	runs := make([]string, len(doc.Text))
+	for i, text := range doc.Text {
+		runs[i] = text.Content
+		for _, span := range text.Spans {
+			runs[i] += span.Content
+		}
+	}
+	return runs
+}
+
 func TestSnapshot(t *testing.T) {
 	widget := testWidget{text: "Hello"}
 	svg := Snapshot(widget, 20, 5)
@@ -58,7 +76,7 @@ func TestSnapshot(t *testing.T) {
 	// Verify SVG structure
 	assert.Contains(t, svg, "<svg")
 	assert.Contains(t, svg, "</svg>")
-	assert.Contains(t, svg, "Hello")
+	assert.Equal(t, []string{"Hello"}, snapshotTextRuns(t, svg))
 	assert.Contains(t, svg, "font-family")
 }
 
@@ -82,12 +100,7 @@ func TestSnapshotWithStyledText(t *testing.T) {
 	svg := Snapshot(widget, 40, 10)
 
 	// Check that colored text is rendered (text spans break on spaces)
-	assert.Contains(t, svg, "Hello")
-	assert.Contains(t, svg, "World")
-	assert.Contains(t, svg, "Bold")
-	assert.Contains(t, svg, "Text")
-	assert.Contains(t, svg, "With")
-	assert.Contains(t, svg, "Background")
+	assert.Equal(t, []string{"Hello", "World", "Bold", "Text", "With", "Background"}, snapshotTextRuns(t, svg))
 
 	// Check for bold class
 	assert.Contains(t, svg, `class="bold"`)
@@ -107,7 +120,7 @@ func TestSaveSnapshot(t *testing.T) {
 	// Verify file was created
 	content, err := os.ReadFile(path)
 	require.NoError(t, err)
-	assert.Contains(t, string(content), "Saved")
+	assert.Equal(t, []string{"Saved"}, snapshotTextRuns(t, string(content)))
 	assert.Contains(t, string(content), "<svg")
 }
 
@@ -126,7 +139,9 @@ func TestSnapshot_SpecialCharacters(t *testing.T) {
 
 	// Verify special characters are escaped
 	assert.NotContains(t, svg, "<script>")
-	assert.Contains(t, svg, "&lt;script&gt;")
+	assert.Contains(t, svg, "&lt;")
+	assert.Contains(t, svg, "&gt;")
+	assert.Equal(t, []string{widget.text}, snapshotTextRuns(t, svg))
 }
 
 func TestGenerateGallery(t *testing.T) {
@@ -219,10 +234,7 @@ func TestSnapshotIntegration(t *testing.T) {
 	svg := Snapshot(widget, 30, 10)
 
 	// Verify the SVG contains expected elements (text spans break on spaces)
-	assert.Contains(t, svg, "Header")
-	assert.Contains(t, svg, "Body")
-	assert.Contains(t, svg, "text")
-	assert.Contains(t, svg, "here")
+	assert.Equal(t, []string{"Header", "Body", "text", "here"}, snapshotTextRuns(t, svg))
 	assert.Contains(t, svg, `class="bold"`)
 
 	// Verify it's valid SVG

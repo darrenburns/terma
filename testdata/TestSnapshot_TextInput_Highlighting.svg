@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -35,7 +36,7 @@
   <rect x="209.6" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="8.0" y="8.0" width="8.4" height="19.6" fill="#F6C177"/>
   <text x="8.0" y="17.8" fill="#1F1D2E">h</text>
-  <text x="16.4" y="17.8" fill="#E0DEF4">ello</text>
-  <text x="58.4" y="17.8" class="bold" fill="#0096FF">#world</text>
-  <text x="117.2" y="17.8" fill="#E0DEF4">today</text>
+  <text x="16.4" y="17.8" fill="#E0DEF4">e<tspan x="24.8">l</tspan><tspan x="33.2">l</tspan><tspan x="41.6">o</tspan></text>
+  <text x="58.4" y="17.8" class="bold" fill="#0096FF">#<tspan x="66.8">w</tspan><tspan x="75.2">o</tspan><tspan x="83.6">r</tspan><tspan x="92.0">l</tspan><tspan x="100.4">d</tspan></text>
+  <text x="117.2" y="17.8" fill="#E0DEF4">t<tspan x="125.6">o</tspan><tspan x="134.0">d</tspan><tspan x="142.4">a</tspan><tspan x="150.8">y</tspan></text>
 </svg>
