@@ -16,10 +16,10 @@ import (
 
 // SVGOptions configures SVG output generation.
 type SVGOptions struct {
-	FontFamily string  // Default: "Menlo, Monaco, Consolas, monospace"
+	FontFamily string  // Default: "Fira Code, Menlo, Monaco, Consolas, monospace"
 	FontSize   int     // Default: 14
 	LineHeight float64 // Default: 1.4
-	CellWidth  float64 // Default: calculated from font size (fontSize * 0.6)
+	CellWidth  float64 // Horizontal spacing of terminal columns in pixels. Defaults to FontSize * 0.6.
 	Background Color   // Default: black
 	Padding    int     // Default: 8
 }
@@ -128,6 +128,7 @@ func SaveSnapshotWithOptions(widget Widget, width, height int, path string, opts
 }
 
 // BufferToSVG converts a cell buffer to an SVG string.
+// Each grapheme keeps its terminal position when neighboring styles change.
 func BufferToSVG(buf CellBuffer, width, height int, opts SVGOptions) string {
 	// Apply defaults for zero values
 	if opts.FontFamily == "" {
@@ -161,6 +162,7 @@ func BufferToSVG(buf CellBuffer, width, height int, opts SVGOptions) string {
 	sb.WriteString(fmt.Sprintf(`  <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: %s; font-size: %dpx; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -210,7 +212,7 @@ func BufferToSVG(buf CellBuffer, width, height int, opts SVGOptions) string {
 		}
 
 		// Second pass: render text
-		// Group consecutive characters with the same style for efficiency
+		// Keep links, reverse backgrounds and underlines together across each run.
 		x = 0
 		for x < width {
 			cell := buf.CellAt(x, y)
@@ -241,26 +243,18 @@ func BufferToSVG(buf CellBuffer, width, height int, opts SVGOptions) string {
 				continue
 			}
 
-			// Collect consecutive cells with the same style
+			// Position every grapheme on the terminal grid. With natural font
+			// advances, changing one cell's color can move the rest of the run.
+			// Use individual tspans since librsvg ignores lists of x coordinates.
 			startX := x
-			var textContent strings.Builder
-			textContent.WriteString(cell.Content)
+			var glyphs strings.Builder
+			glyphs.WriteString(html.EscapeString(cell.Content))
 			baseStyle := cell.Style
 			baseFg := FromANSI(cell.Style.Fg)
 			baseBg := FromANSI(cell.Style.Bg)
-			cellsWidth := 0
+			x += max(1, cell.Width)
 
-			// Advance past this cell
-			if cell.Width > 1 {
-				cellsWidth += cell.Width
-				x += cell.Width
-			} else {
-				cellsWidth++
-				x++
-			}
-
-			// Wide graphemes get their own cell position: fallback fonts need
-			// not advance by exactly two terminal cells. Keep narrow runs grouped.
+			// Wide graphemes have their own centered text anchor.
 			for cell.Width <= 1 && x < width {
 				nextCell := buf.CellAt(x, y)
 				if nextCell == nil || nextCell.Content == "" || nextCell.Width > 1 {
@@ -278,22 +272,16 @@ func BufferToSVG(buf CellBuffer, width, height int, opts SVGOptions) string {
 				if !sameStyle(baseStyle, nextCell.Style) || baseFg.Hex() != nextFg.Hex() || baseBg.Hex() != nextBg.Hex() || nextCell.Link != cell.Link {
 					break
 				}
-				// For spaces, only include if they have text-span styling
-				nextHasTextSpanStyle := nextCell.Style.Attrs&uv.AttrReverse != 0 || nextCell.Style.Underline != uv.UnderlineNone
-				if nextCell.Content == " " && !nextHasTextSpanStyle {
+				if nextCell.Content == " " && !hasTextSpanStyle {
 					break
 				}
-				textContent.WriteString(nextCell.Content)
-				if nextCell.Width > 1 {
-					cellsWidth += nextCell.Width
-					x += nextCell.Width
-				} else {
-					cellsWidth++
-					x++
-				}
+				glyphX := float64(opts.Padding) + float64(x)*opts.CellWidth
+				fmt.Fprintf(&glyphs, `<tspan x="%.1f">%s</tspan>`, glyphX, html.EscapeString(nextCell.Content))
+				x++
 			}
 
 			// Render the text span
+			cellsWidth := x - startX
 			textX := float64(opts.Padding) + float64(startX)*opts.CellWidth
 			// Center the font's ascent/descent box in the terminal cell. Using
 			// text-before-edge at rowY crowds glyphs against the cell's top edge.
@@ -352,7 +340,7 @@ func BufferToSVG(buf CellBuffer, width, height int, opts SVGOptions) string {
 
 			glyphX, anchorAttr := svgGlyphPosition(textX, cell.Width, opts.CellWidth)
 			textElement := fmt.Sprintf(`<text x="%.1f" y="%.1f"%s%s%s>%s</text>`,
-				glyphX, textY, classAttr, fillAttr, anchorAttr, html.EscapeString(textContent.String()))
+				glyphX, textY, classAttr, fillAttr, anchorAttr, glyphs.String())
 			if cell.Link.URL != "" {
 				textElement = fmt.Sprintf(`<a href="%s">%s</a>`, html.EscapeString(cell.Link.URL), textElement)
 			}

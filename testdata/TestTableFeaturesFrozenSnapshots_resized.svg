@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -9,9 +10,9 @@
     .strikethrough { text-decoration: line-through; }
   </style>
   <rect width="100%" height="100%" fill="#000000"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">Name</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">N<tspan x="16.4">a</tspan><tspan x="24.8">m</tspan><tspan x="33.2">e</tspan></text>
   <text x="50.0" y="17.8" fill="#E0DEF4">↕</text>
-  <text x="108.8" y="17.8" fill="#E0DEF4">Note</text>
+  <text x="108.8" y="17.8" fill="#E0DEF4">N<tspan x="117.2">o</tspan><tspan x="125.6">t</tspan><tspan x="134.0">e</tspan></text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#0000AA"/>
   <rect x="16.4" y="27.6" width="8.4" height="19.6" fill="#0000AA"/>
   <rect x="24.8" y="27.6" width="8.4" height="19.6" fill="#0000AA"/>
@@ -40,14 +41,14 @@
   <rect x="234.8" y="27.6" width="8.4" height="19.6" fill="#0000AA"/>
   <rect x="243.2" y="27.6" width="8.4" height="19.6" fill="#0000AA"/>
   <rect x="251.6" y="27.6" width="8.4" height="19.6" fill="#0000AA"/>
-  <text x="8.0" y="37.4" fill="#E0DEF4">Leo</text>
-  <text x="108.8" y="37.4" fill="#E0DEF4">record-d-details</text>
-  <text x="8.0" y="57.0" fill="#E0DEF4">Kai</text>
-  <text x="108.8" y="57.0" fill="#E0DEF4">record-f-details</text>
-  <text x="8.0" y="76.6" fill="#E0DEF4">Zoe</text>
-  <text x="108.8" y="76.6" fill="#E0DEF4">record-a-details</text>
-  <text x="8.0" y="96.2" fill="#E0DEF4">Eli</text>
-  <text x="108.8" y="96.2" fill="#E0DEF4">record-g-details</text>
-  <text x="8.0" y="115.8" fill="#E0DEF4">Uma</text>
-  <text x="108.8" y="115.8" fill="#E0DEF4">record-e-details</text>
+  <text x="8.0" y="37.4" fill="#E0DEF4">L<tspan x="16.4">e</tspan><tspan x="24.8">o</tspan></text>
+  <text x="108.8" y="37.4" fill="#E0DEF4">r<tspan x="117.2">e</tspan><tspan x="125.6">c</tspan><tspan x="134.0">o</tspan><tspan x="142.4">r</tspan><tspan x="150.8">d</tspan><tspan x="159.2">-</tspan><tspan x="167.6">d</tspan><tspan x="176.0">-</tspan><tspan x="184.4">d</tspan><tspan x="192.8">e</tspan><tspan x="201.2">t</tspan><tspan x="209.6">a</tspan><tspan x="218.0">i</tspan><tspan x="226.4">l</tspan><tspan x="234.8">s</tspan></text>
+  <text x="8.0" y="57.0" fill="#E0DEF4">K<tspan x="16.4">a</tspan><tspan x="24.8">i</tspan></text>
+  <text x="108.8" y="57.0" fill="#E0DEF4">r<tspan x="117.2">e</tspan><tspan x="125.6">c</tspan><tspan x="134.0">o</tspan><tspan x="142.4">r</tspan><tspan x="150.8">d</tspan><tspan x="159.2">-</tspan><tspan x="167.6">f</tspan><tspan x="176.0">-</tspan><tspan x="184.4">d</tspan><tspan x="192.8">e</tspan><tspan x="201.2">t</tspan><tspan x="209.6">a</tspan><tspan x="218.0">i</tspan><tspan x="226.4">l</tspan><tspan x="234.8">s</tspan></text>
+  <text x="8.0" y="76.6" fill="#E0DEF4">Z<tspan x="16.4">o</tspan><tspan x="24.8">e</tspan></text>
+  <text x="108.8" y="76.6" fill="#E0DEF4">r<tspan x="117.2">e</tspan><tspan x="125.6">c</tspan><tspan x="134.0">o</tspan><tspan x="142.4">r</tspan><tspan x="150.8">d</tspan><tspan x="159.2">-</tspan><tspan x="167.6">a</tspan><tspan x="176.0">-</tspan><tspan x="184.4">d</tspan><tspan x="192.8">e</tspan><tspan x="201.2">t</tspan><tspan x="209.6">a</tspan><tspan x="218.0">i</tspan><tspan x="226.4">l</tspan><tspan x="234.8">s</tspan></text>
+  <text x="8.0" y="96.2" fill="#E0DEF4">E<tspan x="16.4">l</tspan><tspan x="24.8">i</tspan></text>
+  <text x="108.8" y="96.2" fill="#E0DEF4">r<tspan x="117.2">e</tspan><tspan x="125.6">c</tspan><tspan x="134.0">o</tspan><tspan x="142.4">r</tspan><tspan x="150.8">d</tspan><tspan x="159.2">-</tspan><tspan x="167.6">g</tspan><tspan x="176.0">-</tspan><tspan x="184.4">d</tspan><tspan x="192.8">e</tspan><tspan x="201.2">t</tspan><tspan x="209.6">a</tspan><tspan x="218.0">i</tspan><tspan x="226.4">l</tspan><tspan x="234.8">s</tspan></text>
+  <text x="8.0" y="115.8" fill="#E0DEF4">U<tspan x="16.4">m</tspan><tspan x="24.8">a</tspan></text>
+  <text x="108.8" y="115.8" fill="#E0DEF4">r<tspan x="117.2">e</tspan><tspan x="125.6">c</tspan><tspan x="134.0">o</tspan><tspan x="142.4">r</tspan><tspan x="150.8">d</tspan><tspan x="159.2">-</tspan><tspan x="167.6">e</tspan><tspan x="176.0">-</tspan><tspan x="184.4">d</tspan><tspan x="192.8">e</tspan><tspan x="201.2">t</tspan><tspan x="209.6">a</tspan><tspan x="218.0">i</tspan><tspan x="226.4">l</tspan><tspan x="234.8">s</tspan></text>
 </svg>

@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -48,24 +49,24 @@
   <rect x="310.4" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="318.8" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="327.2" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="24.8" y="17.8" fill="#191724">main.go</text>
+  <text x="24.8" y="17.8" fill="#191724">m<tspan x="33.2">a</tspan><tspan x="41.6">i</tspan><tspan x="50.0">n</tspan><tspan x="58.4">.</tspan><tspan x="66.8">g</tspan><tspan x="75.2">o</tspan></text>
   <text x="92.0" y="17.8" fill="#191724">×</text>
-  <text x="134.0" y="17.8" fill="#908CAA">test.go</text>
+  <text x="134.0" y="17.8" fill="#908CAA">t<tspan x="142.4">e</tspan><tspan x="150.8">s</tspan><tspan x="159.2">t</tspan><tspan x="167.6">.</tspan><tspan x="176.0">g</tspan><tspan x="184.4">o</tspan></text>
   <text x="201.2" y="17.8" fill="#908CAA">×</text>
-  <text x="243.2" y="17.8" fill="#908CAA">util.go</text>
+  <text x="243.2" y="17.8" fill="#908CAA">u<tspan x="251.6">t</tspan><tspan x="260.0">i</tspan><tspan x="268.4">l</tspan><tspan x="276.8">.</tspan><tspan x="285.2">g</tspan><tspan x="293.6">o</tspan></text>
   <text x="310.4" y="17.8" fill="#908CAA">×</text>
-  <text x="8.0" y="37.4" fill="#E0DEF4">package</text>
-  <text x="75.2" y="37.4" fill="#E0DEF4">main</text>
+  <text x="8.0" y="37.4" fill="#E0DEF4">p<tspan x="16.4">a</tspan><tspan x="24.8">c</tspan><tspan x="33.2">k</tspan><tspan x="41.6">a</tspan><tspan x="50.0">g</tspan><tspan x="58.4">e</tspan></text>
+  <text x="75.2" y="37.4" fill="#E0DEF4">m<tspan x="83.6">a</tspan><tspan x="92.0">i</tspan><tspan x="100.4">n</tspan></text>
   <text x="8.0" y="233.4" fill="#F6C177">h</text>
-  <text x="24.8" y="233.4" fill="#908CAA">Prev</text>
-  <text x="66.8" y="233.4" fill="#908CAA">Tab</text>
+  <text x="24.8" y="233.4" fill="#908CAA">P<tspan x="33.2">r</tspan><tspan x="41.6">e</tspan><tspan x="50.0">v</tspan></text>
+  <text x="66.8" y="233.4" fill="#908CAA">T<tspan x="75.2">a</tspan><tspan x="83.6">b</tspan></text>
   <text x="100.4" y="233.4" fill="#F6C177">l</text>
-  <text x="117.2" y="233.4" fill="#908CAA">Next</text>
-  <text x="159.2" y="233.4" fill="#908CAA">Tab</text>
-  <text x="192.8" y="233.4" fill="#F6C177">ctrl+h</text>
-  <text x="251.6" y="233.4" fill="#908CAA">Move</text>
-  <text x="293.6" y="233.4" fill="#908CAA">Left</text>
-  <text x="335.6" y="233.4" fill="#F6C177">ctrl+l</text>
-  <text x="394.4" y="233.4" fill="#908CAA">Move</text>
-  <text x="436.4" y="233.4" fill="#908CAA">Right</text>
+  <text x="117.2" y="233.4" fill="#908CAA">N<tspan x="125.6">e</tspan><tspan x="134.0">x</tspan><tspan x="142.4">t</tspan></text>
+  <text x="159.2" y="233.4" fill="#908CAA">T<tspan x="167.6">a</tspan><tspan x="176.0">b</tspan></text>
+  <text x="192.8" y="233.4" fill="#F6C177">c<tspan x="201.2">t</tspan><tspan x="209.6">r</tspan><tspan x="218.0">l</tspan><tspan x="226.4">+</tspan><tspan x="234.8">h</tspan></text>
+  <text x="251.6" y="233.4" fill="#908CAA">M<tspan x="260.0">o</tspan><tspan x="268.4">v</tspan><tspan x="276.8">e</tspan></text>
+  <text x="293.6" y="233.4" fill="#908CAA">L<tspan x="302.0">e</tspan><tspan x="310.4">f</tspan><tspan x="318.8">t</tspan></text>
+  <text x="335.6" y="233.4" fill="#F6C177">c<tspan x="344.0">t</tspan><tspan x="352.4">r</tspan><tspan x="360.8">l</tspan><tspan x="369.2">+</tspan><tspan x="377.6">l</tspan></text>
+  <text x="394.4" y="233.4" fill="#908CAA">M<tspan x="402.8">o</tspan><tspan x="411.2">v</tspan><tspan x="419.6">e</tspan></text>
+  <text x="436.4" y="233.4" fill="#908CAA">R<tspan x="444.8">i</tspan><tspan x="453.2">g</tspan><tspan x="461.6">h</tspan><tspan x="470.0">t</tspan></text>
 </svg>

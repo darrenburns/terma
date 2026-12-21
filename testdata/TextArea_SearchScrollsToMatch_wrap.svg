@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -27,9 +28,9 @@
   <rect x="134.0" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="142.4" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="150.8" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">line</text>
-  <text x="50.0" y="17.8" fill="#E0DEF4">29</text>
-  <text x="75.2" y="17.8" fill="#E0DEF4">some</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">l<tspan x="16.4">i</tspan><tspan x="24.8">n</tspan><tspan x="33.2">e</tspan></text>
+  <text x="50.0" y="17.8" fill="#E0DEF4">2<tspan x="58.4">9</tspan></text>
+  <text x="75.2" y="17.8" fill="#E0DEF4">s<tspan x="83.6">o</tspan><tspan x="92.0">m</tspan><tspan x="100.4">e</tspan></text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="16.4" y="27.6" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="24.8" y="27.6" width="8.4" height="19.6" fill="#1F1D2E"/>
@@ -48,8 +49,8 @@
   <rect x="134.0" y="27.6" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="142.4" y="27.6" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="150.8" y="27.6" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="8.0" y="37.4" fill="#E0DEF4">filler</text>
-  <text x="66.8" y="37.4" fill="#E0DEF4">words</text>
+  <text x="8.0" y="37.4" fill="#E0DEF4">f<tspan x="16.4">i</tspan><tspan x="24.8">l</tspan><tspan x="33.2">l</tspan><tspan x="41.6">e</tspan><tspan x="50.0">r</tspan></text>
+  <text x="66.8" y="37.4" fill="#E0DEF4">w<tspan x="75.2">o</tspan><tspan x="83.6">r</tspan><tspan x="92.0">d</tspan><tspan x="100.4">s</tspan></text>
   <rect x="8.0" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="16.4" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="24.8" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
@@ -68,10 +69,10 @@
   <rect x="134.0" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="142.4" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="150.8" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="8.0" y="57.0" fill="#E0DEF4">line</text>
-  <text x="50.0" y="57.0" fill="#E0DEF4">30</text>
-  <text x="75.2" y="57.0" fill="#E0DEF4">has</text>
-  <text x="108.8" y="57.0" fill="#E0DEF4">the</text>
+  <text x="8.0" y="57.0" fill="#E0DEF4">l<tspan x="16.4">i</tspan><tspan x="24.8">n</tspan><tspan x="33.2">e</tspan></text>
+  <text x="50.0" y="57.0" fill="#E0DEF4">3<tspan x="58.4">0</tspan></text>
+  <text x="75.2" y="57.0" fill="#E0DEF4">h<tspan x="83.6">a</tspan><tspan x="92.0">s</tspan></text>
+  <text x="108.8" y="57.0" fill="#E0DEF4">t<tspan x="117.2">h</tspan><tspan x="125.6">e</tspan></text>
   <rect x="8.0" y="66.8" width="8.4" height="19.6" fill="#F6C177"/>
   <rect x="16.4" y="66.8" width="8.4" height="19.6" fill="#F6C177"/>
   <rect x="24.8" y="66.8" width="8.4" height="19.6" fill="#F6C177"/>
@@ -89,9 +90,9 @@
   <rect x="134.0" y="66.8" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="142.4" y="66.8" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="150.8" y="66.8" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="8.0" y="76.6" fill="#191724">needle</text>
+  <text x="8.0" y="76.6" fill="#191724">n<tspan x="16.4">e</tspan><tspan x="24.8">e</tspan><tspan x="33.2">d</tspan><tspan x="41.6">l</tspan><tspan x="50.0">e</tspan></text>
   <rect x="58.4" y="66.8" width="8.4" height="19.6" fill="#F6C177"/>
   <text x="58.4" y="76.6" fill="#1F1D2E"> </text>
-  <text x="66.8" y="76.6" fill="#E0DEF4">in</text>
-  <text x="92.0" y="76.6" fill="#E0DEF4">it</text>
+  <text x="66.8" y="76.6" fill="#E0DEF4">i<tspan x="75.2">n</tspan></text>
+  <text x="92.0" y="76.6" fill="#E0DEF4">i<tspan x="100.4">t</tspan></text>
 </svg>

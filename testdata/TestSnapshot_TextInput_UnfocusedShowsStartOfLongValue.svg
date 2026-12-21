@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -16,7 +17,7 @@
   <rect x="41.6" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="50.0" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="58.4" y="8.0" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">nt-Type</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">n<tspan x="16.4">t</tspan><tspan x="24.8">-</tspan><tspan x="33.2">T</tspan><tspan x="41.6">y</tspan><tspan x="50.0">p</tspan><tspan x="58.4">e</tspan></text>
   <rect x="66.8" y="8.0" width="8.4" height="19.6" fill="#F6C177"/>
   <text x="66.8" y="17.8" fill="#1F1D2E"> </text>
   <rect x="8.0" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
@@ -27,5 +28,5 @@
   <rect x="50.0" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="58.4" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
   <rect x="66.8" y="47.2" width="8.4" height="19.6" fill="#1F1D2E"/>
-  <text x="8.0" y="57.0" fill="#E0DEF4">Content-</text>
+  <text x="8.0" y="57.0" fill="#E0DEF4">C<tspan x="16.4">o</tspan><tspan x="24.8">n</tspan><tspan x="33.2">t</tspan><tspan x="41.6">e</tspan><tspan x="50.0">n</tspan><tspan x="58.4">t</tspan><tspan x="66.8">-</tspan></text>
 </svg>

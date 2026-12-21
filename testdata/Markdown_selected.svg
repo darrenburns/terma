@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -32,7 +33,7 @@
   <rect x="176.0" y="8.0" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="184.4" y="8.0" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="192.8" y="8.0" width="8.4" height="19.6" fill="#3E301E"/>
-  <text x="8.0" y="17.8" class="bold" fill="#191724">Links</text>
+  <text x="8.0" y="17.8" class="bold" fill="#191724">L<tspan x="16.4">i</tspan><tspan x="24.8">n</tspan><tspan x="33.2">k</tspan><tspan x="41.6">s</tspan></text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="16.4" y="27.6" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="24.8" y="27.6" width="8.4" height="19.6" fill="#3E301E"/>
@@ -79,7 +80,7 @@
   <rect x="176.0" y="47.2" width="8.4" height="19.6" fill="#6C5434"/>
   <rect x="184.4" y="47.2" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="192.8" y="47.2" width="8.4" height="19.6" fill="#3E301E"/>
-  <a href="https://first.test"><text x="8.0" y="57.0" class="underline" fill="#191724">first long link label</text></a>
+  <a href="https://first.test"><text x="8.0" y="57.0" class="underline" fill="#191724">f<tspan x="16.4">i</tspan><tspan x="24.8">r</tspan><tspan x="33.2">s</tspan><tspan x="41.6">t</tspan><tspan x="50.0"> </tspan><tspan x="58.4">l</tspan><tspan x="66.8">o</tspan><tspan x="75.2">n</tspan><tspan x="83.6">g</tspan><tspan x="92.0"> </tspan><tspan x="100.4">l</tspan><tspan x="108.8">i</tspan><tspan x="117.2">n</tspan><tspan x="125.6">k</tspan><tspan x="134.0"> </tspan><tspan x="142.4">l</tspan><tspan x="150.8">a</tspan><tspan x="159.2">b</tspan><tspan x="167.6">e</tspan><tspan x="176.0">l</tspan></text></a>
   <rect x="8.0" y="66.8" width="8.4" height="19.6" fill="#6C5434"/>
   <rect x="16.4" y="66.8" width="8.4" height="19.6" fill="#6C5434"/>
   <rect x="24.8" y="66.8" width="8.4" height="19.6" fill="#6C5434"/>
@@ -103,9 +104,9 @@
   <rect x="176.0" y="66.8" width="8.4" height="19.6" fill="#6C5434"/>
   <rect x="184.4" y="66.8" width="8.4" height="19.6" fill="#6C5434"/>
   <rect x="192.8" y="66.8" width="8.4" height="19.6" fill="#6C5434"/>
-  <a href="https://first.test"><text x="8.0" y="76.6" class="underline" fill="#191724">across lines</text></a>
-  <text x="117.2" y="76.6" fill="#191724">and</text>
-  <a href="https://second.test"><text x="150.8" y="76.6" class="underline" fill="#191724">second</text></a>
+  <a href="https://first.test"><text x="8.0" y="76.6" class="underline" fill="#191724">a<tspan x="16.4">c</tspan><tspan x="24.8">r</tspan><tspan x="33.2">o</tspan><tspan x="41.6">s</tspan><tspan x="50.0">s</tspan><tspan x="58.4"> </tspan><tspan x="66.8">l</tspan><tspan x="75.2">i</tspan><tspan x="83.6">n</tspan><tspan x="92.0">e</tspan><tspan x="100.4">s</tspan></text></a>
+  <text x="117.2" y="76.6" fill="#191724">a<tspan x="125.6">n</tspan><tspan x="134.0">d</tspan></text>
+  <a href="https://second.test"><text x="150.8" y="76.6" class="underline" fill="#191724">s<tspan x="159.2">e</tspan><tspan x="167.6">c</tspan><tspan x="176.0">o</tspan><tspan x="184.4">n</tspan><tspan x="192.8">d</tspan></text></a>
   <rect x="8.0" y="86.4" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="16.4" y="86.4" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="24.8" y="86.4" width="8.4" height="19.6" fill="#3E301E"/>
@@ -152,7 +153,7 @@
   <rect x="176.0" y="106.0" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="184.4" y="106.0" width="8.4" height="19.6" fill="#3E301E"/>
   <rect x="192.8" y="106.0" width="8.4" height="19.6" fill="#3E301E"/>
-  <text x="8.0" y="115.8" fill="#191724">unsafe</text>
-  <text x="66.8" y="115.8" fill="#191724">stays</text>
-  <text x="117.2" y="115.8" fill="#191724">inert.</text>
+  <text x="8.0" y="115.8" fill="#191724">u<tspan x="16.4">n</tspan><tspan x="24.8">s</tspan><tspan x="33.2">a</tspan><tspan x="41.6">f</tspan><tspan x="50.0">e</tspan></text>
+  <text x="66.8" y="115.8" fill="#191724">s<tspan x="75.2">t</tspan><tspan x="83.6">a</tspan><tspan x="92.0">y</tspan><tspan x="100.4">s</tspan></text>
+  <text x="117.2" y="115.8" fill="#191724">i<tspan x="125.6">n</tspan><tspan x="134.0">e</tspan><tspan x="142.4">r</tspan><tspan x="150.8">t</tspan><tspan x="159.2">.</tspan></text>
 </svg>

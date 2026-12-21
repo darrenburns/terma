@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -69,7 +70,7 @@
   <rect x="150.8" y="47.2" width="8.4" height="19.6" fill="#323264"/>
   <rect x="159.2" y="47.2" width="8.4" height="19.6" fill="#323264"/>
   <rect x="167.6" y="47.2" width="8.4" height="19.6" fill="#323264"/>
-  <text x="24.8" y="57.0" fill="#E0DEF4">Padded</text>
+  <text x="24.8" y="57.0" fill="#E0DEF4">P<tspan x="33.2">a</tspan><tspan x="41.6">d</tspan><tspan x="50.0">d</tspan><tspan x="58.4">e</tspan><tspan x="66.8">d</tspan></text>
   <rect x="8.0" y="66.8" width="8.4" height="19.6" fill="#323264"/>
   <rect x="16.4" y="66.8" width="8.4" height="19.6" fill="#323264"/>
   <rect x="24.8" y="66.8" width="8.4" height="19.6" fill="#323264"/>

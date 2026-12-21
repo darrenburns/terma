@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -9,7 +10,7 @@
     .strikethrough { text-decoration: line-through; }
   </style>
   <rect width="100%" height="100%" fill="#000000"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">Text</text>
-  <text x="50.0" y="17.8" fill="#E0DEF4">child</text>
-  <text x="8.0" y="37.4" fill="#E0DEF4">Footer</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">T<tspan x="16.4">e</tspan><tspan x="24.8">x</tspan><tspan x="33.2">t</tspan></text>
+  <text x="50.0" y="17.8" fill="#E0DEF4">c<tspan x="58.4">h</tspan><tspan x="66.8">i</tspan><tspan x="75.2">l</tspan><tspan x="83.6">d</tspan></text>
+  <text x="8.0" y="37.4" fill="#E0DEF4">F<tspan x="16.4">o</tspan><tspan x="24.8">o</tspan><tspan x="33.2">t</tspan><tspan x="41.6">e</tspan><tspan x="50.0">r</tspan></text>
 </svg>

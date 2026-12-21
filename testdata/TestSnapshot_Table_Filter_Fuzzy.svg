@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -26,9 +27,9 @@
   <rect x="125.6" y="8.0" width="8.4" height="19.6" fill="#F6C177"/>
   <text x="8.0" y="17.8" fill="#191724">J</text>
   <path d="M 8.00 26.10 H 16.40" fill="none" stroke="#F6C177" stroke-width="1.00"/>
-  <text x="16.4" y="17.8" fill="#191724">ava</text>
-  <text x="41.6" y="17.8" fill="#191724">Sc</text>
+  <text x="16.4" y="17.8" fill="#191724">a<tspan x="24.8">v</tspan><tspan x="33.2">a</tspan></text>
+  <text x="41.6" y="17.8" fill="#191724">S<tspan x="50.0">c</tspan></text>
   <path d="M 41.60 26.10 H 58.40" fill="none" stroke="#F6C177" stroke-width="1.00"/>
-  <text x="58.4" y="17.8" fill="#191724">ript</text>
-  <text x="134.0" y="17.8" fill="#E0DEF4">Frontend</text>
+  <text x="58.4" y="17.8" fill="#191724">r<tspan x="66.8">i</tspan><tspan x="75.2">p</tspan><tspan x="83.6">t</tspan></text>
+  <text x="134.0" y="17.8" fill="#E0DEF4">F<tspan x="142.4">r</tspan><tspan x="150.8">o</tspan><tspan x="159.2">n</tspan><tspan x="167.6">t</tspan><tspan x="176.0">e</tspan><tspan x="184.4">n</tspan><tspan x="192.8">d</tspan></text>
 </svg>

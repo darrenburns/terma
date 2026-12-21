@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -25,7 +26,7 @@
   <path d="M 117.2000 16.7500 L 121.4000 16.7500 M 117.2000 18.8500 L 121.4000 18.8500 M 125.6000 16.7500 L 121.4000 16.7500 M 125.6000 18.8500 L 121.4000 18.8500" fill="none" stroke="#C8C8C8" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 125.6000 16.7500 L 130.8500 16.7500 M 125.6000 18.8500 L 128.7500 18.8500 L 128.7500 27.6000 M 130.8500 27.6000 L 130.8500 16.7500" fill="none" stroke="#C8C8C8" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 11.1500 27.6000 L 11.1500 37.4000 M 11.1500 47.2000 L 11.1500 37.4000 M 13.2500 27.6000 L 13.2500 37.4000 M 13.2500 47.2000 L 13.2500 37.4000" fill="none" stroke="#C8C8C8" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="16.4" y="37.4" fill="#E0DEF4">Double</text>
+  <text x="16.4" y="37.4" fill="#E0DEF4">D<tspan x="24.8">o</tspan><tspan x="33.2">u</tspan><tspan x="41.6">b</tspan><tspan x="50.0">l</tspan><tspan x="58.4">e</tspan></text>
   <path d="M 128.7500 27.6000 L 128.7500 37.4000 M 128.7500 47.2000 L 128.7500 37.4000 M 130.8500 27.6000 L 130.8500 37.4000 M 130.8500 47.2000 L 130.8500 37.4000" fill="none" stroke="#C8C8C8" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 11.1500 47.2000 L 11.1500 57.0000 M 11.1500 66.8000 L 11.1500 57.0000 M 13.2500 47.2000 L 13.2500 57.0000 M 13.2500 66.8000 L 13.2500 57.0000" fill="none" stroke="#C8C8C8" stroke-width="1.0500" shape-rendering="crispEdges"/>
   <path d="M 128.7500 47.2000 L 128.7500 57.0000 M 128.7500 66.8000 L 128.7500 57.0000 M 130.8500 47.2000 L 130.8500 57.0000 M 130.8500 66.8000 L 130.8500 57.0000" fill="none" stroke="#C8C8C8" stroke-width="1.0500" shape-rendering="crispEdges"/>

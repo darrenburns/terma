@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -20,8 +21,8 @@
   <rect x="75.2" y="8.0" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="83.6" y="8.0" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="92.0" y="8.0" width="8.4" height="19.6" fill="#B44646"/>
-  <text x="8.0" y="17.8" fill="#E0DEF4">Nested</text>
-  <text x="66.8" y="17.8" fill="#E0DEF4">Flex</text>
+  <text x="8.0" y="17.8" fill="#E0DEF4">N<tspan x="16.4">e</tspan><tspan x="24.8">s</tspan><tspan x="33.2">t</tspan><tspan x="41.6">e</tspan><tspan x="50.0">d</tspan></text>
+  <text x="66.8" y="17.8" fill="#E0DEF4">F<tspan x="75.2">l</tspan><tspan x="83.6">e</tspan><tspan x="92.0">x</tspan></text>
   <rect x="8.0" y="27.6" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="16.4" y="27.6" width="8.4" height="19.6" fill="#B44646"/>
   <rect x="24.8" y="27.6" width="8.4" height="19.6" fill="#B44646"/>
@@ -78,8 +79,8 @@
   <rect x="83.6" y="106.0" width="8.4" height="19.6" fill="#4664B4"/>
   <rect x="92.0" y="106.0" width="8.4" height="19.6" fill="#4664B4"/>
   <rect x="100.4" y="106.0" width="8.4" height="19.6" fill="#4664B4"/>
-  <text x="8.0" y="115.8" fill="#E0DEF4">Another</text>
-  <text x="75.2" y="115.8" fill="#E0DEF4">Flex</text>
+  <text x="8.0" y="115.8" fill="#E0DEF4">A<tspan x="16.4">n</tspan><tspan x="24.8">o</tspan><tspan x="33.2">t</tspan><tspan x="41.6">h</tspan><tspan x="50.0">e</tspan><tspan x="58.4">r</tspan></text>
+  <text x="75.2" y="115.8" fill="#E0DEF4">F<tspan x="83.6">l</tspan><tspan x="92.0">e</tspan><tspan x="100.4">x</tspan></text>
   <rect x="8.0" y="125.6" width="8.4" height="19.6" fill="#4664B4"/>
   <rect x="16.4" y="125.6" width="8.4" height="19.6" fill="#4664B4"/>
   <rect x="24.8" y="125.6" width="8.4" height="19.6" fill="#4664B4"/>

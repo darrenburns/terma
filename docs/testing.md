@@ -18,6 +18,8 @@ UPDATE_SNAPSHOTS=1 go test ./...
 
 Each run also writes `testdata/snapshot_gallery.html`, which shows every snapshot next to its description. A failing snapshot shows the expected and actual output with the differing cells marked.
 
+Terma compares the SVG files byte for byte. After a renderer update, the SVG can change even when every terminal cell matches. Check the gallery and the corresponding `.buf.json` files before committing refreshed snapshots.
+
 ## Drive an app with a Pilot
 
 A snapshot of a static widget can't show what happens after input. Use a `Pilot` for that:
@@ -95,6 +97,24 @@ p.Advance(100 * time.Millisecond) // the spinner shows its second frame
 While animations run, `Advance` steps the clock one frame (1/60 s) at a time and draws each frame, as a running app does.
 
 Clicks on the same cell form a double click while the clock stands still. Call `p.Advance(time.Second)` between two clicks to keep them separate.
+
+### Capture an animation
+
+Use `BufferToSVG` to export the Pilot's current frame before advancing its clock. For example, this records one second at 25 frames per second.
+
+```go
+opts := terma.DefaultSVGOptions()
+for frame := range 25 {
+    buf := p.Buffer()
+    svg := terma.BufferToSVG(buf, buf.Width(), buf.Height(), opts)
+    if err := os.WriteFile(fmt.Sprintf("frame-%02d.svg", frame), []byte(svg), 0644); err != nil {
+        t.Fatal(err)
+    }
+    p.Advance(40 * time.Millisecond)
+}
+```
+
+Keep the grid size and `SVGOptions` the same across frames. Terma positions each grapheme at its terminal column, so a shimmer can change the color of individual letters without shifting the rest of the word.
 
 ### Background work
 

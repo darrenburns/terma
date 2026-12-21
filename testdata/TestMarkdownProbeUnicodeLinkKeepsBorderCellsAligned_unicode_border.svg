@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -51,7 +52,7 @@
   <rect x="100.4" y="27.6" width="16.8" height="19.6" fill="#F6C177"/>
   <rect x="117.2" y="27.6" width="16.8" height="19.6" fill="#F6C177"/>
   <path d="M 12.2000 27.6000 L 12.2000 47.2000" fill="none" stroke="#0000AA" stroke-width="1.0500" shape-rendering="crispEdges"/>
-  <text x="16.4" y="37.4" class="underline" fill="#191724">café é </text>
+  <text x="16.4" y="37.4" class="underline" fill="#191724">c<tspan x="24.8">a</tspan><tspan x="33.2">f</tspan><tspan x="41.6">é</tspan><tspan x="50.0"> </tspan><tspan x="58.4">é</tspan><tspan x="66.8"> </tspan></text>
   <text x="83.6" y="37.4" class="underline" fill="#191724" text-anchor="middle">👩‍💻</text>
   <text x="92.0" y="37.4" class="underline" fill="#191724"> </text>
   <text x="108.8" y="37.4" class="underline" fill="#191724" text-anchor="middle">中</text>

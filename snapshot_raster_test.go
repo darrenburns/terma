@@ -70,6 +70,46 @@ func TestSVGRasterTextHasVerticalCellPadding(t *testing.T) {
 	}
 }
 
+func TestSVGRasterColorChangesKeepTextInPlace(t *testing.T) {
+	for name, style := range map[string]uv.Style{
+		"plain":         {},
+		"underline":     {Underline: uv.UnderlineSingle},
+		"strikethrough": {Attrs: uv.AttrStrikethrough},
+	} {
+		t.Run(name, func(t *testing.T) {
+			// A shimmer changes where text runs start and end between frames.
+			// Draw both frames in one image, with a grid wider than the font's advance.
+			const word = "Focus"
+			buf := uv.NewBuffer(len(word), 2)
+			for y := range 2 {
+				for x, letter := range word {
+					style.Fg = color.White
+					if y == 1 && x%2 == 1 {
+						style.Fg = color.RGBA{R: 255, A: 255}
+					}
+					buf.SetCell(x, y, &uv.Cell{Content: string(letter), Width: 1, Style: style})
+				}
+			}
+			opts := SVGOptions{FontSize: 16, CellWidth: 14, LineHeight: 1.25, Background: Black}
+			im := rasterizeSnapshot(t, BufferToSVG(buf, len(word), 2, opts), "2")
+			rowHeight := im.Bounds().Dy() / 2
+			ink := false
+			for y := range rowHeight {
+				for x := range im.Bounds().Dx() {
+					// Both colors have full red, so this compares glyph and decoration coverage.
+					want, _, _, _ := im.At(x, y).RGBA()
+					got, _, _, _ := im.At(x, y+rowHeight).RGBA()
+					ink = ink || want != 0
+					if want != got {
+						t.Fatalf("changing color moved text at (%d,%d): red %d vs %d", x, y, want, got)
+					}
+				}
+			}
+			require.True(t, ink, "no text rendered")
+		})
+	}
+}
+
 func TestSVGRasterLatinAfterCJKStaysInItsCell(t *testing.T) {
 	for _, text := range []string{"中M", "日M", "한M", "ＡM", "A中M"} {
 		t.Run(text, func(t *testing.T) {

@@ -2,6 +2,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap');
     text { font-family: Fira Code, Menlo, Monaco, Consolas, monospace; font-size: 14px; dominant-baseline: central; }
+    tspan { text-decoration: inherit; }
     rect { shape-rendering: crispEdges; }
     .bold { font-weight: bold; }
     .italic { font-style: italic; }
@@ -29,7 +30,7 @@
   <rect x="150.8" y="8.0" width="8.4" height="19.6" fill="#333333"/>
   <rect x="159.2" y="8.0" width="8.4" height="19.6" fill="#333333"/>
   <rect x="167.6" y="8.0" width="8.4" height="19.6" fill="#333333"/>
-  <text x="8.0" y="17.8" fill="#F6C177">ctrl+j</text>
-  <text x="66.8" y="17.8" fill="#908CAA">Send</text>
-  <text x="176.0" y="17.8" fill="#E0DEF4">|after</text>
+  <text x="8.0" y="17.8" fill="#F6C177">c<tspan x="16.4">t</tspan><tspan x="24.8">r</tspan><tspan x="33.2">l</tspan><tspan x="41.6">+</tspan><tspan x="50.0">j</tspan></text>
+  <text x="66.8" y="17.8" fill="#908CAA">S<tspan x="75.2">e</tspan><tspan x="83.6">n</tspan><tspan x="92.0">d</tspan></text>
+  <text x="176.0" y="17.8" fill="#E0DEF4">|<tspan x="184.4">a</tspan><tspan x="192.8">f</tspan><tspan x="201.2">t</tspan><tspan x="209.6">e</tspan><tspan x="218.0">r</tspan></text>
 </svg>
